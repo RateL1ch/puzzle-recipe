@@ -1,0 +1,35 @@
+html {
+  font-size: 100%;
+  font-family: system-ui, "Yu Gothic", "Meiryo", sans-serif;
+  color-scheme: light;
+  color: var(--ink);
+  background: var(--paper);
+  --paper: #f8f5ed;
+  --card: #fffdf7;
+  --ink: #23392d;
+  --muted: #506156;
+  --line: #d7dccf;
+  --green: #235743;
+  --mint: #e7efe3;
+  --apricot: #faedda;
+  --brown: #724917;
+}
+
+@supports (font: -apple-system-body) {
+  @media (hover: none) {
+    html { font: -apple-system-body; }
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-size: 1rem; line-height: 1.6; overflow-wrap: anywhere; }
+h1, h2, h3, h4, p, dl, dd { margin: 0; }
+h1, h2, h3, h4 { line-height: 1.35; }
+h1 { font-size: 1.65rem; }
+h2 { font-size: 1.375rem; }
+button, input, select { font: inherit; }
+button, a, summary { min-height: max(44px, 2.75rem); }
+button, a { display: inline-flex; align-items: center; }
+button { color: inherit; cursor: pointer; touch-action: manipulation; }
+a { color: var(--green); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid #a05422; outline-offset: 3px; }

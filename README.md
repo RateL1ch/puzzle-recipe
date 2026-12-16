@@ -1,0 +1,108 @@
+# パズルレシピ
+
+手元の食材を選ぶと、作れる料理と、食材があと1つあれば作れる料理が見つかります。常備する主食・調味料を使い、1〜4人分の分量を表示します。
+
+## 構成
+
+```text
+src/data/ ──→ src/domain/ ──→ App ──→ src/screens/
+ 食材・料理       検索・分量・表示        ↕
+                                src/storage/ ↔ localStorage
+
+Vite ─┬─→ dist/     → Firebase Hosting の本体サイト
+      │    アプリ、固定ページ、PWA
+      └─→ dist-apex/ → Firebase Hosting の紹介サイト
+           紹介ページ、ads.txt
+```
+
+- データと検索処理を Vite・React・TypeScript のアプリに同梱し、端末だけで候補を計算します。食材の選択、人数、保存した料理は localStorage に保存します。
+- レシピの分量表を手順・一覧の調味料名・アレルギー表示と共有します。食材とレシピをデータとして追加でき、Vitest で参照や分量を検査できます。
+- PWA は初回にインターネット接続で取得した本体と固定ページをキャッシュします。広告は別に読み込み、通信できない場合もレシピを使えます。
+- Firebase Hosting で本体と紹介ページを別々に配信します。本体のサービスワーカーは本体サイトを担当し、広告申請に使う `ads.txt` は紹介サイトのルートに置きます。配信には GitHub Actions の Workload Identity 連携で短期認証を使います。
+
+## ローカルで起動・検査する
+
+Node.js 24 と Git を使います。
+
+```sh
+npm ci
+npm run dev
+```
+
+```sh
+node scripts/check_public.mjs
+npm test
+npm run build
+node scripts/check_public.mjs --build
+```
+
+ビルド後は `npm run preview` で本体を確認できます。
+
+## 料理と食材を追加する
+
+1. `src/data/recipes.ts` に重複しない `r:` ID で料理を追記します。分類と1人分の時間、器具と1回に作れる人数を記入し、初回は `未確認` とします。文章は自分で書きます。
+2. `lines` に材料・主食・調味料・調理用の水を1 ID につき1行で登録し、量は1人分の分数で指定します。手順は1〜5工程とし、材料名や固定分量を書き込まず `use(id)` で分量行を参照します。肉と卵は使用後の加熱工程に `check` を置き、火の通りを具体的に記述します。
+3. 新しい食材は `src/data/ingredients.ts` に既存の分類を使って追記し、商品差を含むアレルギー品目を確認します。その食材を使う料理を手順1〜2で3品以上揃えます。新しい食材を単独で選んだとき、その食材を使って「作れる」か「あと1つ」に入る料理が3品未満だと `npm test` が失敗します。
+4. `npm test` と `npm run build` を実行し、手順の参照と分量、人数変更、候補表示を確認します。実際に作って確かめた料理は `確認済み` に変更でき、材料や調理法を大きく変えたら `未確認` に戻します。
+
+`recipes.ts` の配列に追加する例です。
+
+```ts
+{
+  id: 'r:tofu-sesame-rice',
+  name: 'ごま油焼き豆腐ご飯',
+  category: 'rice',
+  minutes: 12,
+  status: '未確認',
+  lines: [
+    grams('i:tofu', 150), grams('b:rice', 180),
+    teaspoons('s:sesame-oil', 1), teaspoons('s:soy', 1, 2),
+  ],
+  steps: [
+    [use('i:tofu'), 'の水気を拭き、食べやすい厚さに切る。'],
+    [use('s:sesame-oil'), 'を中火で熱し、切ったものを両面に焼き色が付くまで焼く。', use('s:soy'), 'を絡める。'],
+    [use('b:rice'), 'に盛る。'],
+  ],
+  cooking: { vessels: [{ kind: 'pan', diameterCm: 28 }], maxPerBatch: 2 },
+},
+```
+
+手順3で `ingredients.ts` の配列にチンゲン菜を追加する例です。登録する商品の実際の表示に合わせて項目を記入します。登録した `i:bok-choy` を使う料理を、上の料理例と同じ形式で `recipes.ts` に3品以上揃えてから手順4に進みます。
+
+```ts
+{ id: 'i:bok-choy', name: 'チンゲン菜', group: 'vegetable', heat: 'other', allergens: [], possible: [], spec: '生' },
+```
+
+## 既知の限界
+
+- 肉の中心温度を指定する加熱指示はありません。
+- 鶏がらスープの素のアレルギー表示候補にゼラチンと牛肉がありません。使う商品の原材料表示も確認してください。
+
+## 公開前の手順
+
+各 clone で一度、Git のローカル設定からフックを有効にします。
+
+```sh
+git config --local core.hooksPath .githooks
+git config --local --get core.hooksPath
+git ls-files --stage .githooks/pre-push
+```
+
+設定値が `.githooks`、ファイルのモードが `100755` であることを確かめます。初回登録時は `git add --chmod=+x -- .githooks/pre-push` で実行可能属性を付けます。作者・コミッターには GitHub の noreply アドレスを使います。
+
+初回公開、料理の更新、作業ブランチの送信でも、以下を毎回行います。
+
+1. ステージに含めるファイル、追跡差分、送信先を目視で確認する。
+2. `node scripts/check_public.mjs` を実行する。作業ツリーとステージの追跡ファイルが対象になる。
+3. コミットする。
+4. 送る各ブランチの先端 SHA で `node scripts/check_public.mjs --history <先端SHA>` を実行する。先端が変わったら再検査する。
+5. 本人から送信の直前承認を得る。main の push では自動配信も承認範囲に含める。
+6. フックを有効にしたまま push する。
+
+公開用の運営者名と問い合わせ先を確定し、固定ページの仮文字を置き換えます。メールを公開窓口にする場合は、承認済みアドレスの完全一致の SHA-256 を検査器の `approvedContactHashes` に登録します。例外はお問い合わせページの表示とそのビルド成果物に限ります。
+
+push とプルリクエストで公開前検査・テスト・ビルドを実行し、成功した main への push だけが同じコミットの成果物を配信します。リポジトリの公開、初回配信、DNS の変更、広告申込にも操作直前の承認が必要です。公開前に Spark のまま2サイトと認証を使えることを確認し、配信後も保存量・転送量・保持リリース数を確認します。月額費用は1,000円以内を条件とし、課金が必要なら有効化前に判断します。
+
+## 公開前検査の限界
+
+公開前検査はすべての書き方を防げるわけではありません。YAML で秘密の値を次の行に書いた場合や、`mailto:` の宛先をパーセントエンコードした場合は検出できません。鍵や個人のアドレスをファイルに書かないでください。

@@ -1,0 +1,99 @@
+name: Check and deploy
+
+on: [push, pull_request]
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check public files and history
+        run: |
+          node scripts/check_public.mjs
+          node scripts/check_public.mjs --history "$GITHUB_SHA"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24.13.0'
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: node scripts/check_public.mjs --build
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: hosting-${{ github.sha }}
+          path: |
+            dist/
+            dist-apex/
+          if-no-files-found: error
+          retention-days: 1
+
+  deploy:
+    needs: check
+    if: >-
+      ${{ success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+          && github.event.deleted == false && github.event.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24.13.0'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: hosting-${{ github.sha }}
+      - name: Validate and map Hosting targets
+        env:
+          FIREBASE_PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID }}
+          FIREBASE_RECIPE_SITE_ID: ${{ vars.FIREBASE_RECIPE_SITE_ID }}
+          FIREBASE_APEX_SITE_ID: ${{ vars.FIREBASE_APEX_SITE_ID }}
+        run: |
+          node scripts/check_public.mjs --deploy
+          node --input-type=module <<'NODE'
+          import { readFileSync, writeFileSync } from 'node:fs'
+          import assert from 'node:assert/strict'
+          const {
+            FIREBASE_PROJECT_ID: project,
+            FIREBASE_RECIPE_SITE_ID: recipe,
+            FIREBASE_APEX_SITE_ID: apex,
+          } = process.env
+
+          if (!/^[a-z][a-z0-9-]{4,28}[a-z0-9]$/.test(project ?? '') ||
+              ![recipe, apex].every(id => /^[a-z0-9](?:[a-z0-9-]{0,28}[a-z0-9])?$/.test(id ?? '')) ||
+              recipe === apex) {
+            throw new Error('Set a valid Firebase project and two distinct Hosting site IDs.')
+          }
+          const config = JSON.parse(readFileSync('firebase.json', 'utf8'))
+          const expected = [{ target: 'recipe', public: 'dist' }, { target: 'apex', public: 'dist-apex' }]
+          assert.deepEqual(config.hosting.map(({ target, public: directory }) => ({ target, public: directory })), expected)
+          for (const site of config.hosting) {
+            assert(Object.keys(site).every(key => ['target', 'public', 'headers'].includes(key)))
+          }
+          writeFileSync('.firebaserc', JSON.stringify({
+            targets: { [project]: { hosting: { recipe: [recipe], apex: [apex] } } },
+          }), { flag: 'wx' })
+          NODE
+      - name: Install pinned Firebase CLI
+        working-directory: tools/deploy
+        run: npm ci --ignore-scripts
+      - uses: google-github-actions/auth@ba79af03959ebeac9769e648f473a284504d9193 # v2.1.10
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
+      - name: Deploy both Hosting sites
+        env:
+          FIREBASE_PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID }}
+        run: tools/deploy/node_modules/.bin/firebase deploy --non-interactive --project "$FIREBASE_PROJECT_ID" --only hosting:recipe,hosting:apex

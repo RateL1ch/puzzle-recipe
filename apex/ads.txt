@@ -1,0 +1,1 @@
+# Add the authorized AdSense seller record after the publisher ID is issued.
