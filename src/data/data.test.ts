@@ -133,7 +133,10 @@ describe('初期マスタ', () => {
     }
     const initialGroups = {
       meat: ['i:pork', 'i:chicken', 'i:mince'],
-      vegetable: ['i:cabbage', 'i:onion', 'i:sprouts', 'i:carrot', 'i:potato', 'i:komatsuna'],
+      vegetable: [
+        'i:cabbage', 'i:onion', 'i:sprouts', 'i:carrot', 'i:potato', 'i:komatsuna',
+        'i:green-onion', 'i:napa-cabbage', 'i:green-pepper',
+      ],
       mushroom: ['i:shimeji'],
       eggTofu: ['i:egg', 'i:tofu'],
     } as const
