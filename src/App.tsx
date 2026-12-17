@@ -1,37 +1,56 @@
-import { useLayoutEffect, useState, useSyncExternalStore } from 'react'
+import { useEffect, useLayoutEffect, useState, useSyncExternalStore } from 'react'
 import { APP_NAME } from './brand'
 import { catalog, itemNames, recipes } from './data'
 import { savedRecipes, search } from './domain/search'
 import { Choose } from './screens/Choose'
 import { Detail } from './screens/Detail'
+import { Menu, type MenuScreen } from './screens/Menu'
+import { Pantry } from './screens/Pantry'
 import { Saved } from './screens/Saved'
 import { createPreferencesStore } from './storage/preferences'
-import type { Recipe, RecipeId } from './types'
+import type { Recipe, RecipeId, SeasoningId, StapleId } from './types'
 import './App.css'
 
-type ListScreen = 'choose' | 'saved'
-
 type Screen =
-  | { name: ListScreen }
+  | { name: MenuScreen }
   | { name: 'detail'; recipe: Recipe }
 
 type Entry = {
   hash: string
-  from?: ListScreen
+  from?: MenuScreen
+  // True while the menu is open. The open menu is a history entry, so the device back action closes it.
+  menu?: boolean
   scroll?: number
-  focusId?: RecipeId | 'open-saved'
+  focusId?: RecipeId
 }
 
+const wideQuery = '(min-width: 60rem)'
 const byId = new Map<string, Recipe>(recipes.map(recipe => [recipe.id, recipe]))
+const absentIds = new Set<StapleId | SeasoningId>([
+  ...catalog.staples.map(staple => staple.id),
+  ...catalog.seasonings.map(seasoning => seasoning.id),
+])
 const store = createPreferencesStore({
   getStorage: () => window.localStorage,
   ingredientIds: new Set(catalog.ingredients.map(ingredient => ingredient.id)),
+  absentIds,
   recipeIds: new Set(recipes.map(recipe => recipe.id)),
   windowEvents: window,
   documentEvents: document,
 })
 
+function subscribeWide(listener: () => void) {
+  const query = window.matchMedia(wideQuery)
+  query.addEventListener('change', listener)
+  return () => query.removeEventListener('change', listener)
+}
+
+function isWide() {
+  return window.matchMedia(wideQuery).matches
+}
+
 function readScreen(hash: string): Screen {
+  if (hash === '#pantry') return { name: 'pantry' }
   if (hash === '#saved') return { name: 'saved' }
   if (hash.startsWith('#recipe/')) {
     try {
@@ -52,8 +71,12 @@ function currentEntry(): Entry {
 
 function App() {
   const preferences = useSyncExternalStore(store.subscribe, store.getSnapshot)
+  const wide = useSyncExternalStore(subscribeWide, isWide, () => false)
   const [entry, setEntry] = useState(currentEntry)
   const screen = readScreen(entry.hash)
+  // On wide screens the menu is always visible beside the content, so it is never a modal.
+  const menuOpen = entry.menu === true && !wide
+  const activeScreen: MenuScreen = screen.name === 'detail' ? (entry.from ?? 'choose') : screen.name
 
   useLayoutEffect(() => {
     const original = window.history.scrollRestoration
@@ -62,7 +85,7 @@ function App() {
     function syncLocation() {
       const next = currentEntry()
       setEntry(previous => previous.hash === next.hash && previous.scroll === next.scroll &&
-        previous.focusId === next.focusId && previous.from === next.from ? previous : next)
+        previous.focusId === next.focusId && previous.from === next.from && previous.menu === next.menu ? previous : next)
     }
 
     window.addEventListener('popstate', syncLocation)
@@ -80,6 +103,8 @@ function App() {
       setEntry(currentEntry())
       return
     }
+    // Opening the menu must keep focus on the menu, so the screen heading is not moved.
+    if (entry.menu) return
     const target = entry.focusId && document.getElementById(entry.focusId)
     const heading = document.getElementById('screen-title')
     const focus = target || heading
@@ -91,11 +116,36 @@ function App() {
     document.title = APP_NAME
   }, [])
 
-  function navigate(hash: string, from?: ListScreen, focusId?: Entry['focusId']) {
-    if (window.location.hash === hash) return
-    window.history.replaceState({ ...currentEntry(), scroll: window.scrollY, focusId }, '')
-    const next = { hash, from }
-    window.history.pushState(next, '', hash)
+  useEffect(() => {
+    if (!menuOpen) return
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') closeMenu()
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [menuOpen])
+
+  function openMenu() {
+    window.history.replaceState({ ...currentEntry(), scroll: window.scrollY }, '')
+    window.history.pushState({ hash: window.location.hash, menu: true }, '')
+    setEntry(currentEntry())
+  }
+
+  function closeMenu() {
+    if (currentEntry().menu) window.history.back()
+  }
+
+  function navigate(hash: string, from?: MenuScreen, focusId?: RecipeId) {
+    const current = currentEntry()
+    const next: Entry = { hash, from }
+    if (current.menu) {
+      // The open menu's entry becomes the chosen screen, so back returns to the screen before the menu.
+      window.history.replaceState(next, '', hash)
+    } else {
+      if (window.location.hash === hash) return
+      window.history.replaceState({ ...current, scroll: window.scrollY, focusId }, '')
+      window.history.pushState(next, '', hash)
+    }
     setEntry(next)
   }
 
@@ -103,61 +153,70 @@ function App() {
     if (screen.name !== 'detail') navigate(`#recipe/${encodeURIComponent(recipe.id)}`, screen.name, recipe.id)
   }
 
-  function backFromDetail() {
+  function backToList() {
     if (entry.from) window.history.back()
     else navigate('#choose')
   }
 
-  function openSaved() {
-    if (screen.name === 'detail' && entry.from === 'saved') window.history.back()
-    else navigate('#saved', screen.name === 'choose' ? 'choose' : undefined, 'open-saved')
-  }
-
-  function backFromSaved() {
-    if (entry.from === 'choose') window.history.back()
-    else navigate('#choose')
-  }
-
   return (
-    <>
-      <header className="top">
-        <div className="shell bar">
-          <div className="brand"><span className="brand-mark" aria-hidden="true" />{APP_NAME}</div>
-          <button type="button" className="button" id="open-saved" onClick={openSaved} aria-current={screen.name === 'saved' ? 'page' : undefined}>
-            <span className="bookmark" aria-hidden="true" />保存した料理<span className="count">{preferences.saved.size}</span>
-          </button>
-        </div>
-      </header>
-      <main className="shell">
-        {preferences.storageUnavailable && (
-          <p className="notice storage-notice" role="status">この端末に保存できません。変更はこのタブを閉じると失われます。</p>
-        )}
-        {screen.name === 'choose' && (
-          <Choose
-            catalog={catalog} names={itemNames} preferences={preferences}
-            results={search(recipes, preferences.selected, preferences.category)}
-            onFilter={store.setCategory} onSelect={store.setSelected} onClear={store.clearSelected} onOpen={openRecipe}
-          />
-        )}
-        {screen.name === 'saved' && (
-          <Saved recipes={savedRecipes(recipes, preferences.saved)} names={itemNames} onBack={backFromSaved} onOpen={openRecipe} />
-        )}
-        {screen.name === 'detail' && (
-          <Detail
-            key={screen.recipe.id} recipe={screen.recipe} catalog={catalog} names={itemNames}
-            servings={preferences.servings} saved={preferences.saved.has(screen.recipe.id)} backToSaved={entry.from === 'saved'}
-            onBack={backFromDetail} onSave={saved => store.setSaved(screen.recipe.id, saved)} onServings={store.setServings}
-          />
-        )}
-      </main>
-      <footer className="shell">
-        <nav aria-label="運営情報">
-          <a href="./privacy.html">プライバシーポリシー</a>
-          <a href="./operator.html">運営者情報</a>
-          <a href="./contact.html">お問い合わせ</a>
-        </nav>
-      </footer>
-    </>
+    <div className="frame">
+      <Menu
+        active={activeScreen} open={menuOpen} savedCount={preferences.saved.size}
+        onSelect={hash => navigate(hash)}
+      />
+      {menuOpen && <div className="menu-backdrop" aria-hidden="true" onClick={closeMenu} />}
+      <div className="content" inert={menuOpen}>
+        <header className="top">
+          <div className="shell bar">
+            <button
+              type="button"
+              className="button menu-toggle"
+              aria-controls="app-menu"
+              aria-expanded={menuOpen}
+              onClick={menuOpen ? closeMenu : openMenu}
+            >
+              <span aria-hidden="true">☰</span><span className="sr-only">メニュー</span>
+            </button>
+            <div className="brand"><span className="brand-mark" aria-hidden="true" />{APP_NAME}</div>
+          </div>
+        </header>
+        <main className="shell">
+          {preferences.storageUnavailable && (
+            <p className="notice storage-notice" role="status">この端末に保存できません。変更はこのタブを閉じると失われます。</p>
+          )}
+          {screen.name === 'choose' && (
+            <Choose
+              catalog={catalog} names={itemNames} preferences={preferences}
+              results={search(recipes, preferences.selected, preferences.category, preferences.absent)}
+              onFilter={store.setCategory} onOpenPantry={() => navigate('#pantry', 'choose')} onOpen={openRecipe}
+            />
+          )}
+          {screen.name === 'pantry' && (
+            <Pantry
+              catalog={catalog} preferences={preferences} onBack={backToList}
+              onSelect={store.setSelected} onClear={store.clearSelected} onAbsent={store.setAbsent}
+            />
+          )}
+          {screen.name === 'saved' && (
+            <Saved recipes={savedRecipes(recipes, preferences.saved)} names={itemNames} onBack={backToList} onOpen={openRecipe} />
+          )}
+          {screen.name === 'detail' && (
+            <Detail
+              key={screen.recipe.id} recipe={screen.recipe} catalog={catalog} names={itemNames}
+              servings={preferences.servings} saved={preferences.saved.has(screen.recipe.id)} backToSaved={entry.from === 'saved'}
+              onBack={backToList} onSave={saved => store.setSaved(screen.recipe.id, saved)} onServings={store.setServings}
+            />
+          )}
+        </main>
+        <footer className="shell">
+          <nav aria-label="運営情報">
+            <a href="./privacy.html">プライバシーポリシー</a>
+            <a href="./operator.html">運営者情報</a>
+            <a href="./contact.html">お問い合わせ</a>
+          </nav>
+        </footer>
+      </div>
+    </div>
   )
 }
 

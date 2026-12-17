@@ -1,6 +1,6 @@
 export type Servings = 1 | 2 | 3 | 4
 export type Group = 'meat' | 'vegetable' | 'mushroom' | 'eggTofu'
-export type Category = 'rice' | 'noodles' | 'hotpot'
+export type Category = 'rice' | 'udon' | 'pasta' | 'yakisoba' | 'hotpot'
 export type Filter = 'all' | Category
 export type IngredientId = `i:${string}`
 export type StapleId = `b:${string}`
@@ -33,7 +33,6 @@ export type Catalog = Readonly<{
   ingredients: readonly Ingredient[]
   staples: readonly Staple[]
   seasonings: readonly Seasoning[]
-  allergenOrder: readonly Allergen[]
 }>
 
 export type Amount = Readonly<{ n: number, d: number }>
@@ -48,13 +47,6 @@ export type Part =
   | Readonly<{ use: ItemId }>
   | Readonly<{ check: IngredientId, state: string }>
 export type Step = readonly Part[]
-export type Vessel =
-  | Readonly<{ kind: 'pan', diameterCm: number }>
-  | Readonly<{ kind: 'pot', capacityMl: number }>
-export type CookingPlan = Readonly<{
-  vessels: readonly [Vessel, ...Vessel[]]
-  maxPerBatch: 1 | 2
-}>
 export type Recipe = Readonly<{
   id: RecipeId
   name: string
@@ -63,10 +55,10 @@ export type Recipe = Readonly<{
   status: '未確認' | '確認済み'
   lines: readonly Line[]
   steps: readonly Step[]
-  cooking: CookingPlan
 }>
 export type Preferences = Readonly<{
   selected: ReadonlySet<IngredientId>
+  absent: ReadonlySet<StapleId | SeasoningId>
   saved: ReadonlySet<RecipeId>
   servings: Servings
   category: Filter

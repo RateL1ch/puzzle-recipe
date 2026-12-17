@@ -11,7 +11,7 @@ type Props = {
 export function Saved({ recipes, names, onBack, onOpen }: Props) {
   return (
     <>
-      <button type="button" className="button back" onClick={onBack}><span aria-hidden="true">←</span>食材を選ぶ</button>
+      <button type="button" className="button back" onClick={onBack}><span aria-hidden="true">←</span>一覧に戻る</button>
       <div className="page-heading"><h1 id="screen-title" tabIndex={-1}>保存した料理</h1></div>
       <div className="saved-list">
         {recipes.length > 0 ? (

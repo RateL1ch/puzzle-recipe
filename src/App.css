@@ -60,13 +60,19 @@ main { padding-block: 18px 0; }
 .clear { padding: 0 5px; border: 0; background: transparent; color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
 .clear:disabled { opacity: .6; cursor: default; }
 .chips { margin-top: 7px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
-.categories { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin-bottom: 9px; }
+.categories { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-bottom: 9px; }
 .chip {
   display: flex; align-items: center; justify-content: center; gap: 7px; padding: 6px 3px;
   min-height: max(46px, 2.75rem); border: 1px solid var(--line); border-radius: 11px;
   background: var(--card); font-weight: 700;
 }
 .chip[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fffdf7; }
+.pantry-summary {
+  margin-top: 1rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem .75rem;
+  padding: .75rem 1rem; border: 1px solid var(--line); border-radius: 14px; background: var(--card);
+}
+.pantry-summary h2 { font-size: 1.0625rem; }
+.pantry-summary p { color: var(--muted); font-size: .875rem; }
 .ingredient-dot { position: relative; width: 11px; height: 11px; flex: none; border-radius: 50%; background: #668257; }
 .chip[aria-pressed="true"] .ingredient-dot { background: transparent; }
 .chip[aria-pressed="true"] .ingredient-dot::before {
@@ -95,12 +101,12 @@ main { padding-block: 18px 0; }
 .chevron { width: 7px; height: 7px; border: solid var(--green); border-width: 2px 2px 0 0; transform: rotate(45deg); }
 .empty { border: 1px dashed #aebca7; border-radius: 12px; background: #fbf9f2; padding: 12px 14px; color: var(--muted); }
 .empty strong { color: var(--ink); }
+.empty .button { margin-top: .5rem; }
 .back { margin-bottom: 13px; }
 .page-heading, .detail-head { padding: 16px 17px; border: 1px solid #d9e4d0; border-radius: 17px; background: #e6eddd; }
 .page-heading h1, .detail-head h1 { font-size: clamp(1.65rem, 6vw, 2.125rem); }
 .saved-list { margin-top: 13px; }
 .detail-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 10px; }
-.badge { padding: 2px 8px; border-radius: 6px; background: var(--apricot); color: var(--brown); }
 .save-button { margin-top: 14px; border-color: var(--green); color: var(--green); }
 .save-button[aria-pressed="true"] { color: #fffdf7; background: var(--green); }
 .detail-section {
@@ -138,13 +144,9 @@ footer { padding-block: 23px 25px; text-align: center; color: var(--muted); }
 [data-group="eggTofu"] .ingredient-dot { background: #cc882e; }
 [data-group="mushroom"] .ingredient-dot { background: #856858; }
 .recipe-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .5rem; margin-block: .15rem; }
-.recipe-note, .seasonings, .time-note { color: var(--muted); font-size: .875rem; }
-.recipe-note, .seasonings { display: block; margin-top: .25rem; }
+.seasonings, .time-note { color: var(--muted); font-size: .875rem; }
+.seasonings { display: block; margin-top: .25rem; }
 .time-note { margin-bottom: .5rem; }
-.badge { display: inline-block; font-size: .875rem; }
-.badge[data-status="確認済み"] { color: var(--green); background: var(--mint); }
-.cooking-plan { margin-block: .75rem; }
-.cooking-plan p + p { margin-top: .35rem; }
 .notice { padding: .6rem .75rem; border-radius: .55rem; color: var(--brown); background: var(--apricot); }
 .storage-notice { margin-bottom: .75rem; }
 .portion-block { border-top: 1px solid var(--line); margin-top: .8rem; padding-top: .65rem; }
@@ -152,9 +154,6 @@ footer { padding-block: 23px 25px; text-align: center; color: var(--muted); }
 .portion-block h4 { margin-top: .55rem; }
 .portion-block summary { color: var(--green); cursor: pointer; font-weight: 700; padding-block: .55rem; }
 .item-spec { display: block; font-size: .875rem; color: var(--muted); }
-.allergy-list { margin-block: .65rem; }
-.allergy-list dt { font-weight: 700; }
-.allergy-list div + div { margin-top: .55rem; }
 .heat-check { display: block; color: var(--green); margin-top: .25rem; }
 .serving-controls button { gap: .2rem; }
 footer nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 1rem; }
@@ -172,4 +171,33 @@ footer nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 1re
 @media (max-width: 13rem) {
   .chips { grid-template-columns: minmax(0, 1fr); }
   .amounts div { flex-wrap: wrap; gap: .2rem .6rem; }
+}
+
+/* Menu: a drawer below 60rem, and a fixed column beside the content from 60rem. */
+.frame { min-height: 100vh; }
+.content { min-width: 0; }
+.menu-toggle { min-width: 44px; padding-inline: 8px; font-size: 1.25rem; }
+.menu {
+  position: fixed; inset: 0 auto 0 0; z-index: 30; width: min(18rem, 84vw); overflow-y: auto;
+  padding: 1.25rem .75rem; border-right: 1px solid var(--line); background: var(--card); box-shadow: 0 0 24px #23392d33;
+  transform: translateX(-100%); visibility: hidden; transition: transform .2s ease, visibility .2s;
+}
+.menu[data-open="true"] { transform: none; visibility: visible; }
+.menu ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .5rem; }
+.menu button {
+  width: 100%; display: flex; justify-content: space-between; align-items: center; gap: .5rem;
+  padding: .5rem .75rem; border: 1px solid transparent; border-radius: 12px; background: transparent; font-weight: 700; text-align: left;
+}
+.menu button:hover { border-color: var(--line); }
+.menu button[aria-current="page"] { background: var(--green); border-color: var(--green); color: #fffdf7; }
+.menu .count { min-width: 24px; text-align: center; border-radius: 20px; background: var(--mint); color: var(--green); }
+.menu button[aria-current="page"] .count { background: #fffdf7; color: var(--green); }
+.menu-backdrop { position: fixed; inset: 0; z-index: 20; background: #23392d66; }
+@media (min-width: 60rem) {
+  .frame { display: grid; grid-template-columns: 15rem minmax(0, 1fr); align-items: start; }
+  .menu {
+    position: sticky; top: 0; width: auto; height: 100vh; padding-top: 1.5rem;
+    transform: none; visibility: visible; box-shadow: none;
+  }
+  .menu-toggle, .menu-backdrop { display: none; }
 }

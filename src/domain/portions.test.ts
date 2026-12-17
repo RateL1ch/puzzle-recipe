@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { Line, Recipe, Servings } from '../types'
+import type { Amount, Line, Recipe, Servings } from '../types'
 import { portions } from './portions'
 
 const lines = [
@@ -17,31 +17,18 @@ const lines = [
 const recipe: Recipe = {
   id: 'r:test', name: 'テスト料理', category: 'rice', minutes: 10, status: '未確認', lines,
   steps: [],
-  cooking: { vessels: [{ kind: 'pan', diameterCm: 28 }, { kind: 'pot', capacityMl: 3000 }], maxPerBatch: 2 },
 }
 
 describe('portions (R-08)', () => {
   const counts = [1, 2, 3, 4] as const
 
-  it.each([1, 2] as const)('calculates exact totals and batches with limit %i', maxPerBatch => {
-    const expected = maxPerBatch === 1 ? [[1], [1, 1], [1, 1, 1], [1, 1, 1, 1]] : [[1], [2], [2, 1], [2, 2]]
-    const input = { ...recipe, cooking: { ...recipe.cooking, maxPerBatch } }
-    for (const count of counts) {
-      const result = portions(input, count)
-      expect(result.batches.map(batch => batch.servings)).toEqual(expected[count - 1])
-      expect(result.vessels).toEqual(recipe.cooking.vessels)
-      expect(result.single).toEqual(portions(input, 1).total)
-      expect(result.total.map(line => line.id)).toEqual(lines.map(line => line.id))
-      result.total.forEach(({ amount }, index) => {
-        const sumWithOriginalDenominator = result.batches.reduce((sum, batch) => {
-          const current = batch.lines[index].amount
-          return sum + current.n * (lines[index].perPerson.d / current.d)
-        }, 0)
-        const { n, d } = lines[index].perPerson
-        expect(sumWithOriginalDenominator).toBe(n * count)
-        expect(amount.n * (d / amount.d)).toBe(sumWithOriginalDenominator)
-      })
-    }
+  it.each(counts)('returns one exact set of totals for %i servings', count => {
+    const result = portions(recipe, count)
+    expect(result.total.map(line => line.id)).toEqual(lines.map(line => line.id))
+    result.total.forEach(({ amount }, index) => {
+      const { n, d } = lines[index].perPerson
+      expect(amount.n * (d / amount.d)).toBe(n * count)
+    })
   })
 
   it.each([
@@ -76,5 +63,35 @@ describe('portions (R-08)', () => {
         .toThrow(RangeError)
     }
     expect(() => portions(recipe, 5 as Servings)).toThrow(RangeError)
+  })
+})
+
+describe('teaspoon display (tablespoon at 3 or more)', () => {
+  function seasoningText(perPerson: Amount, servings: Servings = 1) {
+    const line = { id: 's:salt', unit: '小さじ', perPerson } as const
+    return portions({ ...recipe, lines: [line] }, servings).total[0].text
+  }
+
+  it.each([
+    [{ n: 2, d: 1 }, '小さじ2'],
+    [{ n: 5, d: 2 }, '小さじ2と1/2'],
+    [{ n: 3, d: 1 }, '大さじ1'],
+    [{ n: 4, d: 1 }, '大さじ1と小さじ1'],
+    [{ n: 6, d: 1 }, '大さじ2'],
+    [{ n: 7, d: 1 }, '大さじ2と小さじ1'],
+    [{ n: 9, d: 2 }, '大さじ1と小さじ1と1/2'],
+  ] as const)('shows %j as %s', (perPerson, text) => {
+    expect(seasoningText(perPerson)).toBe(text)
+  })
+
+  it('applies the rule to the total for the number of servings', () => {
+    expect(seasoningText({ n: 1, d: 1 }, 2)).toBe('小さじ2')
+    expect(seasoningText({ n: 1, d: 1 }, 3)).toBe('大さじ1')
+    expect(seasoningText({ n: 1, d: 1 }, 4)).toBe('大さじ1と小さじ1')
+  })
+
+  it('keeps non-teaspoon units unchanged', () => {
+    expect(portions({ ...recipe, lines: [{ id: 's:sugar', unit: 'g', perPerson: { n: 9, d: 1 } }] }, 1).total[0].text)
+      .toBe('9 g')
   })
 })

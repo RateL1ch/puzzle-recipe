@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { portions } from '../domain/portions'
 import type { Allergen, FoodId, IngredientId, ItemId, Recipe, Servings } from '../types'
-import { allergyOf, allergenNotice, catalog, itemNames, recipes } from './index'
+import { catalog, itemNames, recipes } from './index'
 
 const recipeData: readonly Recipe[] = recipes
 const foods = [...catalog.ingredients, ...catalog.staples, ...catalog.seasonings]
@@ -116,7 +116,6 @@ describe('初期マスタ', () => {
       expect([...food!.allergens].sort(), id).toEqual([...allergens].sort())
       expect([...food!.possible].sort(), id).toEqual([...possible].sort())
     }
-    expect(catalog.allergenOrder).toEqual(initialAllergenOrder)
     expect(catalog.seasonings).toHaveLength(10)
   })
 
@@ -206,77 +205,26 @@ describe('料理の要件', () => {
       expect(recipe.minutes).toBeGreaterThan(0)
     })
 
-    it('D-08 ご飯・麺・鍋のいずれかで、分類と主食が整合する', () => {
-      expect(['rice', 'noodles', 'hotpot']).toContain(recipe.category)
+    it('D-08 ご飯・うどん・パスタ・焼きそば・鍋のいずれかで、分類と主食が整合する', () => {
+      expect(['rice', 'udon', 'pasta', 'yakisoba', 'hotpot']).toContain(recipe.category)
       const staples = recipe.lines.flatMap(line => catalog.staples.filter(staple => staple.id === line.id))
       if (recipe.category === 'hotpot') {
         expect(staples.length).toBeLessThanOrEqual(1)
-        expect(recipe.cooking.vessels.some(vessel => vessel.kind === 'pot')).toBe(true)
       } else {
-        expect(staples.map(staple => staple.kind)).toEqual([recipe.category])
+        expect(staples.map(staple => staple.id)).toEqual([`b:${recipe.category}`])
       }
     })
 
-    it('P-08 実際の集約結果は手順から独立に引いた表示対象と一致する', () => {
-      const used = new Set(usedItems(recipe))
-      const usedFoods = foods.filter(food => used.has(food.id))
-      const contains = initialAllergenOrder.filter(tag => usedFoods.some(food => food.allergens.includes(tag)))
-      const varies = initialAllergenOrder.filter(tag =>
-        !contains.includes(tag) && usedFoods.some(food => food.possible.includes(tag)),
-      )
-      expect(allergyOf(recipe, catalog)).toEqual({ allergens: contains, possible: varies })
-    })
-
-    it.each([1, 2, 3, 4] as const)('%i人分を指定器具と分割で調理できる量にする', (servings: Servings) => {
-      const { maxPerBatch, vessels } = recipe.cooking
-      expect([1, 2]).toContain(maxPerBatch)
-      expect(vessels.length).toBeGreaterThan(0)
-      for (const vessel of vessels) {
-        const size = vessel.kind === 'pan' ? vessel.diameterCm : vessel.capacityMl
-        expect(Number.isSafeInteger(size) && size > 0).toBe(true)
-      }
-      const { batches, total } = portions(recipe, servings)
-      expect(batches).toHaveLength(Math.ceil(servings / maxPerBatch))
-      expect(batches.reduce((sum, batch) => sum + batch.servings, 0)).toBe(servings)
-      for (const batch of batches) {
-        expect(batch.servings).toBeGreaterThan(0)
-        expect(batch.servings).toBeLessThanOrEqual(maxPerBatch)
-        expect(batch.lines.map(line => line.id)).toEqual(recipe.lines.map(line => line.id))
-        const load = (id: ItemId) => {
-          const amount = batch.lines.find(line => line.id === id)?.amount
-          return amount ? amount.n / amount.d : 0
-        }
-        const pot = vessels.find(vessel => vessel.kind === 'pot')
-        const pan = vessels.find(vessel => vessel.kind === 'pan')
-        const grams = batch.lines.reduce((sum, line) => sum + (line.unit === 'g' ? load(line.id) : 0), 0)
-        const solids = grams + 60 * load('i:egg')
-        if (pot) {
-          // 容量の目安。ゆで鍋は乾麺の膨張、汁物は葉物・もやしのかさを見込む。
-          const contents = load('boilWater') > 0
-            ? load('boilWater') + 3 * load('b:pasta')
-            : load('water') + load('s:mentsuyu') + solids +
-              2 * (load('i:cabbage') + load('i:komatsuna') + load('i:sprouts'))
-          expect(contents).toBeLessThanOrEqual(pot.capacityMl * 0.75)
-        }
-        if (pan) {
-          // 盛り付けだけに使うご飯は除き、炒めご飯とゆでたパスタは加える。
-          const panLoad = solids + 2 * load('b:pasta') -
-            (recipe.id === 'r:carrot-dashi-rice' ? 0 : load('b:rice'))
-          expect(panLoad).toBeLessThanOrEqual(pan.diameterCm ** 2)
-        }
-      }
+    it.each([1, 2, 3, 4] as const)('%i人分の合計の分量を1組だけ出す', (servings: Servings) => {
+      const { total } = portions(recipe, servings)
+      expect(total.map(line => line.id)).toEqual(recipe.lines.map(line => line.id))
       recipe.lines.forEach((line, index) => {
         const { n, d } = line.perPerson
         expect(Number.isSafeInteger(4 * n) && Number.isSafeInteger(n) && n > 0).toBe(true)
         expect(Number.isSafeInteger(d) && d > 0).toBe(true)
         if (!seasoningsById.has(line.id)) expect(d).toBe(1)
         expect(total[index].amount.n * d).toBe(n * servings * total[index].amount.d)
-        const batchSum = batches.reduce((sum, { lines }) => {
-          const amount = lines[index].amount
-          return sum + amount.n * d / amount.d
-        }, 0)
-        expect(batchSum).toBe(n * servings)
-        if (line.unit === '個') expect(batches.every(batch => batch.lines[index].amount.d === 1)).toBe(true)
+        if (line.unit === '個') expect(total[index].amount.d).toBe(1)
       })
     })
   })
@@ -292,20 +240,5 @@ describe('検査の回帰例', () => {
       .toContain('unknown: i:unknown')
     expect(invalidHeating({ ...eggRice, steps: [[{ use: 'i:egg' }], ['盛る。']] }))
       .toContain('missing check: i:egg')
-  })
-
-  it('P-08 主食と調味料の品目、重複の解消と注意文を固定値で確認する', () => {
-    const dish = (id: Recipe['id']) => recipeData.find(recipe => recipe.id === id)!
-    expect(allergyOf(dish('r:salt-sprouts'), catalog)).toEqual({
-      allergens: ['小麦', 'ごま'], possible: ['そば', '卵', '乳', 'さけ', '大豆'],
-    })
-    expect(allergyOf(dish('r:egg-rice'), catalog)).toEqual({
-      allergens: ['小麦', '卵', '大豆'], possible: [],
-    })
-    expect(allergyOf(dish('r:carrot-dashi-rice'), catalog)).toEqual({
-      allergens: [], possible: ['小麦', '乳', 'さば', '大豆'],
-    })
-    expect(allergenNotice).toContain('製造ラインでの混入')
-    expect(allergenNotice).toContain('商品の表示も確認')
   })
 })

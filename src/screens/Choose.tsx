@@ -1,16 +1,12 @@
 import { AdSlot } from '../ads/AdSlot'
 import { introduction } from '../brand'
 import type { SearchResult } from '../domain/search'
-import type { Catalog, Filter, Group, IngredientId, ItemId, Preferences, Recipe } from '../types'
+import type { Catalog, Filter, ItemId, Preferences, Recipe } from '../types'
 import { RecipeCard } from './RecipeCard'
 
 const filters = [
-  ['all', 'すべて'], ['rice', 'ご飯'], ['noodles', '麺'], ['hotpot', '鍋'],
+  ['all', 'すべて'], ['rice', 'ご飯'], ['udon', 'うどん'], ['pasta', 'パスタ'], ['yakisoba', '焼きそば'], ['hotpot', '鍋'],
 ] as const satisfies readonly (readonly [Filter, string])[]
-
-const groups = [
-  ['meat', '肉'], ['vegetable', '野菜'], ['mushroom', 'きのこ'], ['eggTofu', '卵と豆腐'],
-] as const satisfies readonly (readonly [Group, string])[]
 
 type Props = {
   catalog: Catalog
@@ -18,14 +14,14 @@ type Props = {
   preferences: Preferences
   results: SearchResult
   onFilter: (category: Filter) => void
-  onSelect: (id: IngredientId, selected: boolean) => void
-  onClear: () => void
+  onOpenPantry: () => void
   onOpen: (recipe: Recipe) => void
 }
 
-export function Choose({ catalog, names, preferences, results, onFilter, onSelect, onClear, onOpen }: Props) {
+export function Choose({ catalog, names, preferences, results, onFilter, onOpenPantry, onOpen }: Props) {
   const { ingredients } = catalog
-  const { category, selected } = preferences
+  const { category, selected, absent } = preferences
+  const stock = absent.size === 0 ? '主食と調味料はすべてあり' : `主食と調味料のうち${absent.size}品が無し`
 
   return (
     <>
@@ -33,14 +29,21 @@ export function Choose({ catalog, names, preferences, results, onFilter, onSelec
         <div>
           <h1 id="screen-title" tabIndex={-1}>今日、何つくる？</h1>
           <p>{introduction(ingredients.length)}</p>
-          <p>主食・調味料・水は家にあるものとして探します。</p>
+          <p>水は家にあるものとして探します。主食と調味料は「食材を変える」で外せます。</p>
         </div>
         <div className="plate" aria-hidden="true">
           <i className="leaf-a" /><i className="leaf-b" /><i className="leaf-c" />
           <i className="egg-art" /><i className="carrot-art" />
         </div>
       </div>
-      <section className="picker" aria-labelledby="picker-title">
+      <section className="pantry-summary" aria-labelledby="pantry-title">
+        <div>
+          <h2 id="pantry-title">家にあるもの</h2>
+          <p>食材 {selected.size}品を選択中・{stock}</p>
+        </div>
+        <button type="button" className="button" onClick={onOpenPantry}>食材を変える</button>
+      </section>
+      <div className="picker">
         <div className="categories" role="group" aria-label="料理の分類">
           {filters.map(([id, label]) => (
             <button type="button" className="chip" key={id} aria-pressed={category === id} onClick={() => onFilter(id)}>
@@ -48,39 +51,16 @@ export function Choose({ catalog, names, preferences, results, onFilter, onSelec
             </button>
           ))}
         </div>
-        <div className="section-head">
-          <div>
-            <h2 id="picker-title">家にある食材</h2>
-            <span className="selected-count">{selected.size} / {ingredients.length} 選択</span>
-          </div>
-          <button type="button" className="clear" disabled={selected.size === 0} onClick={onClear}>選択をクリア</button>
-        </div>
-        {groups.map(([group, label]) => (
-          <section className="ingredient-group" key={group} aria-labelledby={`group-${group}`}>
-            <h3 id={`group-${group}`}>{label}</h3>
-            <div className="chips">
-              {ingredients.filter(ingredient => ingredient.group === group).map(({ id, name }) => (
-                <button
-                  type="button"
-                  className="chip"
-                  data-group={group}
-                  key={id}
-                  aria-pressed={selected.has(id)}
-                  onClick={() => onSelect(id, !selected.has(id))}
-                >
-                  <span className="ingredient-dot" aria-hidden="true" />{name}
-                </button>
-              ))}
-            </div>
-          </section>
-        ))}
-      </section>
+      </div>
       <div className="sr-only" role="status">
         {results !== 'emptySelection' && `作れる ${results.ready.length}品、あと1つ ${results.almost.length}品`}
       </div>
       <div className="results">
         {results === 'emptySelection' ? (
-          <p className="empty">食材をタップすると、作れる料理がここに出ます。</p>
+          <div className="empty">
+            <p>食材を選ぶと、作れる料理がここに出ます。</p>
+            <button type="button" className="button" onClick={onOpenPantry}>食材を選ぶ</button>
+          </div>
         ) : (
           <>
             <p className="time-note">調理時間は1人分の目安です。</p>

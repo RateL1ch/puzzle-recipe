@@ -1,10 +1,12 @@
-import type { Filter, IngredientId, Preferences, RecipeId, Servings } from '../types'
+import type { Filter, IngredientId, Preferences, RecipeId, SeasoningId, Servings, StapleId } from '../types'
 
 type StorageAccess = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>
 type Events = Pick<EventTarget, 'addEventListener' | 'removeEventListener'>
+type AbsentId = StapleId | SeasoningId
 type StoreOptions = Readonly<{
   getStorage: () => StorageAccess
   ingredientIds: ReadonlySet<IngredientId>
+  absentIds: ReadonlySet<AbsentId>
   recipeIds: ReadonlySet<RecipeId>
   windowEvents?: Events
   documentEvents?: Events & { readonly visibilityState: string }
@@ -20,6 +22,11 @@ function selectedKey(id: IngredientId): string {
   return `${prefix}selected:${id}`
 }
 
+// Only the "not at home" side is stored, so items added later count as available.
+function absentKey(id: AbsentId): string {
+  return `${prefix}absent:${id}`
+}
+
 function savedKey(id: RecipeId): string {
   return `${prefix}saved:${id}`
 }
@@ -32,15 +39,16 @@ function readServings(value: string | undefined): Servings {
 }
 
 function readCategory(value: string | undefined): Filter {
-  if (value === 'rice' || value === 'noodles' || value === 'hotpot') return value
+  if (value === 'rice' || value === 'udon' || value === 'pasta' || value === 'yakisoba' || value === 'hotpot') return value
   return 'all'
 }
 
 export function createPreferencesStore({
-  getStorage, ingredientIds, recipeIds, windowEvents, documentEvents,
+  getStorage, ingredientIds, absentIds, recipeIds, windowEvents, documentEvents,
 }: StoreOptions) {
   const keys = new Set([
     ...Array.from(ingredientIds, selectedKey),
+    ...Array.from(absentIds, absentKey),
     ...Array.from(recipeIds, savedKey),
     servingsKey,
     categoryKey,
@@ -56,6 +64,7 @@ export function createPreferencesStore({
   function buildSnapshot(): PreferencesSnapshot {
     return {
       selected: new Set([...ingredientIds].filter(id => values.get(selectedKey(id)) === '1')),
+      absent: new Set([...absentIds].filter(id => values.get(absentKey(id)) === '1')),
       saved: new Set([...recipeIds].filter(id => values.get(savedKey(id)) === '1')),
       servings: readServings(values.get(servingsKey)),
       category: readCategory(values.get(categoryKey)),
@@ -157,6 +166,11 @@ export function createPreferencesStore({
     setSelected(id: IngredientId, selected: boolean) {
       if (!ingredientIds.has(id)) return
       write(selectedKey(id), selected ? '1' : null)
+      publish()
+    },
+    setAbsent(id: AbsentId, absent: boolean) {
+      if (!absentIds.has(id)) return
+      write(absentKey(id), absent ? '1' : null)
       publish()
     },
     setSaved(id: RecipeId, saved: boolean) {

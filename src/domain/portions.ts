@@ -1,4 +1,4 @@
-import type { Amount, Line, Recipe, Servings, Vessel } from '../types'
+import type { Amount, Line, Recipe, Servings } from '../types'
 
 export type PortionLine = Readonly<{
   id: Line['id']
@@ -9,9 +9,6 @@ export type PortionLine = Readonly<{
 
 export type Portions = Readonly<{
   total: readonly PortionLine[]
-  single: readonly PortionLine[]
-  batches: readonly Readonly<{ servings: Servings, lines: readonly PortionLine[] }>[]
-  vessels: readonly Vessel[]
   seasoningWarning: boolean
 }>
 
@@ -24,14 +21,24 @@ function gcd(a: number, b: number): number {
   return a
 }
 
-function formatAmount({ n, d }: Amount, unit: Line['unit']): string {
+function formatNumber({ n, d }: Amount): string {
   const remainder = n % d
   const whole = (n - remainder) / d
-  let number = String(whole)
-  if (remainder > 0) {
-    const fraction = `${remainder}/${d}`
-    number = whole > 0 ? `${whole}と${fraction}` : fraction
+  if (remainder === 0) return String(whole)
+  const fraction = `${remainder}/${d}`
+  return whole > 0 ? `${whole}と${fraction}` : fraction
+}
+
+function formatAmount({ n, d }: Amount, unit: Line['unit']): string {
+  // Display only: three teaspoons make one tablespoon. The stored amount is unchanged.
+  if (unit === '小さじ' && n >= 3 * d) {
+    const spoonSize = 3 * d
+    const tablespoons = (n - n % spoonSize) / spoonSize
+    const rest = n - spoonSize * tablespoons
+    const spoon = `大さじ${tablespoons}`
+    return rest === 0 ? spoon : `${spoon}と小さじ${formatNumber({ n: rest, d })}`
   }
+  const number = formatNumber({ n, d })
   if (unit === '小さじ') return `${unit}${number}`
   if (unit === '個') return `${number}${unit}`
   return `${number} ${unit}`
@@ -41,7 +48,7 @@ export function portions(recipe: Recipe, servings: Servings): Portions {
   if (!Number.isInteger(servings) || servings < 1 || servings > 4) {
     throw new RangeError('Servings must be an integer from 1 to 4')
   }
-  const { lines, cooking: { vessels, maxPerBatch } } = recipe
+  const { lines } = recipe
   const hasSeasoning = lines.some(line => line.id.startsWith('s:'))
   for (const { id, perPerson: { n, d } } of lines) {
     if (!Number.isSafeInteger(n) || n <= 0 || !Number.isSafeInteger(4 * n) ||
@@ -50,21 +57,11 @@ export function portions(recipe: Recipe, servings: Servings): Portions {
     }
   }
 
-  function scale(count: Servings): readonly PortionLine[] {
-    return lines.map(({ id, unit, perPerson: { n, d } }) => {
-      const numerator = n * count
-      const divisor = gcd(numerator, d)
-      const amount = { n: numerator / divisor, d: d / divisor }
-      return { id, unit, amount, text: formatAmount(amount, unit) }
-    })
-  }
-
-  const single = scale(1)
-  const total = servings === 1 ? single : scale(servings)
-  const batches: Portions['batches'][number][] = []
-  for (let remaining: number = servings; remaining > 0; remaining -= maxPerBatch) {
-    const count = remaining >= maxPerBatch ? maxPerBatch : 1
-    batches.push({ servings: count, lines: count === 1 ? single : count === servings ? total : scale(count) })
-  }
-  return { total, single, batches, vessels, seasoningWarning: servings >= 3 && hasSeasoning }
+  const total = lines.map(({ id, unit, perPerson: { n, d } }) => {
+    const numerator = n * servings
+    const divisor = gcd(numerator, d)
+    const amount = { n: numerator / divisor, d: d / divisor }
+    return { id, unit, amount, text: formatAmount(amount, unit) }
+  })
+  return { total, seasoningWarning: servings >= 3 && hasSeasoning }
 }

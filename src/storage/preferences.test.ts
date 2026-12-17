@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import type { IngredientId, RecipeId } from '../types'
+import type { IngredientId, RecipeId, SeasoningId, StapleId } from '../types'
 import { createPreferencesStore } from './preferences'
 
 const egg = 'puzzle-recipe:v1:selected:i:egg'
@@ -8,7 +8,10 @@ const first = 'puzzle-recipe:v1:saved:r:first'
 const second = 'puzzle-recipe:v1:saved:r:second'
 const servings = 'puzzle-recipe:v1:servings'
 const category = 'puzzle-recipe:v1:category'
+const rice = 'puzzle-recipe:v1:absent:b:rice'
+const salt = 'puzzle-recipe:v1:absent:s:salt'
 const ingredientIds = new Set<IngredientId>(['i:egg', 'i:tofu'])
+const absentIds = new Set<StapleId | SeasoningId>(['b:rice', 's:salt'])
 const recipeIds = new Set<RecipeId>(['r:first', 'r:second'])
 
 function fixture(values = new Map<string, string>()) {
@@ -22,7 +25,7 @@ function fixture(values = new Map<string, string>()) {
   function open() {
     const windowEvents = new EventTarget()
     const documentEvents = Object.assign(new EventTarget(), { visibilityState: 'visible' })
-    const store = createPreferencesStore({ getStorage, ingredientIds, recipeIds, windowEvents, documentEvents })
+    const store = createPreferencesStore({ getStorage, ingredientIds, absentIds, recipeIds, windowEvents, documentEvents })
     const changed = vi.fn()
     const unsubscribe = store.subscribe(changed)
     return {
@@ -41,34 +44,50 @@ describe('preferences', () => {
     const { open, values } = fixture()
     const a = open()
     a.setSelected('i:egg', true)
+    a.setAbsent('s:salt', true)
     a.setSaved('r:first', true)
     a.setServings(4)
-    a.setCategory('noodles')
-    expect(values).toEqual(new Map([[egg, '1'], [first, '1'], [servings, '4'], [category, 'noodles']]))
+    a.setCategory('udon')
+    expect(values).toEqual(new Map([[egg, '1'], [salt, '1'], [first, '1'], [servings, '4'], [category, 'udon']]))
     const b = open()
     expect(b.getSnapshot()).toEqual({
-      selected: new Set(['i:egg']), saved: new Set(['r:first']),
-      servings: 4, category: 'noodles', storageUnavailable: false,
+      selected: new Set(['i:egg']), absent: new Set(['s:salt']), saved: new Set(['r:first']),
+      servings: 4, category: 'udon', storageUnavailable: false,
     })
     a.setSelected('i:egg', false)
+    a.setAbsent('s:salt', false)
     a.setSaved('r:first', false)
-    expect(open().getSnapshot()).toMatchObject({ selected: new Set(), saved: new Set(), servings: 4 })
+    expect(open().getSnapshot()).toMatchObject({ selected: new Set(), absent: new Set(), saved: new Set(), servings: 4 })
+  })
+
+  it('stores only the "not at home" side of staples and seasonings, so an item absent from the store is available', () => {
+    const { open, values } = fixture()
+    const tab = open()
+    tab.setAbsent('b:rice', false)
+    expect(values.has(rice)).toBe(false)
+    tab.setAbsent('b:rice', true)
+    expect(values.get(rice)).toBe('1')
+    tab.setAbsent('b:rice', false)
+    expect(values.has(rice)).toBe(false)
   })
 
   it('defaults malformed and missing values, reads only known v1 keys, and leaves storage alone', () => {
     const { open, storage } = fixture(new Map([
-      [egg, 'true'], [first, '{"saved":true}'], [servings, ' 2'], [category, 'meat'],
+      [egg, 'true'], [first, '{"saved":true}'], [servings, ' 2'], [category, 'noodles'],
+      [rice, '0'], [salt, 'yes'],
       ['puzzle-recipe:v1:selected:i:unknown', '1'], ['puzzle-recipe:v1:saved:r:unknown', '1'],
+      ['puzzle-recipe:v1:absent:s:newer-seasoning', '1'],
       ['puzzle-recipe:v2:selected:i:tofu', '1'], ['selected', '["i:tofu"]'],
     ]))
     const tab = open()
     expect(tab.getSnapshot()).toEqual({
-      selected: new Set(), saved: new Set(), servings: 1, category: 'all', storageUnavailable: false,
+      selected: new Set(), absent: new Set(), saved: new Set(), servings: 1, category: 'all', storageUnavailable: false,
     })
     expect(new Set(storage.getItem.mock.calls.map(([key]) => key)))
-      .toEqual(new Set([egg, tofu, first, second, servings, category]))
-    tab.setSelected('i:unknown', true)
+      .toEqual(new Set([egg, tofu, first, second, servings, category, rice, salt]))
+    tab.setSelected('i:unknown' as IngredientId, true)
     tab.setSaved('r:unknown', true)
+    tab.setAbsent('s:unknown' as SeasoningId, true)
     expect(storage.setItem).not.toHaveBeenCalled()
     expect(storage.removeItem).not.toHaveBeenCalled()
   })
@@ -126,7 +145,7 @@ describe('preferences', () => {
     expect(tab.getSnapshot().category).toBe('rice')
     tab.unsubscribe()
     tab.changed.mockClear()
-    values.set(category, 'noodles')
+    values.set(category, 'yakisoba')
     tab.notify(category)
     tab.windowEvents.dispatchEvent(new Event('pageshow'))
     tab.documentEvents.dispatchEvent(new Event('visibilitychange'))
@@ -137,7 +156,7 @@ describe('preferences', () => {
   it('handles storage access and read failures and recovers on resync', () => {
     const { open, values, getStorage, storage } = fixture(new Map([[egg, '1']]))
     getStorage.mockImplementationOnce(() => { throw new Error('blocked') })
-    const tab = createPreferencesStore({ getStorage, ingredientIds, recipeIds })
+    const tab = createPreferencesStore({ getStorage, ingredientIds, absentIds, recipeIds })
     expect(tab.getSnapshot()).toMatchObject({ selected: new Set(), storageUnavailable: true })
     const active = open()
     values.delete(egg)

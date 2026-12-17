@@ -41,7 +41,6 @@ export const recipes = [
       ['フライパンを中火にかけ、', use('s:oil'), 'が広がったら溶いた液を流す。縁から中央へ寄せるように混ぜる。', { check: 'i:egg', state: '黄身と白身が全体に固まり、液状の部分がなくなるまで炒める。' }],
       ['温かい', use('b:rice'), 'に盛りつける。'],
     ],
-    cooking: { vessels: [{ kind: 'pan', diameterCm: 28 }], maxPerBatch: 2 },
   },
   {
     id: 'r:salt-pork-rice',
@@ -58,7 +57,6 @@ export const recipes = [
       ['下面に焼き色がついたものから返す。', { check: 'i:pork', state: '厚い一枚を切り開き、中心に赤みが残っていないことも確認する。' }],
       [use('s:salt'), 'と', use('s:pepper'), 'を全体に振って混ぜ、温かい', use('b:rice'), 'に盛る。'],
     ],
-    cooking: { vessels: [{ kind: 'pan', diameterCm: 28 }], maxPerBatch: 2 },
   },
   {
     id: 'r:tofu-steak',
@@ -75,7 +73,6 @@ export const recipes = [
       ['フライパンに', use('s:oil'), 'を中火で熱し、切り口を下にして並べる。底が色づいたら形を保ったまま返し、反対側にも焼き色をつける。'],
       ['弱火に落として', use('s:soy'), 'を回し、両面に香りをつけて温かい', use('b:rice'), 'に盛る。'],
     ],
-    cooking: { vessels: [{ kind: 'pan', diameterCm: 28 }], maxPerBatch: 2 },
   },
   {
     id: 'r:onion-steak',
@@ -92,7 +89,6 @@ export const recipes = [
       ['フライパンに', use('s:oil'), 'を熱して切り口を焼き、色づいたら裏返す。ふたをして弱火にし、中心まで柔らかくする。'],
       [use('s:soy'), 'に', use('s:sugar'), 'を混ぜて加え、弱火のまま両面に絡める。温かい', use('b:rice'), 'の上に並べる。'],
     ],
-    cooking: { vessels: [{ kind: 'pan', diameterCm: 28 }], maxPerBatch: 2 },
   },
   {
     id: 'r:teriyaki-chicken-rice',
@@ -109,7 +105,6 @@ export const recipes = [
       ['皮に焼き色がついたら返し、ふたをして火を少し弱める。', { check: 'i:chicken', state: '厚い一切れを切り、中心が白く不透明になったことも確認する。' }],
       [use('s:soy'), 'と', use('s:sugar'), 'を加え、ふたを外して煮絡める。表面に照りが出たら温かい', use('b:rice'), 'に盛る。'],
     ],
-    cooking: { vessels: [{ kind: 'pan', diameterCm: 28 }], maxPerBatch: 2 },
   },
   {
     id: 'r:pork-cabbage',
@@ -126,7 +121,6 @@ export const recipes = [
       ['フライパンで', use('s:oil'), 'を熱して', use('i:pork'), 'を広げ、片面ずつ焼く。', { check: 'i:pork', state: '厚い一枚を切って、切り口の中心に赤みがないことも確認する。' }],
       ['芯、葉の順で加えて炒め、しんなりしたら最初に溶いた調味液を絡める。温かい', use('b:rice'), 'にのせる。'],
     ],
-    cooking: { vessels: [{ kind: 'pan', diameterCm: 26 }], maxPerBatch: 1 },
   },
   {
     id: 'r:onion-egg-rice',
@@ -143,7 +137,6 @@ export const recipes = [
       ['鍋に', use('water'), '、', use('s:soy'), '、', use('s:sugar'), '、', use('s:dashi'), 'と切った具を入れ、縁が透けるまで中火で煮る。'],
       ['溶いた液を円を描くように注ぎ、ふたをして弱火で煮る。', { check: 'i:egg', state: '黄身と白身が固まり、どこにも液状の部分が残らないことを確認する。' }, '温かい', use('b:rice'), 'に盛る。'],
     ],
-    cooking: { vessels: [{ kind: 'pot', capacityMl: 2000 }], maxPerBatch: 2 },
   },
   {
     id: 'r:miso-tofu-mince',
@@ -168,7 +161,6 @@ export const recipes = [
       ],
       ['水切りした具を手で大きく割って入れ、合わせた調味液を注ぐ。余分な汁気がなくなるまで炒め、温かい', use('b:rice'), 'に盛る。'],
     ],
-    cooking: { vessels: [{ kind: 'pan', diameterCm: 28 }], maxPerBatch: 2 },
   },
   {
     id: 'r:chicken-shimeji',
@@ -190,7 +182,6 @@ export const recipes = [
       ],
       ['ふたを外して汁気を飛ばし、', use('s:salt'), 'と', use('s:pepper'), 'を振る。温かい', use('b:rice'), 'に盛る。'],
     ],
-    cooking: { vessels: [{ kind: 'pan', diameterCm: 28 }], maxPerBatch: 2 },
   },
   {
     id: 'r:carrot-dashi-rice',
@@ -207,7 +198,6 @@ export const recipes = [
       ['しんなりしたら温かい', use('b:rice'), 'を加え、へらで大きな塊をほぐしながら混ぜる。'],
       [use('s:dashi'), 'と', use('s:salt'), 'を全体に散らし、粒がぱらりとするまで返しながら炒める。'],
     ],
-    cooking: { vessels: [{ kind: 'pan', diameterCm: 26 }], maxPerBatch: 1 },
   },
   {
     id: 'r:green-onion-sesame-rice',
@@ -223,7 +213,6 @@ export const recipes = [
       ['フライパンを中火にかけて', use('s:sesame-oil'), 'を熱し、', use('i:green-onion'), 'を入れて香りが立つまで炒める。'],
       ['温かい', use('b:rice'), 'を加えてほぐしながら炒め、', use('s:salt'), 'を全体に振って混ぜる。'],
     ],
-    cooking: { vessels: [{ kind: 'pan', diameterCm: 28 }], maxPerBatch: 2 },
   },
   {
     id: 'r:napa-cabbage-egg-rice',
@@ -249,7 +238,6 @@ export const recipes = [
       ],
       ['温かい', use('b:rice'), 'を加えて全体をほぐし、', use('s:salt'), 'と', use('s:pepper'), 'で味をととのえて炒め合わせる。'],
     ],
-    cooking: { vessels: [{ kind: 'pan', diameterCm: 28 }], maxPerBatch: 2 },
   },
   {
     id: 'r:green-pepper-pork-rice',
@@ -276,13 +264,12 @@ export const recipes = [
       ],
       [use('s:soy'), 'と', use('s:sugar'), 'を回し入れて煮絡め、温かい', use('b:rice'), 'に盛る。'],
     ],
-    cooking: { vessels: [{ kind: 'pan', diameterCm: 28 }], maxPerBatch: 2 },
   },
   // 麺
   {
     id: 'r:salt-cabbage-yakisoba',
     name: 'キャベツの塩だし焼きそば',
-    category: 'noodles',
+    category: 'yakisoba',
     minutes: 11,
     status: '未確認',
     lines: [
@@ -294,12 +281,11 @@ export const recipes = [
       ['フライパンに', use('s:oil'), 'を広げ、中火で芯を炒める。芯が透けてきたら葉を加えて返す。'],
       [use('b:yakisoba'), 'を入れて先に作った調味液を回しかけ、ほぐしながら炒める。汁気がなくなったら軽く焼き色をつける。'],
     ],
-    cooking: { vessels: [{ kind: 'pan', diameterCm: 26 }], maxPerBatch: 1 },
   },
   {
     id: 'r:shimeji-soy-pasta',
     name: 'しめじの焦がし醤油パスタ',
-    category: 'noodles',
+    category: 'pasta',
     minutes: 16,
     status: '未確認',
     lines: [
@@ -311,12 +297,11 @@ export const recipes = [
       ['フライパンに', use('s:oil'), 'を熱し、ばらした具を広げる。片面が色づいてから返し、全体がしんなりするまで加熱する。'],
       ['ざるに上げた分を加える。空けた鍋肌に', use('s:soy'), 'を流し、香りが立ったところで全体を手早く返す。'],
     ],
-    cooking: { vessels: [{ kind: 'pot', capacityMl: 3000 }, { kind: 'pan', diameterCm: 26 }], maxPerBatch: 1 },
   },
   {
     id: 'r:salt-sprouts',
     name: 'もやしの塩こしょう焼きそば',
-    category: 'noodles',
+    category: 'yakisoba',
     minutes: 10,
     status: '未確認',
     lines: [
@@ -328,12 +313,11 @@ export const recipes = [
       [use('b:yakisoba'), 'を広げ、下面が軽く色づいたら返してほぐす。水切りした具を加えて、全体が熱くなって透き通るまで炒める。'],
       [use('s:salt'), 'と', use('s:pepper'), 'を散らし、余分な水気が飛ぶまで混ぜる。'],
     ],
-    cooking: { vessels: [{ kind: 'pan', diameterCm: 26 }], maxPerBatch: 1 },
   },
   {
     id: 'r:komatsuna-udon',
     name: '小松菜のかけうどん',
-    category: 'noodles',
+    category: 'udon',
     minutes: 10,
     status: '未確認',
     lines: [
@@ -345,12 +329,11 @@ export const recipes = [
       ['鍋に', use('water'), 'と', use('s:mentsuyu'), 'を入れて中火にかける。沸いたら茎を先に煮て、しんなりしてきたら葉を加える。'],
       [use('b:udon'), 'を袋の表示どおり電子レンジで温めて器に入れ、鍋の中身をかける。'],
     ],
-    cooking: { vessels: [{ kind: 'pot', capacityMl: 3000 }], maxPerBatch: 2 },
   },
   {
     id: 'r:mince-miso-udon',
     name: '甘味噌そぼろの混ぜうどん',
-    category: 'noodles',
+    category: 'udon',
     minutes: 14,
     status: '未確認',
     lines: [
@@ -370,12 +353,11 @@ export const recipes = [
       ],
       ['溶いておいた調味液を加えて軽く煮詰め、温めておいた主食と絡める。'],
     ],
-    cooking: { vessels: [{ kind: 'pan', diameterCm: 28 }], maxPerBatch: 2 },
   },
   {
     id: 'r:potato-yakisoba',
     name: 'じゃがいもの醤油焼きそば',
-    category: 'noodles',
+    category: 'yakisoba',
     minutes: 17,
     status: '未確認',
     lines: [
@@ -387,12 +369,11 @@ export const recipes = [
       ['フライパンに', use('s:oil'), 'を熱して角切りを並べ、中火で返しながら、竹串が中心まですっと通るまで焼く。'],
       [use('b:yakisoba'), 'と', use('water'), 'を入れ、ほぐしながら炒める。汁気が飛んだら', use('s:soy'), 'と', use('s:pepper'), 'を絡める。'],
     ],
-    cooking: { vessels: [{ kind: 'pan', diameterCm: 26 }], maxPerBatch: 1 },
   },
   {
     id: 'r:onion-egg-udon',
     name: '玉ねぎと卵の味噌煮込みうどん',
-    category: 'noodles',
+    category: 'udon',
     minutes: 15,
     status: '未確認',
     lines: [
@@ -404,12 +385,11 @@ export const recipes = [
       ['弱火に落として', use('s:miso'), 'を溶かす。', use('b:udon'), 'を袋の表示どおり電子レンジで温めて鍋に加える。'],
       [use('i:egg'), 'を重ならない場所に割り入れ、ふたをして弱火で煮る。', { check: 'i:egg', state: '黄身と白身が中まで固まり、液状の部分がなくなったら火を止める。' }],
     ],
-    cooking: { vessels: [{ kind: 'pot', capacityMl: 3000 }], maxPerBatch: 2 },
   },
   {
     id: 'r:pork-greens',
     name: '豚こまと小松菜の醤油焼きそば',
-    category: 'noodles',
+    category: 'yakisoba',
     minutes: 15,
     status: '未確認',
     lines: [
@@ -438,12 +418,11 @@ export const recipes = [
         'を絡める。',
       ],
     ],
-    cooking: { vessels: [{ kind: 'pan', diameterCm: 26 }], maxPerBatch: 1 },
   },
   {
     id: 'r:chicken-shimeji-udon',
     name: '鶏ももとしめじのだしうどん',
-    category: 'noodles',
+    category: 'udon',
     minutes: 18,
     status: '未確認',
     lines: [
@@ -462,12 +441,11 @@ export const recipes = [
       ],
       ['鍋に', use('s:soy'), 'と', use('s:salt'), 'を入れる。', use('b:udon'), 'を袋の表示どおり電子レンジで温めて器に移し、鍋の中身をかける。'],
     ],
-    cooking: { vessels: [{ kind: 'pot', capacityMl: 3000 }], maxPerBatch: 2 },
   },
   {
     id: 'r:carrot-mince-pasta',
     name: 'にんじんとそぼろの甘辛パスタ',
-    category: 'noodles',
+    category: 'pasta',
     minutes: 20,
     status: '未確認',
     lines: [
@@ -487,12 +465,11 @@ export const recipes = [
       ],
       ['短冊切りにした具を加えてしんなりするまで炒める。ざるに上げた分を入れ、', use('s:soy'), 'と', use('s:sugar'), 'を加えてさっと混ぜる。'],
     ],
-    cooking: { vessels: [{ kind: 'pot', capacityMl: 3000 }, { kind: 'pan', diameterCm: 26 }], maxPerBatch: 1 },
   },
   {
     id: 'r:green-onion-udon',
     name: '長ねぎのかけうどん',
-    category: 'noodles',
+    category: 'udon',
     minutes: 9,
     status: '未確認',
     lines: [
@@ -503,12 +480,11 @@ export const recipes = [
       ['鍋に', use('water'), 'と', use('s:mentsuyu'), 'を入れて中火にかけ、沸いたら火を弱める。'],
       [use('b:udon'), 'を袋の表示どおり電子レンジで温めて器に入れ、鍋の中身をかける。', use('i:green-onion'), 'を散らす。'],
     ],
-    cooking: { vessels: [{ kind: 'pot', capacityMl: 3000 }], maxPerBatch: 2 },
   },
   {
     id: 'r:napa-cabbage-yakisoba',
     name: '白菜の醤油焼きそば',
-    category: 'noodles',
+    category: 'yakisoba',
     minutes: 11,
     status: '未確認',
     lines: [
@@ -520,12 +496,11 @@ export const recipes = [
       ['フライパンに', use('s:oil'), 'を広げ、中火で芯を炒める。芯が透けてきたら葉を加えてしんなりするまで炒める。'],
       [use('b:yakisoba'), 'と', use('water'), 'を入れてほぐし、汁気が引いたら', use('s:soy'), 'を回しかけて炒め合わせる。'],
     ],
-    cooking: { vessels: [{ kind: 'pan', diameterCm: 26 }], maxPerBatch: 1 },
   },
   {
     id: 'r:green-pepper-sesame-yakisoba',
     name: 'ピーマンのごま醤油焼きそば',
-    category: 'noodles',
+    category: 'yakisoba',
     minutes: 10,
     status: '未確認',
     lines: [
@@ -537,12 +512,11 @@ export const recipes = [
       ['フライパンに', use('s:sesame-oil'), 'を熱し、', use('i:green-pepper'), 'を中火で炒める。緑が鮮やかになってしんなりしたら火を弱める。'],
       [use('b:yakisoba'), 'と', use('water'), 'を入れてほぐし、', use('s:soy'), 'を回しかけて全体を炒め合わせる。'],
     ],
-    cooking: { vessels: [{ kind: 'pan', diameterCm: 26 }], maxPerBatch: 1 },
   },
   {
     id: 'r:green-pepper-udon',
     name: 'ピーマンの焼きうどん',
-    category: 'noodles',
+    category: 'udon',
     minutes: 9,
     status: '未確認',
     lines: [
@@ -554,7 +528,6 @@ export const recipes = [
       ['フライパンに', use('s:oil'), 'を熱し、', use('i:green-pepper'), 'を中火で炒める。緑が鮮やかになったら', use('b:udon'), 'を加えて炒める。'],
       [use('s:soy'), 'と', use('s:sugar'), 'を回しかけ、香ばしい香りが立つまで炒め合わせる。'],
     ],
-    cooking: { vessels: [{ kind: 'pan', diameterCm: 26 }], maxPerBatch: 1 },
   },
   // 鍋
   {
@@ -572,7 +545,6 @@ export const recipes = [
       [use('water'), 'に', use('s:dashi'), 'と', use('s:soy'), 'を混ぜて注ぎ、ふたをして中火にかける。煮立ったら弱めの中火にし、途中で層を少し開いて煮汁を行き渡らせる。'],
       [{ check: 'i:pork', state: '重なったところから厚い一枚を取り、中心に赤みが残っていないことも確認する。' }, '芯まで柔らかくなったら火を止める。'],
     ],
-    cooking: { vessels: [{ kind: 'pot', capacityMl: 4000 }], maxPerBatch: 2 },
   },
   {
     id: 'r:chicken-shimeji-hotpot',
@@ -596,7 +568,6 @@ export const recipes = [
       ],
       ['火を弱め、鍋の煮汁で', use('s:miso'), 'を溶き入れ、全体が温まったら火を止める。'],
     ],
-    cooking: { vessels: [{ kind: 'pot', capacityMl: 3000 }], maxPerBatch: 2 },
   },
   {
     id: 'r:tofu-potato-hotpot',
@@ -613,7 +584,6 @@ export const recipes = [
       ['鍋に', use('water'), '、', use('s:dashi'), 'と半月切りを入れて中火にかける。厚い一切れにも竹串がすっと通るまで煮る。'],
       ['残りの具を加えて中まで温める。弱火にしてから鍋の煮汁で', use('s:miso'), 'を溶き入れる。'],
     ],
-    cooking: { vessels: [{ kind: 'pot', capacityMl: 3000 }], maxPerBatch: 2 },
   },
   {
     id: 'r:chicken-potato-hotpot',
@@ -637,7 +607,6 @@ export const recipes = [
         'を加える。',
       ],
     ],
-    cooking: { vessels: [{ kind: 'pot', capacityMl: 3000 }], maxPerBatch: 2 },
   },
   {
     id: 'r:mince-potato-hotpot',
@@ -660,7 +629,6 @@ export const recipes = [
         'を入れる。',
       ],
     ],
-    cooking: { vessels: [{ kind: 'pot', capacityMl: 3000 }], maxPerBatch: 2 },
   },
   {
     id: 'r:greens-tofu',
@@ -677,7 +645,6 @@ export const recipes = [
       ['鍋に', use('water'), '、', use('s:dashi'), '、', use('s:salt'), 'を入れて中火で沸かす。大きく切った具と茎を先に入れ、中心まで温まるのを待つ。'],
       ['最後に葉を加えて沈める。葉がしんなりしたら火を止める。'],
     ],
-    cooking: { vessels: [{ kind: 'pot', capacityMl: 3000 }], maxPerBatch: 2 },
   },
   {
     id: 'r:pork-sprouts-hotpot',
@@ -694,7 +661,6 @@ export const recipes = [
       ['再び煮立ったら', use('i:sprouts'), 'を加え、中火で全体に火を通す。', { check: 'i:pork', state: '厚い一枚を切って、中心まで赤みがないことも確認する。' }],
       ['後から加えた具が透き通ったら、', use('s:salt'), 'と', use('s:pepper'), 'を入れて煮汁を混ぜる。'],
     ],
-    cooking: { vessels: [{ kind: 'pot', capacityMl: 3000 }], maxPerBatch: 2 },
   },
   {
     id: 'r:tofu-carrot-hotpot',
@@ -711,7 +677,6 @@ export const recipes = [
       ['鍋に', use('water'), '、', use('s:dashi'), '、', use('s:soy'), '、', use('s:sugar'), 'と半月切りを入れる。ふつふつする火加減で、半月切りが柔らかくなるまで煮る。'],
       ['残りの具を加え、崩れないよう煮汁をすくってかけながら中まで温める。'],
     ],
-    cooking: { vessels: [{ kind: 'pot', capacityMl: 3000 }], maxPerBatch: 2 },
   },
   {
     id: 'r:chicken-onion-hotpot',
@@ -728,7 +693,6 @@ export const recipes = [
       ['鍋に', use('s:oil'), 'を熱し、角切りを皮から中火で焼く。皮が色づいたら返し、くし形の具と', use('water'), '、', use('s:soy'), '、', use('s:sugar'), 'を加える。'],
       ['ふたをして火を弱め、くし形の具が透けるまで煮る。', { check: 'i:chicken', state: '厚い一切れの中心を切り、白く不透明になったことも確認する。' }],
     ],
-    cooking: { vessels: [{ kind: 'pot', capacityMl: 3000 }], maxPerBatch: 1 },
   },
   {
     id: 'r:sprout-egg',
@@ -757,7 +721,6 @@ export const recipes = [
       [use('i:egg'), 'を別の器で溶き、煮立った鍋に少しずつ円を描くように流す。'],
       ['弱火に落として加熱する。', { check: 'i:egg', state: '黄身と白身が全体に固まって液状の部分がなくなったことを確かめて火を止める。' }],
     ],
-    cooking: { vessels: [{ kind: 'pot', capacityMl: 3000 }], maxPerBatch: 2 },
   },
   {
     id: 'r:green-onion-dashi-hotpot',
@@ -773,7 +736,6 @@ export const recipes = [
       ['鍋に', use('water'), 'と', use('s:dashi'), 'を入れて中火にかけ、沸いたら白い部分を加えて煮る。'],
       ['白い部分が柔らかくなったら緑の部分を加え、', use('s:soy'), 'を入れて味を調えてから火を止める。'],
     ],
-    cooking: { vessels: [{ kind: 'pot', capacityMl: 3000 }], maxPerBatch: 2 },
   },
   {
     id: 'r:napa-cabbage-tofu-hotpot',
@@ -790,6 +752,5 @@ export const recipes = [
       ['鍋に', use('water'), '、', use('s:dashi'), '、', use('s:salt'), 'を入れて中火で沸かし、芯を先に入れて柔らかくなるまで煮る。'],
       ['葉と', use('i:tofu'), 'を加えて中まで温め、葉がしんなりしたら火を止める。'],
     ],
-    cooking: { vessels: [{ kind: 'pot', capacityMl: 3000 }], maxPerBatch: 2 },
   },
 ] as const satisfies readonly Recipe[]

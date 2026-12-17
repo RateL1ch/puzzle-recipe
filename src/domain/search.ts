@@ -1,4 +1,4 @@
-import type { Filter, IngredientId, ItemId, Recipe, RecipeId } from '../types'
+import type { Filter, IngredientId, ItemId, Recipe, RecipeId, SeasoningId, StapleId } from '../types'
 
 type Almost = Readonly<{ recipe: Recipe, missingId: IngredientId }>
 export type SearchResult = 'emptySelection' | Readonly<{
@@ -14,10 +14,15 @@ function isIngredient(id: ItemId): id is IngredientId {
   return id.startsWith('i:')
 }
 
+function isStapleOrSeasoning(id: ItemId): id is StapleId | SeasoningId {
+  return id.startsWith('b:') || id.startsWith('s:')
+}
+
 export function search(
   recipes: readonly Recipe[],
   selected: ReadonlySet<IngredientId>,
   category: Filter,
+  absent: ReadonlySet<StapleId | SeasoningId>,
 ): SearchResult {
   if (selected.size === 0) return 'emptySelection'
 
@@ -25,6 +30,8 @@ export function search(
   const almost: Almost[] = []
   for (const recipe of recipes) {
     if (category !== 'all' && recipe.category !== category) continue
+    // A recipe that needs a staple or seasoning the user does not have is left out of both groups.
+    if (recipe.lines.some(({ id }) => isStapleOrSeasoning(id) && absent.has(id))) continue
 
     const missing = new Set<IngredientId>()
     for (const { id } of recipe.lines) {
