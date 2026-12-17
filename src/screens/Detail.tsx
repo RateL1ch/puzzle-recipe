@@ -52,12 +52,11 @@ function AmountRows({ lines, names, specs }: AmountListProps) {
   )
 }
 
-export function Detail({ recipe, catalog, names, servings, saved, backToSaved, onBack, onSave, onServings }: Props) {
-  const { total, seasoningWarning } = portions(recipe, servings)
+export function Detail({ recipe, names, servings, saved, backToSaved, onBack, onSave, onServings }: Props) {
+  const { total } = portions(recipe, servings)
   const specs = new Map<ItemId, string>()
-  for (const food of [...catalog.ingredients, ...catalog.staples, ...catalog.seasonings]) {
-    if (food.spec) specs.set(food.id, food.spec)
-  }
+  // 分量の前提になる濃縮倍率だけを出す。ほかの想定品はデータに残すが表示しない。
+  specs.set('s:mentsuyu', '3倍濃縮')
 
   return (
     <>
@@ -82,9 +81,6 @@ export function Detail({ recipe, catalog, names, servings, saved, backToSaved, o
             </button>
           ))}
         </div>
-        {seasoningWarning && (
-          <p className="notice">味付けは控えめに。火が通ってから味をみて、分量を目安に調整してください。</p>
-        )}
         <div className="portion-block">
           <h3>合計（{servings}人分）</h3>
           <AmountList lines={total} names={names} specs={specs} />

@@ -9,7 +9,6 @@ export type PortionLine = Readonly<{
 
 export type Portions = Readonly<{
   total: readonly PortionLine[]
-  seasoningWarning: boolean
 }>
 
 function gcd(a: number, b: number): number {
@@ -49,7 +48,6 @@ export function portions(recipe: Recipe, servings: Servings): Portions {
     throw new RangeError('Servings must be an integer from 1 to 4')
   }
   const { lines } = recipe
-  const hasSeasoning = lines.some(line => line.id.startsWith('s:'))
   for (const { id, perPerson: { n, d } } of lines) {
     if (!Number.isSafeInteger(n) || n <= 0 || !Number.isSafeInteger(4 * n) ||
         !Number.isSafeInteger(d) || d <= 0 || (d !== 1 && !id.startsWith('s:'))) {
@@ -63,5 +61,5 @@ export function portions(recipe: Recipe, servings: Servings): Portions {
     const amount = { n: numerator / divisor, d: d / divisor }
     return { id, unit, amount, text: formatAmount(amount, unit) }
   })
-  return { total, seasoningWarning: servings >= 3 && hasSeasoning }
+  return { total }
 }

@@ -5,7 +5,7 @@ import type { Catalog, Filter, ItemId, Preferences, Recipe } from '../types'
 import { RecipeCard } from './RecipeCard'
 
 const filters = [
-  ['all', 'すべて'], ['rice', 'ご飯'], ['udon', 'うどん'], ['pasta', 'パスタ'], ['yakisoba', '焼きそば'], ['hotpot', '鍋'],
+  ['all', 'すべて'], ['rice', 'ご飯'], ['bread', 'パン'], ['udon', 'うどん'], ['pasta', 'パスタ'], ['yakisoba', '焼きそば'], ['hotpot', '鍋'],
 ] as const satisfies readonly (readonly [Filter, string])[]
 
 type Props = {

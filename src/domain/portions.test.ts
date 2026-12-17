@@ -44,11 +44,6 @@ describe('portions (R-08)', () => {
     ])
   })
 
-  it('sets the seasoning warning only for 3 or 4 servings with seasoning', () => {
-    expect(counts.map(count => portions(recipe, count).seasoningWarning)).toEqual([false, false, true, true])
-    expect(portions({ ...recipe, lines: lines.slice(0, 4) }, 4).seasoningWarning).toBe(false)
-  })
-
   it.each([
     { n: 0, d: 1 }, { n: -1, d: 1 }, { n: 1.5, d: 1 }, { n: Infinity, d: 1 },
     { n: 1, d: 0 }, { n: 1, d: -1 }, { n: 1, d: 1.5 }, { n: 1, d: NaN },

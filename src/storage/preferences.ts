@@ -39,7 +39,7 @@ function readServings(value: string | undefined): Servings {
 }
 
 function readCategory(value: string | undefined): Filter {
-  if (value === 'rice' || value === 'udon' || value === 'pasta' || value === 'yakisoba' || value === 'hotpot') return value
+  if (value === 'rice' || value === 'bread' || value === 'udon' || value === 'pasta' || value === 'yakisoba' || value === 'hotpot') return value
   return 'all'
 }
 

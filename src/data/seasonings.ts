@@ -11,4 +11,7 @@ export const seasonings = [
   { id: 's:mentsuyu', name: 'めんつゆ', allergens: ['小麦', '大豆'], possible: ['さば'], spec: '小麦・大豆を使う3倍濃縮のかつおつゆ（肉つゆなどの専用つゆを除く）' },
   { id: 's:sesame-oil', name: 'ごま油', allergens: ['ごま'], possible: [], spec: '純正ごま油（調合ごま油を除く）' },
   { id: 's:chicken-stock', name: '鶏がらスープの素', allergens: ['鶏肉'], possible: ['小麦', '乳', 'ごま', '大豆', '豚肉'], spec: '顆粒' },
+  { id: 's:mayonnaise', name: 'マヨネーズ', allergens: ['卵'], possible: ['乳', '大豆'], spec: '市販のマヨネーズ（卵を使うもの）' },
+  { id: 's:ketchup', name: 'ケチャップ', allergens: [], possible: [], spec: 'トマトケチャップ' },
+  { id: 's:butter', name: 'バター', allergens: ['乳'], possible: [], spec: '無塩バター' },
 ] as const satisfies readonly Seasoning[]

@@ -201,3 +201,14 @@ footer nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 1re
   }
   .menu-toggle, .menu-backdrop { display: none; }
 }
+
+/* まずそろえる・このサイトについて */
+.lead { margin-top: 8px; font-size: 1.0625rem; color: var(--green); }
+.starter-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 9px 0 0; padding: 0; list-style: none; }
+.starter-list li { padding: 6px 10px; border: 1px solid var(--line); border-radius: 11px; background: var(--card); font-weight: 700; }
+.saved-list h2 { font-size: 1.25rem; margin-top: 6px; }
+.about-intro { margin-top: 13px; }
+.about-body h2 { font-size: 1.25rem; }
+.about-body h3 { font-size: 1.0625rem; margin-top: 13px; }
+.about-body p { margin-top: 4px; }
+.about-next { margin-top: 18px; text-align: center; }

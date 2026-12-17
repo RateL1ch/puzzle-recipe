@@ -41,6 +41,20 @@ const expectedMaster: Record<FoodId, readonly [readonly Allergen[], readonly All
   's:mentsuyu': [['小麦', '大豆'], ['さば']],
   's:sesame-oil': [['ごま'], []],
   's:chicken-stock': [['鶏肉'], ['乳', '小麦', 'ごま', '大豆', '豚肉']],
+  'i:sausage': [[], ['豚肉', '牛肉', '鶏肉', '卵', '乳', '小麦', '大豆']],
+  'i:bacon': [['豚肉'], []],
+  'i:tuna-can': [[], ['大豆']],
+  'i:tomato-can': [[], []],
+  'i:corn-can': [[], []],
+  'i:kimchi': [[], ['えび', 'いか', 'さば']],
+  'i:cheese': [['乳'], []],
+  'i:natto': [['大豆'], []],
+  'i:aburaage': [['大豆'], []],
+  'i:frozen-spinach': [[], []],
+  'b:bread': [['小麦'], ['乳', '卵', '大豆']],
+  's:mayonnaise': [['卵'], ['乳', '大豆']],
+  's:ketchup': [[], []],
+  's:butter': [['乳'], []],
 }
 
 function usedItems(recipe: Recipe): ItemId[] {
@@ -116,7 +130,7 @@ describe('初期マスタ', () => {
       expect([...food!.allergens].sort(), id).toEqual([...allergens].sort())
       expect([...food!.possible].sort(), id).toEqual([...possible].sort())
     }
-    expect(catalog.seasonings).toHaveLength(10)
+    expect(catalog.seasonings).toHaveLength(13)
   })
 
   it('ID・名称・分類とアレルゲンの重複を検査する', () => {
@@ -205,8 +219,8 @@ describe('料理の要件', () => {
       expect(recipe.minutes).toBeGreaterThan(0)
     })
 
-    it('D-08 ご飯・うどん・パスタ・焼きそば・鍋のいずれかで、分類と主食が整合する', () => {
-      expect(['rice', 'udon', 'pasta', 'yakisoba', 'hotpot']).toContain(recipe.category)
+    it('D-08 ご飯・パン・うどん・パスタ・焼きそば・鍋のいずれかで、分類と主食が整合する', () => {
+      expect(['rice', 'bread', 'udon', 'pasta', 'yakisoba', 'hotpot']).toContain(recipe.category)
       const staples = recipe.lines.flatMap(line => catalog.staples.filter(staple => staple.id === line.id))
       if (recipe.category === 'hotpot') {
         expect(staples.length).toBeLessThanOrEqual(1)

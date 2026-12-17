@@ -2,6 +2,7 @@ import type { Catalog, Group, IngredientId, Preferences, SeasoningId, StapleId }
 
 const groups = [
   ['meat', '肉'], ['vegetable', '野菜'], ['mushroom', 'きのこ'], ['eggTofu', '卵と豆腐'],
+  ['processed', '加工品・缶詰'], ['frozen', '冷凍'],
 ] as const satisfies readonly (readonly [Group, string])[]
 
 type Props = {

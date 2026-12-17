@@ -1,6 +1,6 @@
 export type Servings = 1 | 2 | 3 | 4
-export type Group = 'meat' | 'vegetable' | 'mushroom' | 'eggTofu'
-export type Category = 'rice' | 'udon' | 'pasta' | 'yakisoba' | 'hotpot'
+export type Group = 'meat' | 'vegetable' | 'mushroom' | 'eggTofu' | 'processed' | 'frozen'
+export type Category = 'rice' | 'bread' | 'udon' | 'pasta' | 'yakisoba' | 'hotpot'
 export type Filter = 'all' | Category
 export type IngredientId = `i:${string}`
 export type StapleId = `b:${string}`
@@ -27,7 +27,7 @@ export type Ingredient = Food<IngredientId> & Readonly<{
   group: Group
   heat: 'meat' | 'egg' | 'other'
 }>
-export type Staple = Food<StapleId> & Readonly<{ kind: 'rice' | 'noodles' }>
+export type Staple = Food<StapleId> & Readonly<{ kind: 'rice' | 'noodles' | 'bread' }>
 export type Seasoning = Food<SeasoningId>
 export type Catalog = Readonly<{
   ingredients: readonly Ingredient[]

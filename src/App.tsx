@@ -2,11 +2,13 @@ import { useEffect, useLayoutEffect, useState, useSyncExternalStore } from 'reac
 import { APP_NAME } from './brand'
 import { catalog, itemNames, recipes } from './data'
 import { savedRecipes, search } from './domain/search'
+import { About } from './screens/About'
 import { Choose } from './screens/Choose'
 import { Detail } from './screens/Detail'
 import { Menu, type MenuScreen } from './screens/Menu'
 import { Pantry } from './screens/Pantry'
 import { Saved } from './screens/Saved'
+import { Starter } from './screens/Starter'
 import { createPreferencesStore } from './storage/preferences'
 import type { Recipe, RecipeId, SeasoningId, StapleId } from './types'
 import './App.css'
@@ -52,6 +54,8 @@ function isWide() {
 function readScreen(hash: string): Screen {
   if (hash === '#pantry') return { name: 'pantry' }
   if (hash === '#saved') return { name: 'saved' }
+  if (hash === '#starter') return { name: 'starter' }
+  if (hash === '#about') return { name: 'about' }
   if (hash.startsWith('#recipe/')) {
     try {
       const recipe = byId.get(decodeURIComponent(hash.slice('#recipe/'.length)))
@@ -199,6 +203,12 @@ function App() {
           )}
           {screen.name === 'saved' && (
             <Saved recipes={savedRecipes(recipes, preferences.saved)} names={itemNames} onBack={backToList} onOpen={openRecipe} />
+          )}
+          {screen.name === 'starter' && (
+            <Starter recipes={recipes} names={itemNames} onBack={backToList} onOpen={openRecipe} />
+          )}
+          {screen.name === 'about' && (
+            <About onBack={backToList} onStarter={() => navigate('#starter', 'about')} />
           )}
           {screen.name === 'detail' && (
             <Detail

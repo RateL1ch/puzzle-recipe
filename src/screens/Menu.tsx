@@ -1,11 +1,13 @@
 import { useEffect, useRef } from 'react'
 
-export type MenuScreen = 'choose' | 'pantry' | 'saved'
+export type MenuScreen = 'choose' | 'pantry' | 'saved' | 'starter' | 'about'
 
 const items = [
   { screen: 'choose', label: '料理一覧', hash: '#choose' },
   { screen: 'pantry', label: '食材を選ぶ', hash: '#pantry' },
   { screen: 'saved', label: '保存した料理', hash: '#saved' },
+  { screen: 'starter', label: 'まずそろえる', hash: '#starter' },
+  { screen: 'about', label: 'このサイトについて', hash: '#about' },
 ] as const satisfies readonly { screen: MenuScreen, label: string, hash: string }[]
 
 type Props = {

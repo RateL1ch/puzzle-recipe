@@ -7,6 +7,7 @@ export { ingredients } from './ingredients'
 export { recipes } from './recipes'
 export { seasonings } from './seasonings'
 export { staples } from './staples'
+export { starter } from './starter'
 
 export const catalog: Catalog = { ingredients, staples, seasonings }
 
