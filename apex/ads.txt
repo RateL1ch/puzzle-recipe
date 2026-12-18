@@ -1,1 +1,1 @@
-# Add the authorized AdSense seller record after the publisher ID is issued.
+google.com, pub-4173938022728182, DIRECT, f08c47fec0942fa0
