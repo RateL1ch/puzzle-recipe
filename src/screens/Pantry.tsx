@@ -1,7 +1,8 @@
-import type { Catalog, Group, IngredientId, Preferences, SeasoningId, StapleId } from '../types'
+import { useState } from 'react'
+import type { Catalog, Ingredient, Group, IngredientId, Preferences, SeasoningId, StapleId } from '../types'
 
 const groups = [
-  ['meat', '肉'], ['vegetable', '野菜'], ['mushroom', 'きのこ'], ['eggTofu', '卵と豆腐'],
+  ['meat', '肉'], ['seafood', '魚介'], ['vegetable', '野菜'], ['mushroom', 'きのこ'], ['eggTofu', '卵と豆腐'],
   ['processed', '加工品・缶詰'], ['frozen', '冷凍'],
 ] as const satisfies readonly (readonly [Group, string])[]
 
@@ -11,12 +12,31 @@ type Props = {
   onBack: () => void
   onSelect: (id: IngredientId, selected: boolean) => void
   onClear: () => void
+  onFavorite: (id: IngredientId, favorite: boolean) => void
   onAbsent: (id: StapleId | SeasoningId, absent: boolean) => void
 }
 
-export function Pantry({ catalog, preferences, onBack, onSelect, onClear, onAbsent }: Props) {
+export function Pantry({ catalog, preferences, onBack, onSelect, onClear, onFavorite, onAbsent }: Props) {
   const { ingredients, staples, seasonings } = catalog
-  const { selected, absent } = preferences
+  const { selected, absent, favorites } = preferences
+  // 編集中は、食材を押すと選択ではなくお気に入りが切り替わる
+  const [editing, setEditing] = useState(false)
+  const favoriteItems = ingredients.filter(ingredient => favorites.has(ingredient.id))
+  const chip = ({ id, name, group }: Ingredient) => (
+    <button
+      type="button"
+      className="chip"
+      data-group={group}
+      key={id}
+      aria-pressed={editing ? favorites.has(id) : selected.has(id)}
+      onClick={() => editing ? onFavorite(id, !favorites.has(id)) : onSelect(id, !selected.has(id))}
+    >
+      {favorites.has(id)
+        ? <><span aria-hidden="true">★</span><span className="sr-only">お気に入り </span></>
+        : <span className="ingredient-dot" aria-hidden="true" />}
+      {name}
+    </button>
+  )
 
   return (
     <>
@@ -33,25 +53,25 @@ export function Pantry({ catalog, preferences, onBack, onSelect, onClear, onAbse
           </div>
           <button type="button" className="clear" disabled={selected.size === 0} onClick={onClear}>選択をクリア</button>
         </div>
-        {groups.map(([group, label]) => (
-          <section className="ingredient-group" key={group} aria-labelledby={`group-${group}`}>
-            <h3 id={`group-${group}`}>{label}</h3>
-            <div className="chips">
-              {ingredients.filter(ingredient => ingredient.group === group).map(({ id, name }) => (
-                <button
-                  type="button"
-                  className="chip"
-                  data-group={group}
-                  key={id}
-                  aria-pressed={selected.has(id)}
-                  onClick={() => onSelect(id, !selected.has(id))}
-                >
-                  <span className="ingredient-dot" aria-hidden="true" />{name}
-                </button>
-              ))}
-            </div>
-          </section>
-        ))}
+        <button type="button" className="button favorite-edit" aria-pressed={editing} onClick={() => setEditing(!editing)}>
+          {editing ? 'お気に入りの編集を終える' : 'お気に入りを編集'}
+        </button>
+        {editing && <p className="notice" role="status">食材を押すと、お気に入り（★）に追加・解除します。</p>}
+        <section className="ingredient-group" aria-labelledby="favorites-title">
+          <h3 id="favorites-title">お気に入り</h3>
+          {favoriteItems.length > 0
+            ? <div className="chips">{favoriteItems.map(chip)}</div>
+            : <p className="time-note">よく使う食材を登録すると、ここにすぐ出ます。</p>}
+        </section>
+        {groups.map(([group, label]) => {
+          const items = ingredients.filter(ingredient => ingredient.group === group)
+          return (
+            <details className="ingredient-group" key={group}>
+              <summary>{label}<span className="group-count">{items.filter(item => selected.has(item.id)).length} / {items.length} 選択</span></summary>
+              <div className="chips">{items.map(chip)}</div>
+            </details>
+          )
+        })}
       </section>
       <section className="picker" aria-labelledby="staples-title">
         <h2 id="staples-title">主食</h2>

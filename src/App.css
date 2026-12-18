@@ -140,6 +140,12 @@ footer { padding-block: 23px 25px; text-align: center; color: var(--muted); }
 
 .ingredient-group { margin-top: .65rem; }
 .ingredient-group h3 { font-size: .9375rem; color: var(--muted); }
+.ingredient-group summary { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; min-height: 44px; font-weight: 700; cursor: pointer; border-bottom: 1px solid var(--line); }
+.ingredient-group summary::before { content: "▸" / ""; color: var(--green); }
+.ingredient-group[open] summary::before { content: "▾" / ""; }
+.group-count { margin-left: auto; color: var(--muted); font-size: .875rem; font-weight: 400; }
+.favorite-edit { margin-top: .5rem; }
+[data-group="seafood"] .ingredient-dot { background: #4f7f99; }
 [data-group="meat"] .ingredient-dot { background: #be715a; }
 [data-group="eggTofu"] .ingredient-dot { background: #cc882e; }
 [data-group="mushroom"] .ingredient-dot { background: #856858; }

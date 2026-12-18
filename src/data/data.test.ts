@@ -110,7 +110,9 @@ function invalidHeating(recipe: Recipe): string[] {
       }
       const hasState = heat === 'meat'
         ? /中心/u.test(part.state) && /赤み|白く不透明/u.test(part.state)
-        : /固ま/u.test(part.state) && /黄身と白身|液状/u.test(part.state)
+        : heat === 'seafood'
+          ? /中心|殻が開/u.test(part.state)
+          : /固ま/u.test(part.state) && /黄身と白身|液状/u.test(part.state)
       if (!hasState) errors.push(`missing state: ${part.check}`)
       checked.add(part.check)
     }
@@ -161,6 +163,10 @@ describe('初期マスタ', () => {
 })
 
 describe('料理の要件', () => {
+  it('食材は100種類', () => {
+    expect(catalog.ingredients).toHaveLength(100)
+  })
+
   it('D-01 初版30品以上、追加3調味料はそれぞれ1品以上', () => {
     expect(recipeData.length).toBeGreaterThanOrEqual(30)
     for (const id of ['s:mentsuyu', 's:sesame-oil', 's:chicken-stock']) {

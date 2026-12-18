@@ -198,7 +198,7 @@ function App() {
           {screen.name === 'pantry' && (
             <Pantry
               catalog={catalog} preferences={preferences} onBack={backToList}
-              onSelect={store.setSelected} onClear={store.clearSelected} onAbsent={store.setAbsent}
+              onSelect={store.setSelected} onClear={store.clearSelected} onFavorite={store.setFavorite} onAbsent={store.setAbsent}
             />
           )}
           {screen.name === 'saved' && (

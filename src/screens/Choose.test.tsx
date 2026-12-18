@@ -6,7 +6,7 @@ import type { Preferences } from '../types'
 import { Choose } from './Choose'
 
 const preferences: Preferences = {
-  selected: new Set(), absent: new Set(['b:rice']), saved: new Set(), servings: 1, category: 'all',
+  selected: new Set(), absent: new Set(['b:rice']), saved: new Set(), favorites: new Set(), servings: 1, category: 'all',
 }
 
 function render(selected: Preferences['selected']) {

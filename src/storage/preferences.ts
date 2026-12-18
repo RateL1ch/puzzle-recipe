@@ -31,6 +31,10 @@ function savedKey(id: RecipeId): string {
   return `${prefix}saved:${id}`
 }
 
+function favoriteKey(id: IngredientId): string {
+  return `${prefix}favorite:${id}`
+}
+
 function readServings(value: string | undefined): Servings {
   if (value === '2') return 2
   if (value === '3') return 3
@@ -50,6 +54,7 @@ export function createPreferencesStore({
     ...Array.from(ingredientIds, selectedKey),
     ...Array.from(absentIds, absentKey),
     ...Array.from(recipeIds, savedKey),
+    ...Array.from(ingredientIds, favoriteKey),
     servingsKey,
     categoryKey,
   ])
@@ -66,6 +71,7 @@ export function createPreferencesStore({
       selected: new Set([...ingredientIds].filter(id => values.get(selectedKey(id)) === '1')),
       absent: new Set([...absentIds].filter(id => values.get(absentKey(id)) === '1')),
       saved: new Set([...recipeIds].filter(id => values.get(savedKey(id)) === '1')),
+      favorites: new Set([...ingredientIds].filter(id => values.get(favoriteKey(id)) === '1')),
       servings: readServings(values.get(servingsKey)),
       category: readCategory(values.get(categoryKey)),
       storageUnavailable: readErrors.size > 0 || pendingWrites.size > 0,
@@ -176,6 +182,11 @@ export function createPreferencesStore({
     setSaved(id: RecipeId, saved: boolean) {
       if (!recipeIds.has(id)) return
       write(savedKey(id), saved ? '1' : null)
+      publish()
+    },
+    setFavorite(id: IngredientId, favorite: boolean) {
+      if (!ingredientIds.has(id)) return
+      write(favoriteKey(id), favorite ? '1' : null)
       publish()
     },
     setServings(servings: Servings) {

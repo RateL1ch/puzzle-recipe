@@ -51,7 +51,7 @@ describe('preferences', () => {
     expect(values).toEqual(new Map([[egg, '1'], [salt, '1'], [first, '1'], [servings, '4'], [category, 'udon']]))
     const b = open()
     expect(b.getSnapshot()).toEqual({
-      selected: new Set(['i:egg']), absent: new Set(['s:salt']), saved: new Set(['r:first']),
+      selected: new Set(['i:egg']), absent: new Set(['s:salt']), saved: new Set(['r:first']), favorites: new Set(),
       servings: 4, category: 'udon', storageUnavailable: false,
     })
     a.setSelected('i:egg', false)
@@ -81,10 +81,11 @@ describe('preferences', () => {
     ]))
     const tab = open()
     expect(tab.getSnapshot()).toEqual({
-      selected: new Set(), absent: new Set(), saved: new Set(), servings: 1, category: 'all', storageUnavailable: false,
+      selected: new Set(), absent: new Set(), saved: new Set(), favorites: new Set(), servings: 1, category: 'all', storageUnavailable: false,
     })
     expect(new Set(storage.getItem.mock.calls.map(([key]) => key)))
-      .toEqual(new Set([egg, tofu, first, second, servings, category, rice, salt]))
+      .toEqual(new Set([egg, tofu, first, second, servings, category, rice, salt,
+        'puzzle-recipe:v1:favorite:i:egg', 'puzzle-recipe:v1:favorite:i:tofu']))
     tab.setSelected('i:unknown' as IngredientId, true)
     tab.setSaved('r:unknown', true)
     tab.setAbsent('s:unknown' as SeasoningId, true)

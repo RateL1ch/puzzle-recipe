@@ -1,5 +1,5 @@
 export type Servings = 1 | 2 | 3 | 4
-export type Group = 'meat' | 'vegetable' | 'mushroom' | 'eggTofu' | 'processed' | 'frozen'
+export type Group = 'meat' | 'seafood' | 'vegetable' | 'mushroom' | 'eggTofu' | 'processed' | 'frozen'
 export type Category = 'rice' | 'bread' | 'udon' | 'pasta' | 'yakisoba' | 'hotpot'
 export type Filter = 'all' | Category
 export type IngredientId = `i:${string}`
@@ -25,7 +25,7 @@ export type Food<I extends FoodId> = Readonly<{
 }>
 export type Ingredient = Food<IngredientId> & Readonly<{
   group: Group
-  heat: 'meat' | 'egg' | 'other'
+  heat: 'meat' | 'egg' | 'seafood' | 'other'
 }>
 export type Staple = Food<StapleId> & Readonly<{ kind: 'rice' | 'noodles' | 'bread' }>
 export type Seasoning = Food<SeasoningId>
@@ -60,6 +60,7 @@ export type Preferences = Readonly<{
   selected: ReadonlySet<IngredientId>
   absent: ReadonlySet<StapleId | SeasoningId>
   saved: ReadonlySet<RecipeId>
+  favorites: ReadonlySet<IngredientId>
   servings: Servings
   category: Filter
 }>
