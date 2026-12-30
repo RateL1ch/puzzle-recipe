@@ -64,18 +64,19 @@ type Season = readonly [id: SeasoningId, unit: '小さじ' | 'ml' | 'g', n: numb
 const seasons = {
   soy: [['s:soy', '小さじ', 2, 1]],
   sweet: [['s:soy', '小さじ', 2, 1], ['s:sugar', '小さじ', 1, 1]],
-  miso: [['s:miso', '小さじ', 2, 1], ['s:sugar', '小さじ', 1, 1]],
+  miso: [['s:miso', '小さじ', 2, 1]],
   men: [['s:mentsuyu', 'ml', 20, 1]],
-  salt: [['s:salt', '小さじ', 1, 4], ['s:pepper', '小さじ', 1, 8]],
-  chicken: [['s:chicken-stock', '小さじ', 1, 2], ['s:pepper', '小さじ', 1, 8]],
+  salt: [['s:salt', '小さじ', 1, 4]],
+  chicken: [['s:chicken-stock', '小さじ', 1, 2]],
   sesame: [['s:sesame-oil', '小さじ', 1, 1, true], ['s:salt', '小さじ', 1, 4]],
-  mayo: [['s:mayonnaise', '小さじ', 2, 1], ['s:soy', '小さじ', 1, 2]],
-  ketchup: [['s:ketchup', '小さじ', 3, 1], ['s:salt', '小さじ', 1, 8]],
+  mayo: [['s:mayonnaise', '小さじ', 2, 1]],
+  ketchup: [['s:ketchup', '小さじ', 3, 1]],
   butter: [['s:butter', 'g', 10, 1, true], ['s:soy', '小さじ', 1, 1]],
+  oilSoy: [['s:oil', '小さじ', 2, 1, true], ['s:soy', '小さじ', 1, 1]],
   oilOnly: [['s:sesame-oil', '小さじ', 1, 1, true]],
   potMen: [['s:mentsuyu', 'ml', 40, 1]],
   potMiso: [['s:miso', '小さじ', 3, 1], ['s:dashi', '小さじ', 1, 2]],
-  potChicken: [['s:chicken-stock', '小さじ', 1, 1], ['s:salt', '小さじ', 1, 4]],
+  potChicken: [['s:chicken-stock', '小さじ', 1, 1]],
   potDashi: [['s:dashi', '小さじ', 1, 1], ['s:soy', '小さじ', 2, 1]],
 } as const satisfies Record<string, readonly Season[]>
 
@@ -168,7 +169,9 @@ function build(
   } else {
     const fatTaste = tastes.find(taste => taste[4])
     const fat: SeasoningId = fatTaste?.[0] ?? 's:oil'
-    if (!fatTaste) lines.push({ id: 's:oil', unit: '小さじ', perPerson: { n: 2, d: 1 } })
+    // 豚バラは自身の脂で炒めるので、油を足さない
+    const fatless = items.includes('pork-belly')
+    if (!fatTaste && !fatless) lines.push({ id: 's:oil', unit: '小さじ', perPerson: { n: 2, d: 1 } })
     const main = of('main').length > 0 ? of('main') : of('late')
     const late = of('main').length > 0 ? of('late') : []
     const steamed = main.some(key => ['gyoza', 'shumai', 'hamburg'].includes(key))
@@ -179,7 +182,7 @@ function build(
     if (steamed || lidded) water('water', 40)
     if (simmered) water('water', 80)
     steps.push([
-      'フライパンに', use(fat), 'を中火で熱し、', ...list(main.map(id)), 'を炒める。',
+      ...(fatless ? ['フライパンを中火で熱し、'] : ['フライパンに', use(fat), 'を中火で熱し、']), ...list(main.map(id)), 'を炒める。',
       ...(steamed ? ['凍ったものには', use('water'), `${part}、ふたをして蒸し焼きにする。`] : []),
       ...(lidded ? [use('water'), 'を加え、ふたをして蒸し焼きにする。'] : []),
       ...(simmered ? [use('water'), 'を加え、汁気が少なくなるまで煮る。'] : []),
@@ -209,7 +212,7 @@ const rows: readonly (readonly [string, ...Row])[] = [
   ['breast-broccoli', '鶏むねとブロッコリーのマヨ丼', 'rice', 16, 'mayo', 'chicken-breast broccoli'],
   ['sasami-cucumber', 'ささみときゅうりのうどん', 'udon', 14, 'men', 'sasami cucumber'],
   ['drumette-taro', '手羽元と里芋の味噌鍋', 'hotpot', 30, 'potMiso', 'drumette taro'],
-  ['beef-burdock', '牛ごぼう丼', 'rice', 18, 'sweet', 'beef burdock'],
+  ['beef-burdock', '牛ごぼう丼', 'rice', 18, 'soy', 'beef burdock'],
   ['salmon-maitake', '鮭とまいたけのバター醤油丼', 'rice', 15, 'butter', 'salmon maitake'],
   ['mackerel-eggplant', 'さばとなすの味噌炒め丼', 'rice', 18, 'miso', 'mackerel eggplant'],
   ['yellowtail-turnip', 'ぶりとかぶのだし鍋', 'hotpot', 18, 'potDashi', 'yellowtail turnip'],
@@ -223,7 +226,7 @@ const rows: readonly (readonly [string, ...Row])[] = [
   ['pumpkin-ganmo', 'かぼちゃとがんもの煮込み鍋', 'hotpot', 20, 'potMen', 'pumpkin ganmo'],
   ['sweet-potato-milk', 'さつまいもの味噌ミルク鍋', 'hotpot', 20, 'potMiso', 'sweet-potato milk'],
   ['lotus-yakitori', 'れんこんと焼き鳥缶の丼', 'rice', 14, 'men', 'lotus yakitori-can'],
-  ['spinach-ham', 'ほうれん草とハムのパスタ', 'pasta', 15, 'butter', 'spinach ham'],
+  ['spinach-ham', 'ほうれん草とハムのパスタ', 'pasta', 15, 'oilSoy', 'spinach ham'],
   ['nira-gyoza', 'にらぎょうざ丼', 'rice', 15, 'soy', 'gyoza nira'],
   ['okra-nametake', 'オクラなめたけうどん', 'udon', 8, 'men', 'okra nametake', true],
   ['goya-saba', 'ゴーヤとさば缶の丼', 'rice', 14, 'miso', 'goya saba-can'],
@@ -237,11 +240,11 @@ const rows: readonly (readonly [string, ...Row])[] = [
   ['shiitake-kamaboko', 'しいたけとかまぼこの鍋', 'hotpot', 12, 'potMen', 'shiitake kamaboko'],
   ['atsuage-konnyaku', '厚揚げとこんにゃくの味噌丼', 'rice', 18, 'miso', 'atsuage konnyaku'],
   ['harusame-wakame', '春雨とわかめの鍋', 'hotpot', 10, 'potChicken', 'harusame wakame'],
-  ['shirataki-hijiki', 'しらたきとひじきの炒め丼', 'rice', 14, 'sweet', 'shirataki hijiki'],
-  ['kiriboshi-soybeans', '切り干し大根と大豆の煮込み丼', 'rice', 18, 'sweet', 'kiriboshi soybeans'],
-  ['kombu-edamame', '塩昆布と枝豆のパスタ', 'pasta', 13, 'butter', 'edamame shio-kombu'],
+  ['shirataki-hijiki', 'しらたきとひじきの炒め丼', 'rice', 14, 'soy', 'shirataki hijiki'],
+  ['kiriboshi-soybeans', '切り干し大根と大豆の煮込み丼', 'rice', 18, 'soy', 'kiriboshi soybeans'],
+  ['kombu-edamame', '塩昆布と枝豆のパスタ', 'pasta', 13, 'oilSoy', 'edamame shio-kombu'],
   ['takana-seafood', '高菜とシーフードの焼きそば', 'yakisoba', 12, 'chicken', 'seafood-mix takana'],
-  ['hamburg-onion', 'ハンバーグ丼', 'rice', 18, 'ketchup', 'hamburg onion'],
+  ['hamburg-onion', 'ハンバーグ丼', 'rice', 18, 'ketchup', 'hamburg'],
 
   ['daikon-satsumaage', '大根とさつま揚げの鍋', 'hotpot', 22, 'potDashi', 'daikon satsumaage'],
 
@@ -253,31 +256,31 @@ const rows: readonly (readonly [string, ...Row])[] = [
   ['breast-zucchini', '鶏むねとズッキーニのパスタ', 'pasta', 18, 'salt', 'chicken-breast zucchini'],
   ['sasami-umeboshi', '梅ささみ丼', 'rice', 12, 'men', 'sasami umeboshi'],
   ['drumette-daikon', '手羽元と大根の鍋', 'hotpot', 30, 'potDashi', 'drumette daikon'],
-  ['beef-tomato', '牛こまとトマトの丼', 'rice', 14, 'sweet', 'beef tomato'],
+  ['beef-tomato', '牛こまとトマトの丼', 'rice', 14, 'soy', 'beef tomato'],
   ['salmon-spinach', '鮭とほうれん草の鍋', 'hotpot', 18, 'potChicken', 'salmon spinach'],
   ['mackerel-turnip', 'さばとかぶの味噌鍋', 'hotpot', 18, 'potMiso', 'mackerel turnip'],
   ['yellowtail-shiitake', 'ぶりとしいたけの照り焼き丼', 'rice', 15, 'sweet', 'yellowtail shiitake'],
   ['cod-enoki', 'たらとえのきのバター丼', 'rice', 15, 'butter', 'cod enoki'],
   ['shrimp-avocado', 'えびアボカド丼', 'rice', 12, 'mayo', 'shrimp avocado'],
   ['squid-okra', 'いかとオクラの丼', 'rice', 12, 'soy', 'squid okra'],
-  ['clam-asparagus', 'あさりとアスパラのパスタ', 'pasta', 16, 'butter', 'clam asparagus'],
-  ['scallop-broccoli', 'ほたてとブロッコリーの丼', 'rice', 15, 'butter', 'scallop broccoli'],
+  ['clam-asparagus', 'あさりとアスパラのパスタ', 'pasta', 16, 'oilSoy', 'clam asparagus'],
+  ['scallop-broccoli', 'ほたてとブロッコリーの丼', 'rice', 15, 'oilSoy', 'scallop broccoli'],
   ['octopus-cucumber', 'たこときゅうりの丼', 'rice', 8, 'sesame', 'octopus cucumber', true],
   ['shirasu-mizuna', 'しらすと水菜のパスタ', 'pasta', 13, 'sesame', 'mizuna shirasu', true],
   ['pumpkin-milk', 'かぼちゃのミルク鍋', 'hotpot', 18, 'potChicken', 'pumpkin milk'],
   ['sweet-potato-hijiki', 'さつまいもとひじきの甘辛丼', 'rice', 18, 'sweet', 'sweet-potato hijiki'],
-  ['lotus-satsumaage', 'れんこんとさつま揚げの丼', 'rice', 14, 'sweet', 'lotus satsumaage'],
+  ['lotus-satsumaage', 'れんこんとさつま揚げの丼', 'rice', 14, 'soy', 'lotus satsumaage'],
   ['burdock-chikuwa', 'ごぼうとちくわのうどん', 'udon', 15, 'men', 'burdock chikuwa'],
   ['eggplant-ham', 'なすとハムのケチャップパスタ', 'pasta', 17, 'ketchup', 'eggplant ham'],
   ['goya-ganmo', 'ゴーヤとがんもの丼', 'rice', 15, 'men', 'goya ganmo'],
   ['lettuce-kanikama', 'レタスとかにかまの焼きそば', 'yakisoba', 10, 'chicken', 'lettuce kanikama'],
   ['bokchoy-shumai', 'チンゲン菜としゅうまいの鍋', 'hotpot', 14, 'potChicken', 'shumai bok-choy'],
   ['taro-konnyaku', '里芋とこんにゃくの味噌鍋', 'hotpot', 22, 'potMiso', 'taro konnyaku'],
-  ['nagaimo-nori', '長芋とのりの焼きうどん', 'udon', 12, 'butter', 'nagaimo nori'],
+  ['nagaimo-nori', '長芋とのりの焼きうどん', 'udon', 12, 'oilSoy', 'nagaimo nori'],
   ['green-bean-yakitori', '焼き鳥缶といんげんの丼', 'rice', 12, 'men', 'green-bean yakitori-can'],
   ['celery-seafood', 'セロリとシーフードのパスタ', 'pasta', 16, 'salt', 'celery seafood-mix'],
   ['toumyou-hanpen', '豆苗とはんぺんのバター丼', 'rice', 9, 'butter', 'toumyou hanpen'],
-  ['maitake-atsuage', 'まいたけと厚揚げの丼', 'rice', 14, 'sweet', 'maitake atsuage'],
+  ['maitake-atsuage', 'まいたけと厚揚げの丼', 'rice', 14, 'soy', 'maitake atsuage'],
   ['eringi-kamaboko', 'エリンギとかまぼこのバター丼', 'rice', 10, 'butter', 'eringi kamaboko'],
   ['harusame-gyoza', 'ぎょうざと春雨の鍋', 'hotpot', 14, 'potChicken', 'gyoza harusame'],
   ['wakame-nametake', 'わかめとなめたけのうどん', 'udon', 7, 'men', 'wakame nametake', true],
@@ -304,10 +307,10 @@ const rows: readonly (readonly [string, ...Row])[] = [
   ['scallop-bean', 'ほたてといんげんのパスタ', 'pasta', 17, 'salt', 'scallop green-bean'],
   ['octopus-kombu', 'たこの塩昆布丼', 'rice', 7, 'oilOnly', 'octopus shio-kombu', true],
   ['shirasu-okra', 'しらすオクラ丼', 'rice', 8, 'soy', 'okra shirasu', true],
-  ['pumpkin-soybeans', 'かぼちゃと大豆の丼', 'rice', 14, 'butter', 'pumpkin soybeans'],
+  ['pumpkin-soybeans', 'かぼちゃと大豆の丼', 'rice', 14, 'oilSoy', 'pumpkin soybeans'],
   ['sweet-potato-atsuage', 'さつまいもと厚揚げの味噌丼', 'rice', 16, 'miso', 'sweet-potato atsuage'],
-  ['lotus-hijiki', 'れんこんとひじきの丼', 'rice', 14, 'sweet', 'lotus hijiki'],
-  ['burdock-shirataki', 'ごぼうとしらたきの丼', 'rice', 18, 'sweet', 'burdock shirataki'],
+  ['lotus-hijiki', 'れんこんとひじきの丼', 'rice', 14, 'soy', 'lotus hijiki'],
+  ['burdock-shirataki', 'ごぼうとしらたきの丼', 'rice', 18, 'soy', 'burdock shirataki'],
   ['broccoli-hamburg', 'ハンバーグとブロッコリーのパスタ', 'pasta', 20, 'ketchup', 'hamburg broccoli'],
   ['spinach-kamaboko', 'ほうれん草とかまぼこのうどん', 'udon', 10, 'men', 'spinach kamaboko'],
   ['asparagus-hanpen', 'アスパラとはんぺんのマヨ丼', 'rice', 10, 'mayo', 'asparagus hanpen'],

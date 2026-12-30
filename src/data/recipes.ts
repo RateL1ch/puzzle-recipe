@@ -34,10 +34,10 @@ export const recipes = [
     status: '未確認',
     lines: [
       pieces('i:egg', 2), grams('b:rice', 180), teaspoons('s:soy', 1),
-      teaspoons('s:sugar', 1, 2), teaspoons('s:oil', 1),
+      teaspoons('s:oil', 1),
     ],
     steps: [
-      [use('i:egg'), 'をよく溶き、', use('s:soy'), 'と', use('s:sugar'), 'を混ぜ込む。'],
+      [use('i:egg'), 'をよく溶き、', use('s:soy'), 'を混ぜ込む。'],
       ['フライパンを中火にかけ、', use('s:oil'), 'が広がったら溶いた液を流す。縁から中央へ寄せるように混ぜる。', { check: 'i:egg', state: '黄身と白身が全体に固まり、液状の部分がなくなるまで炒める。' }],
       ['温かい', use('b:rice'), 'に盛りつける。'],
     ],
@@ -130,11 +130,11 @@ export const recipes = [
     status: '未確認',
     lines: [
       grams('i:onion', 100), pieces('i:egg', 2), grams('b:rice', 180),
-      teaspoons('s:soy', 2), teaspoons('s:sugar', 1), teaspoons('s:dashi', 1, 4), waterMl('water', 80),
+      teaspoons('s:soy', 2), teaspoons('s:dashi', 1, 4), waterMl('water', 80),
     ],
     steps: [
       [use('i:onion'), 'を薄く切る。別の器で', use('i:egg'), 'を溶きほぐす。'],
-      ['鍋に', use('water'), '、', use('s:soy'), '、', use('s:sugar'), '、', use('s:dashi'), 'と切った具を入れ、縁が透けるまで中火で煮る。'],
+      ['鍋に', use('water'), '、', use('s:soy'), '、', use('s:dashi'), 'と切った具を入れ、縁が透けるまで中火で煮る。'],
       ['溶いた液を円を描くように注ぎ、ふたをして弱火で煮る。', { check: 'i:egg', state: '黄身と白身が固まり、どこにも液状の部分が残らないことを確認する。' }, '温かい', use('b:rice'), 'に盛る。'],
     ],
   },
@@ -146,10 +146,10 @@ export const recipes = [
     status: '未確認',
     lines: [
       grams('i:mince', 90), grams('i:tofu', 150), grams('b:rice', 180),
-      teaspoons('s:miso', 2), teaspoons('s:sugar', 1), teaspoons('s:oil', 1), waterMl('water', 20),
+      teaspoons('s:miso', 2), teaspoons('s:oil', 1), waterMl('water', 20),
     ],
     steps: [
-      [use('i:tofu'), 'の水気を切る。小さな器で', use('s:miso'), '、', use('s:sugar'), '、', use('water'), 'を混ぜる。'],
+      [use('i:tofu'), 'の水気を切る。小さな器で', use('s:miso'), '、', use('water'), 'を混ぜる。'],
       [
         'フライパンに',
         use('s:oil'),
@@ -191,12 +191,12 @@ export const recipes = [
     status: '未確認',
     lines: [
       grams('i:carrot', 120), grams('b:rice', 180), teaspoons('s:dashi', 1, 2),
-      teaspoons('s:salt', 1, 8), teaspoons('s:oil', 2),
+      teaspoons('s:oil', 2),
     ],
     steps: [
       [use('i:carrot'), 'を細い短冊にそろえる。フライパンに', use('s:oil'), 'を中火で熱し、短冊を広げて炒める。'],
       ['しんなりしたら温かい', use('b:rice'), 'を加え、へらで大きな塊をほぐしながら混ぜる。'],
-      [use('s:dashi'), 'と', use('s:salt'), 'を全体に散らし、粒がぱらりとするまで返しながら炒める。'],
+      [use('s:dashi'), 'を全体に散らし、粒がぱらりとするまで返しながら炒める。'],
     ],
   },
   {
@@ -362,12 +362,12 @@ export const recipes = [
     status: '未確認',
     lines: [
       grams('i:potato', 150), grams('b:yakisoba', 150), teaspoons('s:soy', 2),
-      teaspoons('s:pepper', 1, 8), teaspoons('s:oil', 2), waterMl('water', 20),
+      teaspoons('s:oil', 2), waterMl('water', 20),
     ],
     steps: [
       [use('i:potato'), 'の皮と芽を除き、5mmほどの角切りにそろえる。'],
       ['フライパンに', use('s:oil'), 'を熱して角切りを並べ、中火で返しながら、竹串が中心まですっと通るまで焼く。'],
-      [use('b:yakisoba'), 'と', use('water'), 'を入れ、ほぐしながら炒める。汁気が飛んだら', use('s:soy'), 'と', use('s:pepper'), 'を絡める。'],
+      [use('b:yakisoba'), 'と', use('water'), 'を入れ、ほぐしながら炒める。汁気が飛んだら', use('s:soy'), 'を絡める。'],
     ],
   },
   {
@@ -394,7 +394,7 @@ export const recipes = [
     status: '未確認',
     lines: [
       grams('i:pork', 100), grams('i:komatsuna', 120), grams('b:yakisoba', 150),
-      teaspoons('s:soy', 2), teaspoons('s:pepper', 1, 8), teaspoons('s:oil', 2), waterMl('water', 20),
+      teaspoons('s:soy', 2), teaspoons('s:oil', 2), waterMl('water', 20),
     ],
     steps: [
       [use('i:komatsuna'), 'を食べやすい長さに切り、茎と葉を分けておく。'],
@@ -413,8 +413,6 @@ export const recipes = [
         use('water'),
         'を入れてほぐし、汁気が引いたら',
         use('s:soy'),
-        'と',
-        use('s:pepper'),
         'を絡める。',
       ],
     ],
@@ -427,7 +425,7 @@ export const recipes = [
     status: '未確認',
     lines: [
       grams('i:chicken', 110), grams('i:shimeji', 90), grams('b:udon', 200),
-      teaspoons('s:dashi', 1, 2), teaspoons('s:soy', 2), teaspoons('s:salt', 1, 8), waterMl('water', 300),
+      teaspoons('s:dashi', 1, 2), teaspoons('s:soy', 2), waterMl('water', 300),
     ],
     steps: [
       [use('i:chicken'), 'を2〜3cm角に切り、', use('i:shimeji'), 'は石づきを落としてほぐす。'],
@@ -439,7 +437,7 @@ export const recipes = [
         'を入れて沸かし、切った角切りと小房を加えて煮る。',
         { check: 'i:chicken', state: '厚い一切れを切り開き、中心が白く不透明になったことも確認する。' },
       ],
-      ['鍋に', use('s:soy'), 'と', use('s:salt'), 'を入れる。', use('b:udon'), 'を袋の表示どおり電子レンジで温めて器に移し、鍋の中身をかける。'],
+      ['鍋に', use('s:soy'), 'を入れる。', use('b:udon'), 'を袋の表示どおり電子レンジで温めて器に移し、鍋の中身をかける。'],
     ],
   },
   {
@@ -521,12 +519,12 @@ export const recipes = [
     status: '未確認',
     lines: [
       grams('i:green-pepper', 80), grams('b:udon', 200), teaspoons('s:oil', 2),
-      teaspoons('s:soy', 2), teaspoons('s:sugar', 1, 2),
+      teaspoons('s:soy', 2),
     ],
     steps: [
       [use('i:green-pepper'), 'は縦に細切りにする。', use('b:udon'), 'は袋の表示どおり電子レンジで温めてほぐしておく。'],
       ['フライパンに', use('s:oil'), 'を熱し、', use('i:green-pepper'), 'を中火で炒める。緑が鮮やかになったら', use('b:udon'), 'を加えて炒める。'],
-      [use('s:soy'), 'と', use('s:sugar'), 'を回しかけ、香ばしい香りが立つまで炒め合わせる。'],
+      [use('s:soy'), 'を回しかけ、香ばしい香りが立つまで炒め合わせる。'],
     ],
   },
   // 鍋
@@ -592,8 +590,7 @@ export const recipes = [
     minutes: 23,
     status: '未確認',
     lines: [
-      grams('i:chicken', 150), grams('i:potato', 170), teaspoons('s:salt', 1, 2),
-      teaspoons('s:pepper', 1, 8), waterMl('water', 320),
+      grams('i:chicken', 150), grams('i:potato', 170), teaspoons('s:salt', 1, 2), waterMl('water', 320),
     ],
     steps: [
       [use('i:potato'), 'の皮と芽を除き、厚さ1cmほどに切る。', use('i:chicken'), 'は2〜3cm角にする。'],
@@ -602,8 +599,6 @@ export const recipes = [
         '根菜に竹串が通るまで煮る。',
         { check: 'i:chicken', state: '厚い一切れを切って、中心が白く不透明になったことも確認する。' },
         use('s:salt'),
-        'と',
-        use('s:pepper'),
         'を加える。',
       ],
     ],
@@ -702,7 +697,7 @@ export const recipes = [
     status: '未確認',
     lines: [
       grams('i:sprouts', 200), pieces('i:egg', 2), teaspoons('s:dashi', 1, 2),
-      teaspoons('s:soy', 2), teaspoons('s:salt', 1, 8), waterMl('water', 280),
+      teaspoons('s:soy', 2), waterMl('water', 280),
     ],
     steps: [
       [
@@ -712,8 +707,6 @@ export const recipes = [
         use('s:dashi'),
         '、',
         use('s:soy'),
-        '、',
-        use('s:salt'),
         'を入れて沸かす。',
         use('i:sprouts'),
         'を加え、透き通るまで煮る。',
@@ -815,12 +808,12 @@ export const recipes = [
     minutes: 10,
     status: '未確認',
     lines: [
-      pieces('i:egg', 1), grams('i:kimchi', 60), grams('b:rice', 180), teaspoons('s:sesame-oil', 1), teaspoons('s:soy', 1),
+      pieces('i:egg', 1), grams('i:kimchi', 60), grams('b:rice', 180), teaspoons('s:sesame-oil', 1),
     ],
     steps: [
       [use('i:egg'), 'をよく溶いておく。フライパンに', use('s:sesame-oil'), 'を熱し、汁気を切った', use('i:kimchi'), 'を中火で炒める。'],
       ['溶いた', use('i:egg'), 'を流し入れ、大きくかき混ぜながら炒める。', { check: 'i:egg', state: '黄身と白身が全体に固まり、液状の部分がなくなるまで炒める。' }],
-      ['温かい', use('b:rice'), 'を加えてほぐし、', use('s:soy'), 'を回し入れて炒め合わせる。'],
+      ['温かい', use('b:rice'), 'を加えてほぐし、全体を炒め合わせる。'],
     ],
   },
   {
@@ -829,9 +822,9 @@ export const recipes = [
     category: 'rice',
     minutes: 5,
     status: '未確認',
-    lines: [grams('i:tuna-can', 40), grams('b:rice', 180), teaspoons('s:mayonnaise', 2), teaspoons('s:soy', 1, 2)],
+    lines: [grams('i:tuna-can', 40), grams('b:rice', 180), teaspoons('s:mayonnaise', 2)],
     steps: [
-      [use('i:tuna-can'), 'は汁気を切ってほぐし、', use('s:mayonnaise'), 'と', use('s:soy'), 'を混ぜる。'],
+      [use('i:tuna-can'), 'は汁気を切ってほぐし、', use('s:mayonnaise'), 'を混ぜる。'],
       ['温かい', use('b:rice'), 'に盛り、', use('i:tuna-can'), 'のマヨ和えをのせる。'],
     ],
   },
@@ -857,11 +850,11 @@ export const recipes = [
     minutes: 8,
     status: '未確認',
     lines: [
-      pieces('i:egg', 1), grams('b:rice', 180), teaspoons('s:ketchup', 2), teaspoons('s:oil', 1), teaspoons('s:salt', 1, 4),
+      pieces('i:egg', 1), grams('b:rice', 180), teaspoons('s:ketchup', 2), teaspoons('s:oil', 1),
     ],
     steps: [
       [use('i:egg'), 'をよく溶き、フライパンに', use('s:oil'), 'を熱して流し入れる。', { check: 'i:egg', state: '黄身と白身が全体に固まり、液状の部分がなくなるまで炒める。' }],
-      ['温かい', use('b:rice'), 'を加えてほぐし、', use('s:ketchup'), 'と', use('s:salt'), 'を全体に混ぜて炒め合わせる。'],
+      ['温かい', use('b:rice'), 'を加えてほぐし、', use('s:ketchup'), 'を全体に混ぜて炒め合わせる。'],
     ],
   },
   {
@@ -872,12 +865,12 @@ export const recipes = [
     status: '未確認',
     lines: [
       grams('i:potato', 100), grams('i:corn-can', 40), grams('b:rice', 180),
-      teaspoons('s:butter', 1), teaspoons('s:salt', 1, 4), teaspoons('s:pepper', 1, 8),
+      teaspoons('s:butter', 1), teaspoons('s:salt', 1, 4),
     ],
     steps: [
       [use('i:potato'), 'は皮をむいて1cm角に切り、耐熱皿にラップをかけて電子レンジで竹串がすっと通るまで加熱する。'],
       ['フライパンに', use('s:butter'), 'を溶かし、', use('i:potato'), 'と汁気を切った', use('i:corn-can'), 'を入れて炒める。'],
-      ['温かい', use('b:rice'), 'を加えてほぐし、', use('s:salt'), 'と', use('s:pepper'), 'で味を調えて炒め合わせる。'],
+      ['温かい', use('b:rice'), 'を加えてほぐし、', use('s:salt'), 'で味を調えて炒め合わせる。'],
     ],
   },
   // 焼きそば（追加）
@@ -931,10 +924,10 @@ export const recipes = [
     minutes: 11,
     status: '未確認',
     lines: [
-      grams('i:frozen-spinach', 60), grams('i:bacon', 30), grams('b:yakisoba', 150), teaspoons('s:soy', 2), teaspoons('s:oil', 1), waterMl('water', 20),
+      grams('i:frozen-spinach', 60), grams('i:bacon', 30), grams('b:yakisoba', 150), teaspoons('s:soy', 2), waterMl('water', 20),
     ],
     steps: [
-      ['フライパンに', use('s:oil'), 'を熱し、', use('i:bacon'), 'を中火で炒める。', { check: 'i:bacon', state: '中心まで火が通り、赤みが残っていないことを確認する。' }],
+      ['フライパンを中火で熱し、', use('i:bacon'), 'を炒める。', { check: 'i:bacon', state: '中心まで火が通り、赤みが残っていないことを確認する。' }],
       ['凍ったままの', use('i:frozen-spinach'), 'を加え、中まで熱くなるまで炒める。', use('b:yakisoba'), 'と', use('water'), 'を入れてほぐし、汁気が引いたら', use('s:soy'), 'を回しかけて炒め合わせる。'],
     ],
   },
@@ -945,11 +938,11 @@ export const recipes = [
     minutes: 11,
     status: '未確認',
     lines: [
-      grams('i:cabbage', 120), grams('i:tuna-can', 40), grams('b:yakisoba', 150), teaspoons('s:oil', 1), teaspoons('s:soy', 1), teaspoons('s:mayonnaise', 2), waterMl('water', 20),
+      grams('i:cabbage', 120), grams('i:tuna-can', 40), grams('b:yakisoba', 150), teaspoons('s:oil', 1), teaspoons('s:mayonnaise', 2), waterMl('water', 20),
     ],
     steps: [
       ['フライパンに', use('s:oil'), 'を熱し、ざく切りにした', use('i:cabbage'), 'を中火で炒める。しんなりしたら汁気を切った', use('i:tuna-can'), 'を加える。'],
-      [use('b:yakisoba'), 'と', use('water'), 'を入れてほぐし、', use('s:soy'), 'を回しかける。火を止めてから', use('s:mayonnaise'), 'を加えて混ぜる。'],
+      [use('b:yakisoba'), 'と', use('water'), 'を入れてほぐし、火を止めてから', use('s:mayonnaise'), 'を加えて混ぜる。'],
     ],
   },
   {
@@ -998,10 +991,10 @@ export const recipes = [
     category: 'udon',
     minutes: 9,
     status: '未確認',
-    lines: [grams('i:kimchi', 60), grams('b:udon', 200), teaspoons('s:sesame-oil', 1), teaspoons('s:soy', 1)],
+    lines: [grams('i:kimchi', 60), grams('b:udon', 200), teaspoons('s:sesame-oil', 1)],
     steps: [
       [use('b:udon'), 'は袋の表示どおり電子レンジで温めておく。フライパンに', use('s:sesame-oil'), 'を熱し、汁気を切った', use('i:kimchi'), 'を中火で炒める。'],
-      [use('b:udon'), 'を加えてほぐし、', use('s:soy'), 'を回しかけて炒め合わせる。'],
+      [use('b:udon'), 'を加えてほぐし、炒め合わせる。'],
     ],
   },
   {
@@ -1024,9 +1017,9 @@ export const recipes = [
     category: 'udon',
     minutes: 11,
     status: '未確認',
-    lines: [grams('i:bacon', 30), grams('i:cabbage', 120), grams('b:udon', 200), teaspoons('s:oil', 1), teaspoons('s:soy', 2)],
+    lines: [grams('i:bacon', 30), grams('i:cabbage', 120), grams('b:udon', 200), teaspoons('s:soy', 2)],
     steps: [
-      ['フライパンに', use('s:oil'), 'を熱し、', use('i:bacon'), 'を中火で炒める。', { check: 'i:bacon', state: '中心まで火が通り、赤みが残っていないことを確認する。' }],
+      ['フライパンを中火で熱し、', use('i:bacon'), 'を炒める。', { check: 'i:bacon', state: '中心まで火が通り、赤みが残っていないことを確認する。' }],
       [use('i:cabbage'), 'をざく切りにして加え、しんなりするまで炒める。', use('b:udon'), 'を袋の表示どおり電子レンジで温めてから加え、ほぐして炒める。'],
       ['最後に', use('s:soy'), 'を回しかけて炒め合わせる。'],
     ],
@@ -1137,11 +1130,11 @@ export const recipes = [
     minutes: 14,
     status: '未確認',
     lines: [
-      grams('i:kimchi', 60), grams('i:tofu', 200), teaspoons('s:dashi', 1, 2), teaspoons('s:soy', 1), teaspoons('s:sesame-oil', 1), waterMl('water', 300),
+      grams('i:kimchi', 60), grams('i:tofu', 200), teaspoons('s:dashi', 1, 2), teaspoons('s:sesame-oil', 1), waterMl('water', 300),
     ],
     steps: [
       [use('i:tofu'), 'は食べやすい大きさに切る。'],
-      ['鍋に', use('water'), 'と', use('s:dashi'), 'と', use('s:soy'), 'を入れて中火にかけ、沸いたら', use('i:kimchi'), 'と', use('i:tofu'), 'を加えて中まで温まるまで煮る。'],
+      ['鍋に', use('water'), 'と', use('s:dashi'), 'を入れて中火にかけ、沸いたら', use('i:kimchi'), 'と', use('i:tofu'), 'を加えて中まで温まるまで煮る。'],
       ['仕上げに', use('s:sesame-oil'), 'を回し入れて火を止める。'],
     ],
   },
@@ -1221,11 +1214,11 @@ export const recipes = [
     category: 'bread',
     minutes: 10,
     status: '未確認',
-    lines: [grams('b:bread', 120), grams('i:bacon', 30), pieces('i:egg', 1), teaspoons('s:pepper', 1, 8)],
+    lines: [grams('b:bread', 120), grams('i:bacon', 30), pieces('i:egg', 1)],
     steps: [
       ['フライパンを中火にかけ、', use('i:bacon'), 'を並べて焼く。', { check: 'i:bacon', state: '中心まで火が通り、赤みが残っていないことを確認する。' }],
       [use('b:bread'), 'を空いた所に置いて焼き色をつける。', use('i:egg'), 'を割り入れてふたをし、弱火で焼く。', { check: 'i:egg', state: '黄身と白身が全体に固まり、液状の部分がなくなるまで焼く。' }],
-      ['焼けたパンに', use('i:bacon'), 'とともに盛り、', use('s:pepper'), 'を振る。'],
+      ['焼けたパンに', use('i:bacon'), 'とともに盛る。'],
     ],
   },
   {
