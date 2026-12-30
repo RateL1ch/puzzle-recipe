@@ -1,0 +1,5 @@
+#!/bin/sh
+node scripts/check_public.mjs --message "$1" || {
+  echo "コミットを止めました: コミットの文から上の項目（email address など）を取り除いて、もう一度コミットしてください。" >&2
+  exit 1
+}

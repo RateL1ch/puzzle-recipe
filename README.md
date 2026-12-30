@@ -112,7 +112,7 @@ git config --local --get core.hooksPath
 git ls-files --stage .githooks/pre-push
 ```
 
-設定値が `.githooks`、ファイルのモードが `100755` であることを確かめます。初回登録時は `git add --chmod=+x -- .githooks/pre-push` で実行可能属性を付けます。作者・コミッターには GitHub の noreply アドレスを使います。
+設定値が `.githooks`、ファイルのモードが `100755` であることを確かめます。初回登録時は `git add --chmod=+x -- .githooks/pre-push` で実行可能属性を付けます。作者・コミッターには GitHub の noreply アドレスを使います。 コミットの文にもメールアドレスを書きません（公開の検査で落ちるため、`git commit` と `--amend` の時点で止めます）。
 
 初回公開、料理の更新、作業ブランチの送信でも、以下を毎回行います。
 

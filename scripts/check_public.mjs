@@ -241,6 +241,11 @@ function pushTips() {
   return tips
 }
 
+function scanMessage(path) {
+  // Commit messages go through the same text rules as history; the file is read as strict UTF-8.
+  scanText(decoder.decode(readFileSync(path)), 'commit message')
+}
+
 function scanBuild(forDeploy) {
   const sites = [
     { dir: 'dist', required: ['index.html', 'sw.js', 'registerSW.js', 'manifest.webmanifest', 'privacy.html', 'operator.html', 'contact.html', 'pages.css', 'icons/app-192.png', 'icons/app-512.png'] },
@@ -292,6 +297,8 @@ try {
   } else if (args.length === 1 && args[0] === '--push') {
     const tips = pushTips()
     if (tips.length) scanHistory(tips)
+  } else if (args.length === 2 && args[0] === '--message') {
+    scanMessage(args[1])
   } else if (args.length === 1 && ['--build', '--deploy'].includes(args[0])) {
     scanBuild(args[0] === '--deploy')
   } else {
