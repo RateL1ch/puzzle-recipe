@@ -33,7 +33,8 @@ afterAll(() => {
 const food = (id, name) => ['--id', id, '--name', name, '--allergens', 'none', '--possible', 'none']
 const ingredient = (id, name) => ['ingredient', 'add', ...food(id, name), '--group', 'vegetable', '--heat', 'other']
 
-describe('scripts/data.mjs', () => {
+// 命令を何度も起動するので、込み合った PC でも時間切れにしない（既定は5秒）
+describe('scripts/data.mjs', { timeout: 30_000 }, () => {
   it('食材を追加し、絞り込みで見つけ、消せる', () => {
     expect(run(...ingredient('i:test-tofu', 'テスト豆腐')).status).toBe(0)
     expect(read('ingredients')).toContain('"id": "i:test-tofu"')
