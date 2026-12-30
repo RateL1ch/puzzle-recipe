@@ -1,0 +1,24 @@
+{
+  "ingredients": [
+    "i:chicken",
+    "i:mince",
+    "i:onion",
+    "i:carrot",
+    "i:potato",
+    "i:napa-cabbage",
+    "i:egg",
+    "i:tofu"
+  ],
+  "seasonings": [
+    "s:soy",
+    "s:miso",
+    "s:salt",
+    "s:pepper",
+    "s:sugar",
+    "s:oil",
+    "s:dashi"
+  ],
+  "staples": [
+    "b:rice"
+  ]
+}

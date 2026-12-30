@@ -1,0 +1,1649 @@
+{
+  "preps": {
+    "onion": {
+      "grams": 90,
+      "stage": "main",
+      "cut": "は薄めに切る。"
+    },
+    "carrot": {
+      "grams": 50,
+      "stage": "main",
+      "cut": "は薄めに切る。"
+    },
+    "cabbage": {
+      "grams": 150,
+      "stage": "main",
+      "cut": "は食べやすい大きさに切る。"
+    },
+    "egg": {
+      "grams": 1,
+      "stage": "late",
+      "cut": "は溶きほぐす。"
+    },
+    "tofu": {
+      "grams": 150,
+      "stage": "late",
+      "cut": "は水気を押さえて角切りにする。"
+    },
+    "green-onion": {
+      "grams": 60,
+      "stage": "main",
+      "cut": "は斜めに薄く切る。"
+    },
+    "pork": {
+      "grams": 100,
+      "stage": "main",
+      "cut": "は食べやすい大きさに切る。"
+    },
+    "chicken": {
+      "grams": 120,
+      "stage": "main",
+      "cut": "は小さめに切る。"
+    },
+    "shimeji": {
+      "grams": 60,
+      "stage": "main",
+      "cut": "は石づきを切ってほぐす。"
+    },
+    "cheese": {
+      "grams": 30,
+      "stage": "late",
+      "cut": "は小さくちぎる。"
+    },
+    "pork-belly": {
+      "grams": 100,
+      "stage": "main",
+      "cut": "は食べやすい長さに切る。"
+    },
+    "pork-loin": {
+      "grams": 120,
+      "stage": "main",
+      "cut": "は細めに切る。"
+    },
+    "chicken-breast": {
+      "grams": 120,
+      "stage": "main",
+      "cut": "は薄いそぎ切りにする。"
+    },
+    "sasami": {
+      "grams": 110,
+      "stage": "main",
+      "cut": "は筋を取り、薄いそぎ切りにする。"
+    },
+    "drumette": {
+      "grams": 180,
+      "stage": "main",
+      "cut": "は骨に沿って切り込みを入れる。"
+    },
+    "beef": {
+      "grams": 110,
+      "stage": "main",
+      "cut": "は食べやすい大きさに切る。"
+    },
+    "salmon": {
+      "grams": 100,
+      "stage": "main",
+      "cut": "は水気を拭き、ひと口大に切る。"
+    },
+    "mackerel": {
+      "grams": 100,
+      "stage": "main",
+      "cut": "は水気を拭き、ひと口大に切る。"
+    },
+    "yellowtail": {
+      "grams": 100,
+      "stage": "main",
+      "cut": "は水気を拭き、ひと口大に切る。"
+    },
+    "cod": {
+      "grams": 100,
+      "stage": "main",
+      "cut": "は水気を拭き、ひと口大に切る。"
+    },
+    "shrimp": {
+      "grams": 90,
+      "stage": "main",
+      "cut": "は背わたがあれば取り、水気を拭く。"
+    },
+    "squid": {
+      "grams": 100,
+      "stage": "main",
+      "cut": "は水気を拭く。"
+    },
+    "clam": {
+      "grams": 150,
+      "stage": "main",
+      "cut": "は殻をこすり合わせて洗う。"
+    },
+    "scallop": {
+      "grams": 90,
+      "stage": "main",
+      "cut": "は水気を拭き、厚みを半分に切る。"
+    },
+    "octopus": {
+      "grams": 80,
+      "stage": "late",
+      "cut": "は薄いそぎ切りにする。"
+    },
+    "shirasu": {
+      "grams": 30,
+      "stage": "top",
+      "cut": "を用意する。"
+    },
+    "tomato": {
+      "grams": 120,
+      "stage": "late",
+      "cut": "はくし形に切る。"
+    },
+    "cucumber": {
+      "grams": 80,
+      "stage": "late",
+      "cut": "は薄い輪切りにする。"
+    },
+    "eggplant": {
+      "grams": 120,
+      "stage": "main",
+      "cut": "は縦半分にして斜めに切る。",
+      "mix": "は食べやすく切り、耐熱の器に入れて覆いをし、電子レンジでしんなりするまで加熱して水気を絞る。"
+    },
+    "daikon": {
+      "grams": 150,
+      "stage": "main",
+      "cut": "は薄めに切り、耐熱の器に入れて覆いをし、電子レンジで竹串が通るまで加熱する。"
+    },
+    "broccoli": {
+      "grams": 100,
+      "stage": "main",
+      "cut": "は小房に分け、耐熱の器で覆いをして電子レンジで少し硬めに加熱する。"
+    },
+    "spinach": {
+      "grams": 100,
+      "stage": "main",
+      "cut": "は根元を洗って長さをそろえて切る。",
+      "mix": "は食べやすく切り、耐熱の器に入れて覆いをし、電子レンジでしんなりするまで加熱して水気を絞る。"
+    },
+    "nira": {
+      "grams": 50,
+      "stage": "late",
+      "cut": "は食べやすい長さに切る。",
+      "mix": "は食べやすく切り、耐熱の器に入れて覆いをし、電子レンジでしんなりするまで加熱して水気を絞る。"
+    },
+    "pumpkin": {
+      "grams": 120,
+      "stage": "main",
+      "cut": "は薄めに切り、耐熱の器に入れて覆いをし、電子レンジで竹串が通るまで加熱する。"
+    },
+    "sweet-potato": {
+      "grams": 120,
+      "stage": "main",
+      "cut": "は薄めに切り、耐熱の器に入れて覆いをし、電子レンジで竹串が通るまで加熱する。"
+    },
+    "lotus": {
+      "grams": 90,
+      "stage": "main",
+      "cut": "は薄い半月に切り、あくを抜いて水気を切る。"
+    },
+    "burdock": {
+      "grams": 60,
+      "stage": "main",
+      "cut": "は皮をこそげて斜め薄切りにしてあくを抜き、水気を切って耐熱の器に入れ、覆いをして電子レンジで柔らかくなるまで加熱する。"
+    },
+    "asparagus": {
+      "grams": 80,
+      "stage": "main",
+      "cut": "は硬い根元を落とし、斜めに切る。",
+      "mix": "は食べやすく切り、耐熱の器に入れて覆いをし、電子レンジでしんなりするまで加熱して水気を絞る。"
+    },
+    "okra": {
+      "grams": 60,
+      "stage": "late",
+      "cut": "はがくを削り、耐熱の器に入れて覆いをし、電子レンジで加熱してから斜めに切る。"
+    },
+    "goya": {
+      "grams": 90,
+      "stage": "main",
+      "cut": "は縦半分にして種とわたを取り、薄く切る。"
+    },
+    "zucchini": {
+      "grams": 110,
+      "stage": "main",
+      "cut": "は厚めの半月に切る。"
+    },
+    "paprika": {
+      "grams": 80,
+      "stage": "main",
+      "cut": "は種を取り、細切りにする。"
+    },
+    "lettuce": {
+      "grams": 100,
+      "stage": "late",
+      "cut": "は手で大きめにちぎる。"
+    },
+    "mizuna": {
+      "grams": 70,
+      "stage": "late",
+      "cut": "は食べやすい長さに切る。"
+    },
+    "bok-choy": {
+      "grams": 120,
+      "stage": "main",
+      "cut": "は根元を分けて洗い、長さをそろえて切る。"
+    },
+    "turnip": {
+      "grams": 120,
+      "stage": "main",
+      "cut": "は皮をむいてくし形に切る。"
+    },
+    "taro": {
+      "grams": 130,
+      "stage": "main",
+      "cut": "は薄めに切り、耐熱の器に入れて覆いをし、電子レンジで竹串が通るまで加熱する。"
+    },
+    "nagaimo": {
+      "grams": 110,
+      "stage": "main",
+      "cut": "は皮をむいて短冊に切る。"
+    },
+    "green-bean": {
+      "grams": 70,
+      "stage": "main",
+      "cut": "は筋を取って斜めに切り、耐熱の器に入れて覆いをし、電子レンジでしんなりするまで加熱する。"
+    },
+    "celery": {
+      "grams": 70,
+      "stage": "main",
+      "cut": "は筋を取り、斜め薄切りにする。"
+    },
+    "avocado": {
+      "grams": 70,
+      "stage": "top",
+      "cut": "は種と皮を除き、角切りにする。"
+    },
+    "toumyou": {
+      "grams": 80,
+      "stage": "late",
+      "cut": "は根を切り落とし、半分に切る。",
+      "mix": "は食べやすく切り、耐熱の器に入れて覆いをし、電子レンジでしんなりするまで加熱して水気を絞る。"
+    },
+    "enoki": {
+      "grams": 70,
+      "stage": "main",
+      "cut": "は石づきを切ってほぐす。",
+      "mix": "は食べやすく切り、耐熱の器に入れて覆いをし、電子レンジでしんなりするまで加熱して水気を絞る。"
+    },
+    "maitake": {
+      "grams": 70,
+      "stage": "main",
+      "cut": "は手で小房に分ける。"
+    },
+    "eringi": {
+      "grams": 70,
+      "stage": "main",
+      "cut": "は縦に薄く切る。"
+    },
+    "shiitake": {
+      "grams": 50,
+      "stage": "main",
+      "cut": "は軸の硬い先を落として薄く切る。"
+    },
+    "atsuage": {
+      "grams": 150,
+      "stage": "main",
+      "cut": "は水気を押さえ、ひと口大に切る。"
+    },
+    "ganmo": {
+      "grams": 120,
+      "stage": "main",
+      "cut": "は食べやすい大きさに切る。"
+    },
+    "ham": {
+      "grams": 40,
+      "stage": "late",
+      "cut": "は細切りにする。"
+    },
+    "chikuwa": {
+      "grams": 60,
+      "stage": "main",
+      "cut": "は斜めに切る。"
+    },
+    "kamaboko": {
+      "grams": 60,
+      "stage": "late",
+      "cut": "は薄めに切る。"
+    },
+    "hanpen": {
+      "grams": 70,
+      "stage": "late",
+      "cut": "は角切りにする。"
+    },
+    "satsumaage": {
+      "grams": 80,
+      "stage": "main",
+      "cut": "は薄めに切る。"
+    },
+    "konnyaku": {
+      "grams": 100,
+      "stage": "main",
+      "cut": "はひと口大にちぎり、水気を切る。"
+    },
+    "shirataki": {
+      "grams": 100,
+      "stage": "main",
+      "cut": "は食べやすく切って水気を切る。"
+    },
+    "wakame": {
+      "grams": 30,
+      "stage": "late",
+      "cut": "は食べやすい長さに切る。"
+    },
+    "harusame": {
+      "grams": 30,
+      "stage": "main",
+      "cut": "は袋の表示どおりに戻して水気を切り、食べやすく切る。"
+    },
+    "kiriboshi": {
+      "grams": 15,
+      "stage": "main",
+      "cut": "はもみ洗いし、袋の表示どおりに戻して絞り、食べやすく切る。"
+    },
+    "hijiki": {
+      "grams": 40,
+      "stage": "main",
+      "cut": "は水気を切る。"
+    },
+    "saba-can": {
+      "grams": 90,
+      "stage": "late",
+      "cut": "は汁気を切る。"
+    },
+    "yakitori-can": {
+      "grams": 75,
+      "stage": "late",
+      "cut": "は缶から出して粗くほぐす。"
+    },
+    "soybeans": {
+      "grams": 60,
+      "stage": "main",
+      "cut": "は汁気を切る。"
+    },
+    "umeboshi": {
+      "grams": 10,
+      "stage": "top",
+      "cut": "は種を除いて細かくたたく。"
+    },
+    "nori": {
+      "grams": 2,
+      "stage": "top",
+      "cut": "は手で小さくちぎる。"
+    },
+    "milk": {
+      "grams": 150,
+      "stage": "late",
+      "cut": "を用意する。"
+    },
+    "shio-kombu": {
+      "grams": 8,
+      "stage": "top",
+      "cut": "を用意する。"
+    },
+    "kanikama": {
+      "grams": 50,
+      "stage": "late",
+      "cut": "はほぐしておく。"
+    },
+    "takana": {
+      "grams": 30,
+      "stage": "main",
+      "cut": "は軽く絞る。"
+    },
+    "nametake": {
+      "grams": 30,
+      "stage": "top",
+      "cut": "を用意する。"
+    },
+    "gyoza": {
+      "grams": 120,
+      "stage": "main",
+      "cut": "は凍ったまま用意する。"
+    },
+    "shumai": {
+      "grams": 100,
+      "stage": "main",
+      "cut": "は凍ったまま用意する。"
+    },
+    "edamame": {
+      "grams": 80,
+      "stage": "late",
+      "cut": "は袋の表示どおりに解凍し、さやから出す。"
+    },
+    "karaage": {
+      "grams": 100,
+      "stage": "main",
+      "cut": "は袋の表示どおりに電子レンジで温め、食べやすく切る。"
+    },
+    "seafood-mix": {
+      "grams": 100,
+      "stage": "main",
+      "cut": "は解凍して水気を拭く。"
+    },
+    "hamburg": {
+      "grams": 130,
+      "stage": "main",
+      "cut": "は凍ったまま用意する。"
+    }
+  },
+  "seasons": {
+    "soy": [
+      {
+        "id": "s:soy",
+        "unit": "小さじ",
+        "n": 2,
+        "d": 1
+      }
+    ],
+    "sweet": [
+      {
+        "id": "s:soy",
+        "unit": "小さじ",
+        "n": 2,
+        "d": 1
+      },
+      {
+        "id": "s:sugar",
+        "unit": "小さじ",
+        "n": 1,
+        "d": 1
+      }
+    ],
+    "miso": [
+      {
+        "id": "s:miso",
+        "unit": "小さじ",
+        "n": 2,
+        "d": 1
+      }
+    ],
+    "men": [
+      {
+        "id": "s:mentsuyu",
+        "unit": "ml",
+        "n": 20,
+        "d": 1
+      }
+    ],
+    "salt": [
+      {
+        "id": "s:salt",
+        "unit": "小さじ",
+        "n": 1,
+        "d": 4
+      }
+    ],
+    "chicken": [
+      {
+        "id": "s:chicken-stock",
+        "unit": "小さじ",
+        "n": 1,
+        "d": 2
+      }
+    ],
+    "sesame": [
+      {
+        "id": "s:sesame-oil",
+        "unit": "小さじ",
+        "n": 1,
+        "d": 1,
+        "fat": true
+      },
+      {
+        "id": "s:salt",
+        "unit": "小さじ",
+        "n": 1,
+        "d": 4
+      }
+    ],
+    "mayo": [
+      {
+        "id": "s:mayonnaise",
+        "unit": "小さじ",
+        "n": 2,
+        "d": 1
+      }
+    ],
+    "ketchup": [
+      {
+        "id": "s:ketchup",
+        "unit": "小さじ",
+        "n": 3,
+        "d": 1
+      }
+    ],
+    "butter": [
+      {
+        "id": "s:butter",
+        "unit": "g",
+        "n": 10,
+        "d": 1,
+        "fat": true
+      },
+      {
+        "id": "s:soy",
+        "unit": "小さじ",
+        "n": 1,
+        "d": 1
+      }
+    ],
+    "oilSoy": [
+      {
+        "id": "s:oil",
+        "unit": "小さじ",
+        "n": 2,
+        "d": 1,
+        "fat": true
+      },
+      {
+        "id": "s:soy",
+        "unit": "小さじ",
+        "n": 1,
+        "d": 1
+      }
+    ],
+    "oilOnly": [
+      {
+        "id": "s:sesame-oil",
+        "unit": "小さじ",
+        "n": 1,
+        "d": 1,
+        "fat": true
+      }
+    ],
+    "potMen": [
+      {
+        "id": "s:mentsuyu",
+        "unit": "ml",
+        "n": 40,
+        "d": 1
+      }
+    ],
+    "potMiso": [
+      {
+        "id": "s:miso",
+        "unit": "小さじ",
+        "n": 3,
+        "d": 1
+      },
+      {
+        "id": "s:dashi",
+        "unit": "小さじ",
+        "n": 1,
+        "d": 2
+      }
+    ],
+    "potChicken": [
+      {
+        "id": "s:chicken-stock",
+        "unit": "小さじ",
+        "n": 1,
+        "d": 1
+      }
+    ],
+    "potDashi": [
+      {
+        "id": "s:dashi",
+        "unit": "小さじ",
+        "n": 1,
+        "d": 1
+      },
+      {
+        "id": "s:soy",
+        "unit": "小さじ",
+        "n": 2,
+        "d": 1
+      }
+    ]
+  },
+  "stapleGrams": {
+    "rice": 180,
+    "udon": 200,
+    "pasta": 100,
+    "yakisoba": 150,
+    "bread": 120
+  },
+  "rows": [
+    {
+      "slug": "pork-belly-daikon",
+      "name": "豚バラと大根の甘辛丼",
+      "category": "rice",
+      "minutes": 18,
+      "season": "sweet",
+      "keys": "pork-belly daikon",
+      "mix": false
+    },
+    {
+      "slug": "loin-lettuce",
+      "name": "豚ロースとレタスの塩丼",
+      "category": "rice",
+      "minutes": 14,
+      "season": "salt",
+      "keys": "pork-loin lettuce",
+      "mix": false
+    },
+    {
+      "slug": "breast-broccoli",
+      "name": "鶏むねとブロッコリーのマヨ丼",
+      "category": "rice",
+      "minutes": 16,
+      "season": "mayo",
+      "keys": "chicken-breast broccoli",
+      "mix": false
+    },
+    {
+      "slug": "sasami-cucumber",
+      "name": "ささみときゅうりのうどん",
+      "category": "udon",
+      "minutes": 14,
+      "season": "men",
+      "keys": "sasami cucumber",
+      "mix": false
+    },
+    {
+      "slug": "drumette-taro",
+      "name": "手羽元と里芋の味噌鍋",
+      "category": "hotpot",
+      "minutes": 30,
+      "season": "potMiso",
+      "keys": "drumette taro",
+      "mix": false
+    },
+    {
+      "slug": "beef-burdock",
+      "name": "牛ごぼう丼",
+      "category": "rice",
+      "minutes": 18,
+      "season": "soy",
+      "keys": "beef burdock",
+      "mix": false
+    },
+    {
+      "slug": "salmon-maitake",
+      "name": "鮭とまいたけのバター醤油丼",
+      "category": "rice",
+      "minutes": 15,
+      "season": "butter",
+      "keys": "salmon maitake",
+      "mix": false
+    },
+    {
+      "slug": "mackerel-eggplant",
+      "name": "さばとなすの味噌炒め丼",
+      "category": "rice",
+      "minutes": 18,
+      "season": "miso",
+      "keys": "mackerel eggplant",
+      "mix": false
+    },
+    {
+      "slug": "yellowtail-turnip",
+      "name": "ぶりとかぶのだし鍋",
+      "category": "hotpot",
+      "minutes": 18,
+      "season": "potDashi",
+      "keys": "yellowtail turnip",
+      "mix": false
+    },
+    {
+      "slug": "cod-mizuna",
+      "name": "たらと水菜の鍋",
+      "category": "hotpot",
+      "minutes": 16,
+      "season": "potChicken",
+      "keys": "cod mizuna",
+      "mix": false
+    },
+    {
+      "slug": "shrimp-asparagus",
+      "name": "えびとアスパラの塩パスタ",
+      "category": "pasta",
+      "minutes": 16,
+      "season": "salt",
+      "keys": "shrimp asparagus",
+      "mix": false
+    },
+    {
+      "slug": "squid-celery",
+      "name": "いかとセロリの鶏がら焼きそば",
+      "category": "yakisoba",
+      "minutes": 14,
+      "season": "chicken",
+      "keys": "squid celery",
+      "mix": false
+    },
+    {
+      "slug": "clam-bokchoy",
+      "name": "あさりとチンゲン菜の鍋",
+      "category": "hotpot",
+      "minutes": 16,
+      "season": "potChicken",
+      "keys": "clam bok-choy",
+      "mix": false
+    },
+    {
+      "slug": "scallop-zucchini",
+      "name": "ほたてとズッキーニのバターパスタ",
+      "category": "pasta",
+      "minutes": 16,
+      "season": "butter",
+      "keys": "scallop zucchini",
+      "mix": false
+    },
+    {
+      "slug": "octopus-tomato",
+      "name": "たことトマトのパスタ",
+      "category": "pasta",
+      "minutes": 15,
+      "season": "salt",
+      "keys": "octopus tomato",
+      "mix": true
+    },
+    {
+      "slug": "shirasu-nori",
+      "name": "しらすのり丼",
+      "category": "rice",
+      "minutes": 5,
+      "season": "soy",
+      "keys": "shirasu nori",
+      "mix": true
+    },
+    {
+      "slug": "pumpkin-ganmo",
+      "name": "かぼちゃとがんもの煮込み鍋",
+      "category": "hotpot",
+      "minutes": 20,
+      "season": "potMen",
+      "keys": "pumpkin ganmo",
+      "mix": false
+    },
+    {
+      "slug": "sweet-potato-milk",
+      "name": "さつまいもの味噌ミルク鍋",
+      "category": "hotpot",
+      "minutes": 20,
+      "season": "potMiso",
+      "keys": "sweet-potato milk",
+      "mix": false
+    },
+    {
+      "slug": "lotus-yakitori",
+      "name": "れんこんと焼き鳥缶の丼",
+      "category": "rice",
+      "minutes": 14,
+      "season": "men",
+      "keys": "lotus yakitori-can",
+      "mix": false
+    },
+    {
+      "slug": "spinach-ham",
+      "name": "ほうれん草とハムのパスタ",
+      "category": "pasta",
+      "minutes": 15,
+      "season": "oilSoy",
+      "keys": "spinach ham",
+      "mix": false
+    },
+    {
+      "slug": "nira-gyoza",
+      "name": "にらぎょうざ丼",
+      "category": "rice",
+      "minutes": 15,
+      "season": "soy",
+      "keys": "gyoza nira",
+      "mix": false
+    },
+    {
+      "slug": "okra-nametake",
+      "name": "オクラなめたけうどん",
+      "category": "udon",
+      "minutes": 8,
+      "season": "men",
+      "keys": "okra nametake",
+      "mix": true
+    },
+    {
+      "slug": "goya-saba",
+      "name": "ゴーヤとさば缶の丼",
+      "category": "rice",
+      "minutes": 14,
+      "season": "miso",
+      "keys": "goya saba-can",
+      "mix": false
+    },
+    {
+      "slug": "paprika-karaage",
+      "name": "から揚げとパプリカのケチャップ丼",
+      "category": "rice",
+      "minutes": 12,
+      "season": "ketchup",
+      "keys": "karaage paprika",
+      "mix": false
+    },
+    {
+      "slug": "avocado-kanikama",
+      "name": "アボカドとかにかまの丼",
+      "category": "rice",
+      "minutes": 6,
+      "season": "mayo",
+      "keys": "kanikama avocado",
+      "mix": true
+    },
+    {
+      "slug": "toumyou-shumai",
+      "name": "豆苗としゅうまいの丼",
+      "category": "rice",
+      "minutes": 12,
+      "season": "soy",
+      "keys": "shumai toumyou",
+      "mix": false
+    },
+    {
+      "slug": "nagaimo-ume",
+      "name": "長芋の梅うどん",
+      "category": "udon",
+      "minutes": 8,
+      "season": "men",
+      "keys": "nagaimo umeboshi",
+      "mix": true
+    },
+    {
+      "slug": "bean-satsumaage",
+      "name": "いんげんとさつま揚げの焼きうどん",
+      "category": "udon",
+      "minutes": 13,
+      "season": "soy",
+      "keys": "green-bean satsumaage",
+      "mix": false
+    },
+    {
+      "slug": "enoki-hanpen",
+      "name": "えのきとはんぺんの鍋",
+      "category": "hotpot",
+      "minutes": 12,
+      "season": "potDashi",
+      "keys": "enoki hanpen",
+      "mix": false
+    },
+    {
+      "slug": "eringi-chikuwa",
+      "name": "エリンギとちくわの焼きそば",
+      "category": "yakisoba",
+      "minutes": 12,
+      "season": "men",
+      "keys": "eringi chikuwa",
+      "mix": false
+    },
+    {
+      "slug": "shiitake-kamaboko",
+      "name": "しいたけとかまぼこの鍋",
+      "category": "hotpot",
+      "minutes": 12,
+      "season": "potMen",
+      "keys": "shiitake kamaboko",
+      "mix": false
+    },
+    {
+      "slug": "atsuage-konnyaku",
+      "name": "厚揚げとこんにゃくの味噌丼",
+      "category": "rice",
+      "minutes": 18,
+      "season": "miso",
+      "keys": "atsuage konnyaku",
+      "mix": false
+    },
+    {
+      "slug": "harusame-wakame",
+      "name": "春雨とわかめの鍋",
+      "category": "hotpot",
+      "minutes": 10,
+      "season": "potChicken",
+      "keys": "harusame wakame",
+      "mix": false
+    },
+    {
+      "slug": "shirataki-hijiki",
+      "name": "しらたきとひじきの炒め丼",
+      "category": "rice",
+      "minutes": 14,
+      "season": "soy",
+      "keys": "shirataki hijiki",
+      "mix": false
+    },
+    {
+      "slug": "kiriboshi-soybeans",
+      "name": "切り干し大根と大豆の煮込み丼",
+      "category": "rice",
+      "minutes": 18,
+      "season": "soy",
+      "keys": "kiriboshi soybeans",
+      "mix": false
+    },
+    {
+      "slug": "kombu-edamame",
+      "name": "塩昆布と枝豆のパスタ",
+      "category": "pasta",
+      "minutes": 13,
+      "season": "oilSoy",
+      "keys": "edamame shio-kombu",
+      "mix": false
+    },
+    {
+      "slug": "takana-seafood",
+      "name": "高菜とシーフードの焼きそば",
+      "category": "yakisoba",
+      "minutes": 12,
+      "season": "chicken",
+      "keys": "seafood-mix takana",
+      "mix": false
+    },
+    {
+      "slug": "hamburg-onion",
+      "name": "ハンバーグ丼",
+      "category": "rice",
+      "minutes": 18,
+      "season": "ketchup",
+      "keys": "hamburg",
+      "mix": false
+    },
+    {
+      "slug": "daikon-satsumaage",
+      "name": "大根とさつま揚げの鍋",
+      "category": "hotpot",
+      "minutes": 22,
+      "season": "potDashi",
+      "keys": "daikon satsumaage",
+      "mix": false
+    },
+    {
+      "slug": "bokchoy-ham",
+      "name": "チンゲン菜とハムの焼きそば",
+      "category": "yakisoba",
+      "minutes": 12,
+      "season": "chicken",
+      "keys": "bok-choy ham",
+      "mix": false
+    },
+    {
+      "slug": "pork-belly-nira",
+      "name": "豚バラにらうどん",
+      "category": "udon",
+      "minutes": 12,
+      "season": "chicken",
+      "keys": "pork-belly nira",
+      "mix": false
+    },
+    {
+      "slug": "loin-paprika",
+      "name": "豚ロースとパプリカの焼きそば",
+      "category": "yakisoba",
+      "minutes": 14,
+      "season": "soy",
+      "keys": "pork-loin paprika",
+      "mix": false
+    },
+    {
+      "slug": "breast-zucchini",
+      "name": "鶏むねとズッキーニのパスタ",
+      "category": "pasta",
+      "minutes": 18,
+      "season": "salt",
+      "keys": "chicken-breast zucchini",
+      "mix": false
+    },
+    {
+      "slug": "sasami-umeboshi",
+      "name": "梅ささみ丼",
+      "category": "rice",
+      "minutes": 12,
+      "season": "men",
+      "keys": "sasami umeboshi",
+      "mix": false
+    },
+    {
+      "slug": "drumette-daikon",
+      "name": "手羽元と大根の鍋",
+      "category": "hotpot",
+      "minutes": 30,
+      "season": "potDashi",
+      "keys": "drumette daikon",
+      "mix": false
+    },
+    {
+      "slug": "beef-tomato",
+      "name": "牛こまとトマトの丼",
+      "category": "rice",
+      "minutes": 14,
+      "season": "soy",
+      "keys": "beef tomato",
+      "mix": false
+    },
+    {
+      "slug": "salmon-spinach",
+      "name": "鮭とほうれん草の鍋",
+      "category": "hotpot",
+      "minutes": 18,
+      "season": "potChicken",
+      "keys": "salmon spinach",
+      "mix": false
+    },
+    {
+      "slug": "mackerel-turnip",
+      "name": "さばとかぶの味噌鍋",
+      "category": "hotpot",
+      "minutes": 18,
+      "season": "potMiso",
+      "keys": "mackerel turnip",
+      "mix": false
+    },
+    {
+      "slug": "yellowtail-shiitake",
+      "name": "ぶりとしいたけの照り焼き丼",
+      "category": "rice",
+      "minutes": 15,
+      "season": "sweet",
+      "keys": "yellowtail shiitake",
+      "mix": false
+    },
+    {
+      "slug": "cod-enoki",
+      "name": "たらとえのきのバター丼",
+      "category": "rice",
+      "minutes": 15,
+      "season": "butter",
+      "keys": "cod enoki",
+      "mix": false
+    },
+    {
+      "slug": "shrimp-avocado",
+      "name": "えびアボカド丼",
+      "category": "rice",
+      "minutes": 12,
+      "season": "mayo",
+      "keys": "shrimp avocado",
+      "mix": false
+    },
+    {
+      "slug": "squid-okra",
+      "name": "いかとオクラの丼",
+      "category": "rice",
+      "minutes": 12,
+      "season": "soy",
+      "keys": "squid okra",
+      "mix": false
+    },
+    {
+      "slug": "clam-asparagus",
+      "name": "あさりとアスパラのパスタ",
+      "category": "pasta",
+      "minutes": 16,
+      "season": "oilSoy",
+      "keys": "clam asparagus",
+      "mix": false
+    },
+    {
+      "slug": "scallop-broccoli",
+      "name": "ほたてとブロッコリーの丼",
+      "category": "rice",
+      "minutes": 15,
+      "season": "oilSoy",
+      "keys": "scallop broccoli",
+      "mix": false
+    },
+    {
+      "slug": "octopus-cucumber",
+      "name": "たこときゅうりの丼",
+      "category": "rice",
+      "minutes": 8,
+      "season": "sesame",
+      "keys": "octopus cucumber",
+      "mix": true
+    },
+    {
+      "slug": "shirasu-mizuna",
+      "name": "しらすと水菜のパスタ",
+      "category": "pasta",
+      "minutes": 13,
+      "season": "sesame",
+      "keys": "mizuna shirasu",
+      "mix": true
+    },
+    {
+      "slug": "pumpkin-milk",
+      "name": "かぼちゃのミルク鍋",
+      "category": "hotpot",
+      "minutes": 18,
+      "season": "potChicken",
+      "keys": "pumpkin milk",
+      "mix": false
+    },
+    {
+      "slug": "sweet-potato-hijiki",
+      "name": "さつまいもとひじきの甘辛丼",
+      "category": "rice",
+      "minutes": 18,
+      "season": "sweet",
+      "keys": "sweet-potato hijiki",
+      "mix": false
+    },
+    {
+      "slug": "lotus-satsumaage",
+      "name": "れんこんとさつま揚げの丼",
+      "category": "rice",
+      "minutes": 14,
+      "season": "soy",
+      "keys": "lotus satsumaage",
+      "mix": false
+    },
+    {
+      "slug": "burdock-chikuwa",
+      "name": "ごぼうとちくわのうどん",
+      "category": "udon",
+      "minutes": 15,
+      "season": "men",
+      "keys": "burdock chikuwa",
+      "mix": false
+    },
+    {
+      "slug": "eggplant-ham",
+      "name": "なすとハムのケチャップパスタ",
+      "category": "pasta",
+      "minutes": 17,
+      "season": "ketchup",
+      "keys": "eggplant ham",
+      "mix": false
+    },
+    {
+      "slug": "goya-ganmo",
+      "name": "ゴーヤとがんもの丼",
+      "category": "rice",
+      "minutes": 15,
+      "season": "men",
+      "keys": "goya ganmo",
+      "mix": false
+    },
+    {
+      "slug": "lettuce-kanikama",
+      "name": "レタスとかにかまの焼きそば",
+      "category": "yakisoba",
+      "minutes": 10,
+      "season": "chicken",
+      "keys": "lettuce kanikama",
+      "mix": false
+    },
+    {
+      "slug": "bokchoy-shumai",
+      "name": "チンゲン菜としゅうまいの鍋",
+      "category": "hotpot",
+      "minutes": 14,
+      "season": "potChicken",
+      "keys": "shumai bok-choy",
+      "mix": false
+    },
+    {
+      "slug": "taro-konnyaku",
+      "name": "里芋とこんにゃくの味噌鍋",
+      "category": "hotpot",
+      "minutes": 22,
+      "season": "potMiso",
+      "keys": "taro konnyaku",
+      "mix": false
+    },
+    {
+      "slug": "nagaimo-nori",
+      "name": "長芋とのりの焼きうどん",
+      "category": "udon",
+      "minutes": 12,
+      "season": "oilSoy",
+      "keys": "nagaimo nori",
+      "mix": false
+    },
+    {
+      "slug": "green-bean-yakitori",
+      "name": "焼き鳥缶といんげんの丼",
+      "category": "rice",
+      "minutes": 12,
+      "season": "men",
+      "keys": "green-bean yakitori-can",
+      "mix": false
+    },
+    {
+      "slug": "celery-seafood",
+      "name": "セロリとシーフードのパスタ",
+      "category": "pasta",
+      "minutes": 16,
+      "season": "salt",
+      "keys": "celery seafood-mix",
+      "mix": false
+    },
+    {
+      "slug": "toumyou-hanpen",
+      "name": "豆苗とはんぺんのバター丼",
+      "category": "rice",
+      "minutes": 9,
+      "season": "butter",
+      "keys": "toumyou hanpen",
+      "mix": false
+    },
+    {
+      "slug": "maitake-atsuage",
+      "name": "まいたけと厚揚げの丼",
+      "category": "rice",
+      "minutes": 14,
+      "season": "soy",
+      "keys": "maitake atsuage",
+      "mix": false
+    },
+    {
+      "slug": "eringi-kamaboko",
+      "name": "エリンギとかまぼこのバター丼",
+      "category": "rice",
+      "minutes": 10,
+      "season": "butter",
+      "keys": "eringi kamaboko",
+      "mix": false
+    },
+    {
+      "slug": "harusame-gyoza",
+      "name": "ぎょうざと春雨の鍋",
+      "category": "hotpot",
+      "minutes": 14,
+      "season": "potChicken",
+      "keys": "gyoza harusame",
+      "mix": false
+    },
+    {
+      "slug": "wakame-nametake",
+      "name": "わかめとなめたけのうどん",
+      "category": "udon",
+      "minutes": 7,
+      "season": "men",
+      "keys": "wakame nametake",
+      "mix": true
+    },
+    {
+      "slug": "shirataki-takana",
+      "name": "高菜しらたき丼",
+      "category": "rice",
+      "minutes": 12,
+      "season": "soy",
+      "keys": "shirataki takana",
+      "mix": false
+    },
+    {
+      "slug": "kiriboshi-saba",
+      "name": "切り干し大根とさば缶のパスタ",
+      "category": "pasta",
+      "minutes": 18,
+      "season": "soy",
+      "keys": "kiriboshi saba-can",
+      "mix": false
+    },
+    {
+      "slug": "soybeans-hamburg",
+      "name": "大豆とハンバーグのケチャップ丼",
+      "category": "rice",
+      "minutes": 18,
+      "season": "ketchup",
+      "keys": "hamburg soybeans",
+      "mix": false
+    },
+    {
+      "slug": "edamame-karaage",
+      "name": "から揚げ枝豆丼",
+      "category": "rice",
+      "minutes": 10,
+      "season": "mayo",
+      "keys": "karaage edamame",
+      "mix": false
+    },
+    {
+      "slug": "kombu-cucumber",
+      "name": "塩昆布きゅうり丼",
+      "category": "rice",
+      "minutes": 6,
+      "season": "oilOnly",
+      "keys": "cucumber shio-kombu",
+      "mix": true
+    },
+    {
+      "slug": "pork-belly-eggplant",
+      "name": "豚バラなすの味噌丼",
+      "category": "rice",
+      "minutes": 15,
+      "season": "miso",
+      "keys": "pork-belly eggplant",
+      "mix": false
+    },
+    {
+      "slug": "loin-celery",
+      "name": "豚ロースとセロリの丼",
+      "category": "rice",
+      "minutes": 14,
+      "season": "chicken",
+      "keys": "pork-loin celery",
+      "mix": false
+    },
+    {
+      "slug": "breast-ume-toumyou",
+      "name": "鶏むねと豆苗の焼きそば",
+      "category": "yakisoba",
+      "minutes": 14,
+      "season": "salt",
+      "keys": "chicken-breast toumyou",
+      "mix": false
+    },
+    {
+      "slug": "sasami-avocado",
+      "name": "ささみアボカド丼",
+      "category": "rice",
+      "minutes": 12,
+      "season": "mayo",
+      "keys": "sasami avocado",
+      "mix": false
+    },
+    {
+      "slug": "drumette-onion",
+      "name": "手羽元と玉ねぎの鍋",
+      "category": "hotpot",
+      "minutes": 30,
+      "season": "potChicken",
+      "keys": "drumette onion",
+      "mix": false
+    },
+    {
+      "slug": "beef-konnyaku",
+      "name": "牛こまとこんにゃくの甘辛丼",
+      "category": "rice",
+      "minutes": 15,
+      "season": "sweet",
+      "keys": "beef konnyaku",
+      "mix": false
+    },
+    {
+      "slug": "salmon-nametake",
+      "name": "鮭なめたけ丼",
+      "category": "rice",
+      "minutes": 12,
+      "season": "soy",
+      "keys": "salmon nametake",
+      "mix": false
+    },
+    {
+      "slug": "mackerel-nira",
+      "name": "さばとにらの焼きうどん",
+      "category": "udon",
+      "minutes": 15,
+      "season": "miso",
+      "keys": "mackerel nira",
+      "mix": false
+    },
+    {
+      "slug": "yellowtail-mizuna",
+      "name": "ぶりと水菜の鍋",
+      "category": "hotpot",
+      "minutes": 15,
+      "season": "potMen",
+      "keys": "yellowtail mizuna",
+      "mix": false
+    },
+    {
+      "slug": "cod-tomato",
+      "name": "たらとトマトのパスタ",
+      "category": "pasta",
+      "minutes": 18,
+      "season": "salt",
+      "keys": "cod tomato",
+      "mix": false
+    },
+    {
+      "slug": "shrimp-lettuce",
+      "name": "えびとレタスの丼",
+      "category": "rice",
+      "minutes": 12,
+      "season": "chicken",
+      "keys": "shrimp lettuce",
+      "mix": false
+    },
+    {
+      "slug": "squid-taro",
+      "name": "いかと里芋の煮込み鍋",
+      "category": "hotpot",
+      "minutes": 20,
+      "season": "potMen",
+      "keys": "squid taro",
+      "mix": false
+    },
+    {
+      "slug": "clam-wakame",
+      "name": "あさりとわかめの鍋",
+      "category": "hotpot",
+      "minutes": 14,
+      "season": "potDashi",
+      "keys": "clam wakame",
+      "mix": false
+    },
+    {
+      "slug": "scallop-bean",
+      "name": "ほたてといんげんのパスタ",
+      "category": "pasta",
+      "minutes": 17,
+      "season": "salt",
+      "keys": "scallop green-bean",
+      "mix": false
+    },
+    {
+      "slug": "octopus-kombu",
+      "name": "たこの塩昆布丼",
+      "category": "rice",
+      "minutes": 7,
+      "season": "oilOnly",
+      "keys": "octopus shio-kombu",
+      "mix": true
+    },
+    {
+      "slug": "shirasu-okra",
+      "name": "しらすオクラ丼",
+      "category": "rice",
+      "minutes": 8,
+      "season": "soy",
+      "keys": "okra shirasu",
+      "mix": true
+    },
+    {
+      "slug": "pumpkin-soybeans",
+      "name": "かぼちゃと大豆の丼",
+      "category": "rice",
+      "minutes": 14,
+      "season": "oilSoy",
+      "keys": "pumpkin soybeans",
+      "mix": false
+    },
+    {
+      "slug": "sweet-potato-atsuage",
+      "name": "さつまいもと厚揚げの味噌丼",
+      "category": "rice",
+      "minutes": 16,
+      "season": "miso",
+      "keys": "sweet-potato atsuage",
+      "mix": false
+    },
+    {
+      "slug": "lotus-hijiki",
+      "name": "れんこんとひじきの丼",
+      "category": "rice",
+      "minutes": 14,
+      "season": "soy",
+      "keys": "lotus hijiki",
+      "mix": false
+    },
+    {
+      "slug": "burdock-shirataki",
+      "name": "ごぼうとしらたきの丼",
+      "category": "rice",
+      "minutes": 18,
+      "season": "soy",
+      "keys": "burdock shirataki",
+      "mix": false
+    },
+    {
+      "slug": "broccoli-hamburg",
+      "name": "ハンバーグとブロッコリーのパスタ",
+      "category": "pasta",
+      "minutes": 20,
+      "season": "ketchup",
+      "keys": "hamburg broccoli",
+      "mix": false
+    },
+    {
+      "slug": "spinach-kamaboko",
+      "name": "ほうれん草とかまぼこのうどん",
+      "category": "udon",
+      "minutes": 10,
+      "season": "men",
+      "keys": "spinach kamaboko",
+      "mix": false
+    },
+    {
+      "slug": "asparagus-hanpen",
+      "name": "アスパラとはんぺんのマヨ丼",
+      "category": "rice",
+      "minutes": 10,
+      "season": "mayo",
+      "keys": "asparagus hanpen",
+      "mix": false
+    },
+    {
+      "slug": "goya-chikuwa",
+      "name": "ゴーヤとちくわの焼きそば",
+      "category": "yakisoba",
+      "minutes": 13,
+      "season": "soy",
+      "keys": "goya chikuwa",
+      "mix": false
+    },
+    {
+      "slug": "zucchini-yakitori",
+      "name": "ズッキーニと焼き鳥缶の丼",
+      "category": "rice",
+      "minutes": 12,
+      "season": "soy",
+      "keys": "zucchini yakitori-can",
+      "mix": false
+    },
+    {
+      "slug": "paprika-seafood",
+      "name": "パプリカとシーフードの丼",
+      "category": "rice",
+      "minutes": 12,
+      "season": "chicken",
+      "keys": "paprika seafood-mix",
+      "mix": false
+    },
+    {
+      "slug": "turnip-ganmo",
+      "name": "かぶとがんもの鍋",
+      "category": "hotpot",
+      "minutes": 16,
+      "season": "potDashi",
+      "keys": "turnip ganmo",
+      "mix": false
+    },
+    {
+      "slug": "nagaimo-takana",
+      "name": "高菜と長芋の丼",
+      "category": "rice",
+      "minutes": 12,
+      "season": "soy",
+      "keys": "nagaimo takana",
+      "mix": false
+    },
+    {
+      "slug": "enoki-ham",
+      "name": "えのきハムのトースト",
+      "category": "bread",
+      "minutes": 9,
+      "season": "mayo",
+      "keys": "enoki ham",
+      "mix": false
+    },
+    {
+      "slug": "maitake-karaage",
+      "name": "まいたけとから揚げのうどん",
+      "category": "udon",
+      "minutes": 12,
+      "season": "men",
+      "keys": "karaage maitake",
+      "mix": false
+    },
+    {
+      "slug": "shiitake-shumai",
+      "name": "しいたけとしゅうまいの焼きそば",
+      "category": "yakisoba",
+      "minutes": 15,
+      "season": "soy",
+      "keys": "shumai shiitake",
+      "mix": false
+    },
+    {
+      "slug": "eringi-gyoza",
+      "name": "エリンギぎょうざ丼",
+      "category": "rice",
+      "minutes": 15,
+      "season": "sesame",
+      "keys": "gyoza eringi",
+      "mix": false
+    },
+    {
+      "slug": "harusame-kanikama",
+      "name": "春雨とかにかまの鍋",
+      "category": "hotpot",
+      "minutes": 10,
+      "season": "potChicken",
+      "keys": "harusame kanikama",
+      "mix": false
+    },
+    {
+      "slug": "kiriboshi-satsumaage",
+      "name": "切り干し大根とさつま揚げの鍋",
+      "category": "hotpot",
+      "minutes": 18,
+      "season": "potDashi",
+      "keys": "kiriboshi satsumaage",
+      "mix": false
+    },
+    {
+      "slug": "milk-clam-ham",
+      "name": "ハムとミルクの鍋",
+      "category": "hotpot",
+      "minutes": 14,
+      "season": "potChicken",
+      "keys": "ham milk",
+      "mix": false
+    },
+    {
+      "slug": "saba-umeboshi",
+      "name": "さば缶の梅丼",
+      "category": "rice",
+      "minutes": 6,
+      "season": "men",
+      "keys": "saba-can umeboshi",
+      "mix": true
+    },
+    {
+      "slug": "edamame-nori",
+      "name": "枝豆のりトースト",
+      "category": "bread",
+      "minutes": 8,
+      "season": "mayo",
+      "keys": "edamame nori",
+      "mix": false
+    }
+  ]
+}

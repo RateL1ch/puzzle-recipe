@@ -1,7 +1,22 @@
+// 値の一覧は配列で持ち、型はその配列から作る。JSON を読んだ後の値の検査（src/data/rules.ts）も同じ一覧を使う。
 export type Servings = 1 | 2 | 3 | 4
-export type Group = 'meat' | 'seafood' | 'vegetable' | 'mushroom' | 'eggTofu' | 'processed' | 'frozen'
-export type Category = 'rice' | 'bread' | 'udon' | 'pasta' | 'yakisoba' | 'hotpot'
+
+export const groups = ['meat', 'seafood', 'vegetable', 'mushroom', 'eggTofu', 'processed', 'frozen'] as const
+export type Group = (typeof groups)[number]
+export const heats = ['meat', 'egg', 'seafood', 'other'] as const
+export type Heat = (typeof heats)[number]
+export const categories = ['rice', 'bread', 'udon', 'pasta', 'yakisoba', 'hotpot'] as const
+export type Category = (typeof categories)[number]
 export type Filter = 'all' | Category
+export const stapleKinds = ['rice', 'noodles', 'bread'] as const
+export type StapleKind = (typeof stapleKinds)[number]
+export const statuses = ['未確認', '確認済み'] as const
+export type Status = (typeof statuses)[number]
+export const stages = ['main', 'late', 'top'] as const
+export type Stage = (typeof stages)[number]
+export const seasoningUnits = ['小さじ', 'ml', 'g'] as const
+export type SeasoningUnit = (typeof seasoningUnits)[number]
+
 export type IngredientId = `i:${string}`
 export type StapleId = `b:${string}`
 export type SeasoningId = `s:${string}`
@@ -10,11 +25,13 @@ export type WaterId = 'water' | 'boilWater'
 export type FoodId = IngredientId | StapleId | SeasoningId
 export type ItemId = FoodId | WaterId
 
-export type Allergen =
-  | 'えび' | 'カシューナッツ' | 'かに' | 'くるみ' | '小麦' | 'そば' | '卵' | '乳' | '落花生'
-  | 'アーモンド' | 'あわび' | 'いか' | 'いくら' | 'オレンジ' | 'キウイフルーツ'
-  | '牛肉' | 'ごま' | 'さけ' | 'さば' | '大豆' | '鶏肉' | 'バナナ' | 'ピスタチオ'
-  | '豚肉' | 'マカダミアナッツ' | 'もも' | 'やまいも' | 'りんご' | 'ゼラチン'
+export const allergens = [
+  'えび', 'カシューナッツ', 'かに', 'くるみ', '小麦', 'そば', '卵', '乳', '落花生',
+  'アーモンド', 'あわび', 'いか', 'いくら', 'オレンジ', 'キウイフルーツ',
+  '牛肉', 'ごま', 'さけ', 'さば', '大豆', '鶏肉', 'バナナ', 'ピスタチオ',
+  '豚肉', 'マカダミアナッツ', 'もも', 'やまいも', 'りんご', 'ゼラチン',
+] as const
+export type Allergen = (typeof allergens)[number]
 
 export type Food<I extends FoodId> = Readonly<{
   id: I
@@ -25,9 +42,9 @@ export type Food<I extends FoodId> = Readonly<{
 }>
 export type Ingredient = Food<IngredientId> & Readonly<{
   group: Group
-  heat: 'meat' | 'egg' | 'seafood' | 'other'
+  heat: Heat
 }>
-export type Staple = Food<StapleId> & Readonly<{ kind: 'rice' | 'noodles' | 'bread' }>
+export type Staple = Food<StapleId> & Readonly<{ kind: StapleKind }>
 export type Seasoning = Food<SeasoningId>
 export type Catalog = Readonly<{
   ingredients: readonly Ingredient[]
@@ -39,7 +56,7 @@ export type Amount = Readonly<{ n: number, d: number }>
 export type Line = Readonly<(
   | { id: IngredientId, unit: 'g' | '個' }
   | { id: StapleId, unit: 'g' }
-  | { id: SeasoningId, unit: '小さじ' | 'ml' | 'g' }
+  | { id: SeasoningId, unit: SeasoningUnit }
   | { id: WaterId, unit: 'ml' }
 ) & { perPerson: Amount }>
 export type Part =
@@ -52,7 +69,7 @@ export type Recipe = Readonly<{
   name: string
   category: Category
   minutes: number
-  status: '未確認' | '確認済み'
+  status: Status
   lines: readonly Line[]
   steps: readonly Step[]
 }>

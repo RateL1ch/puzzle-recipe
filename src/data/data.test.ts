@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import { portions } from '../domain/portions'
-import type { Allergen, FoodId, IngredientId, ItemId, Recipe, Servings } from '../types'
-import { catalog, itemNames, recipes } from './index'
+import type { Allergen, FoodId, ItemId, Recipe, Servings } from '../types'
+import { catalog, recipes } from './index'
+import { checkData, checkRecipe } from './rules'
+import extraJson from '../../data/extra.json'
+import ingredientsJson from '../../data/ingredients.json'
+import recipesJson from '../../data/recipes.json'
+import seasoningsJson from '../../data/seasonings.json'
+import staplesJson from '../../data/staples.json'
+import starterJson from '../../data/starter.json'
 
 const recipeData: readonly Recipe[] = recipes
 const foods = [...catalog.ingredients, ...catalog.staples, ...catalog.seasonings]
@@ -55,72 +62,6 @@ const expectedMaster: Record<FoodId, readonly [readonly Allergen[], readonly All
   's:mayonnaise': [['卵'], ['乳', '大豆']],
   's:ketchup': [[], []],
   's:butter': [['乳'], []],
-}
-
-function usedItems(recipe: Recipe): ItemId[] {
-  return recipe.steps.flatMap(step =>
-    step.flatMap(part => typeof part !== 'string' && 'use' in part ? [part.use] : []),
-  )
-}
-
-const literalFoodNames = [...foods.map(food => food.name)]
-const literalFoodVariant = /しょうゆ|しょう油|ショウユ|みそ|ミソ|胡椒|コショウ|豚肉|鶏肉|牛肉|たまご|しお|さとう|出汁|だし|ダシ|つゆ|麺|めん|油|塩|湯|水|バター|片栗粉|小麦粉|にんにく|しょうが|みりん|酒|牛乳|ソース|薬味|香辛料|たれ|タレ/u
-const literalAmount = /[0-9０-９]\s*(?:g\b|ml\b|グラム|ミリリットル|カップ|個|本|枚|人分)|小さじ|大さじ/iu
-
-function invalidReferences(recipe: Recipe): string[] {
-  const listed = new Set(recipe.lines.map(line => line.id))
-  const used = new Set(usedItems(recipe))
-  const errors: string[] = []
-  for (const id of new Set([...listed, ...used])) {
-    if (!itemNames.has(id)) errors.push(`unknown: ${id}`)
-    if (!listed.has(id)) errors.push(`unlisted: ${id}`)
-    if (!used.has(id)) errors.push(`unused: ${id}`)
-  }
-  for (const part of recipe.steps.flat()) {
-    if (typeof part !== 'string' && !('check' in part)) continue
-    const prose = typeof part === 'string' ? part : part.state
-    const text = prose.replace(/水気|水切り|湯気/gu, '')
-    if (literalFoodNames.some(name => text.includes(name)) || literalFoodVariant.test(text) || literalAmount.test(text)) {
-      errors.push(`literal: ${prose}`)
-    }
-  }
-  return errors
-}
-
-function invalidHeating(recipe: Recipe): string[] {
-  const required = new Map(
-    catalog.ingredients
-      .filter(food => food.heat !== 'other' && recipe.lines.some(line => line.id === food.id))
-      .map(food => [food.id, food.heat]),
-  )
-  const used = new Set<ItemId>()
-  const checked = new Set<IngredientId>()
-  const errors: string[] = []
-  for (const step of recipe.steps) {
-    for (const part of step) {
-      if (typeof part === 'string') continue
-      if ('use' in part) {
-        used.add(part.use)
-        continue
-      }
-      const heat = required.get(part.check)
-      if (!heat || !used.has(part.check)) {
-        errors.push(`unexpected check: ${part.check}`)
-        continue
-      }
-      const hasState = heat === 'meat'
-        ? /中心/u.test(part.state) && /赤み|白く不透明/u.test(part.state)
-        : heat === 'seafood'
-          ? /中心|殻が開/u.test(part.state)
-          : /固ま/u.test(part.state) && /黄身と白身|液状/u.test(part.state)
-      if (!hasState) errors.push(`missing state: ${part.check}`)
-      checked.add(part.check)
-    }
-  }
-  for (const id of required.keys()) {
-    if (!checked.has(id)) errors.push(`missing check: ${id}`)
-  }
-  return errors
 }
 
 describe('初期マスタ', () => {
@@ -196,43 +137,13 @@ describe('料理の要件', () => {
   })
 
   describe.each(recipeData)('$id', recipe => {
-    it('D-02 分量は認められた材料に限り、単位と手順の参照が一致する', () => {
-      expect(invalidReferences(recipe)).toEqual([])
-      expect(new Set(recipe.lines.map(line => line.id)).size).toBe(recipe.lines.length)
-      expect(recipe.lines.some(line => line.id.startsWith('i:'))).toBe(true)
-      for (const line of recipe.lines) {
-        if (line.id === 'water' || line.id === 'boilWater') expect(line.unit).toBe('ml')
-        else if (line.id === 'i:egg') expect(line.unit).toBe('個')
-        else if (seasoningsById.has(line.id)) expect(['小さじ', 'ml', 'g']).toContain(line.unit)
-        else expect(line.unit).toBe('g')
-      }
-    })
-
-    it('D-03 手順は空でない1〜5工程', () => {
-      expect(recipe.steps.length).toBeGreaterThanOrEqual(1)
-      expect(recipe.steps.length).toBeLessThanOrEqual(5)
-      for (const step of recipe.steps) {
-        expect(step.some(part => typeof part === 'string' && part.trim())).toBe(true)
-      }
-    })
-
-    it('D-04 肉と卵の使用に続いて対象ごとの具体的な加熱確認がある', () => {
-      expect(invalidHeating(recipe)).toEqual([])
+    it('D-02〜D-04・D-08 値の検査（rules.ts の checkRecipe）を通る', () => {
+      expect(checkRecipe(recipe, catalog)).toEqual([])
     })
 
     it('D-07 調理時間が正の整数分', () => {
       expect(Number.isSafeInteger(recipe.minutes)).toBe(true)
       expect(recipe.minutes).toBeGreaterThan(0)
-    })
-
-    it('D-08 ご飯・パン・うどん・パスタ・焼きそば・鍋のいずれかで、分類と主食が整合する', () => {
-      expect(['rice', 'bread', 'udon', 'pasta', 'yakisoba', 'hotpot']).toContain(recipe.category)
-      const staples = recipe.lines.flatMap(line => catalog.staples.filter(staple => staple.id === line.id))
-      if (recipe.category === 'hotpot') {
-        expect(staples.length).toBeLessThanOrEqual(1)
-      } else {
-        expect(staples.map(staple => staple.id)).toEqual([`b:${recipe.category}`])
-      }
     })
 
     it.each([1, 2, 3, 4] as const)('%i人分の合計の分量を1組だけ出す', (servings: Servings) => {
@@ -250,15 +161,25 @@ describe('料理の要件', () => {
   })
 })
 
-describe('検査の回帰例', () => {
-  const eggRice = recipes[0]
+describe('値の検査（rules.ts）', () => {
+  it('JSON の全データが検査を通る', () => {
+    expect(checkData({
+      ingredients: ingredientsJson,
+      staples: staplesJson,
+      seasonings: seasoningsJson,
+      starter: starterJson,
+      extra: extraJson,
+      recipes: recipesJson,
+    })).toEqual([])
+  })
 
-  it('参照の削除、塩の直書き、未知ID、加熱確認の欠落を検出する', () => {
-    expect(invalidReferences({ ...eggRice, steps: eggRice.steps.slice(0, 2) })).toContain('unused: b:rice')
-    expect(invalidReferences({ ...eggRice, steps: [...eggRice.steps, ['塩を振る。']] })).toContain('literal: 塩を振る。')
-    expect(invalidReferences({ ...eggRice, steps: [...eggRice.steps, [{ use: 'i:unknown' }]] }))
+  it('料理の参照の削除、塩の直書き、未知ID、加熱確認の欠落を検出する', () => {
+    const eggRice = recipes[0]
+    expect(checkRecipe({ ...eggRice, steps: eggRice.steps.slice(0, 2) }, catalog)).toContain('unused: b:rice')
+    expect(checkRecipe({ ...eggRice, steps: [...eggRice.steps, ['塩を振る。']] }, catalog)).toContain('literal: 塩を振る。')
+    expect(checkRecipe({ ...eggRice, steps: [...eggRice.steps, [{ use: 'i:unknown' as FoodId }]] }, catalog))
       .toContain('unknown: i:unknown')
-    expect(invalidHeating({ ...eggRice, steps: [[{ use: 'i:egg' }], ['盛る。']] }))
+    expect(checkRecipe({ ...eggRice, steps: [[{ use: 'i:egg' }], ['盛る。']] }, catalog))
       .toContain('missing check: i:egg')
   })
 })
