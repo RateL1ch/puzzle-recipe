@@ -226,7 +226,7 @@ const rows: readonly (readonly [string, ...Row])[] = [
   ['yellowtail-turnip', 'ぶりとかぶのだし鍋', 'hotpot', 18, 'potDashi', 'yellowtail turnip'],
   ['cod-mizuna', 'たらと水菜の鍋', 'hotpot', 16, 'potChicken', 'cod mizuna'],
   ['shrimp-asparagus', 'えびとアスパラの塩パスタ', 'pasta', 16, 'salt', 'shrimp asparagus'],
-  ['squid-celery', 'いかとセロリの塩焼きそば', 'yakisoba', 14, 'chicken', 'squid celery'],
+  ['squid-celery', 'いかとセロリの鶏がら焼きそば', 'yakisoba', 14, 'chicken', 'squid celery'],
   ['clam-bokchoy', 'あさりとチンゲン菜の鍋', 'hotpot', 16, 'potChicken', 'clam bok-choy'],
   ['scallop-zucchini', 'ほたてとズッキーニのバターパスタ', 'pasta', 16, 'butter', 'scallop zucchini'],
   ['octopus-tomato', 'たことトマトのパスタ', 'pasta', 15, 'salt', 'octopus tomato', true],
