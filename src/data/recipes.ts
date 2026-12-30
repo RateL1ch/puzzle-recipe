@@ -134,7 +134,7 @@ export const recipes = [
     ],
     steps: [
       [use('i:onion'), 'を薄く切る。別の器で', use('i:egg'), 'を溶きほぐす。'],
-      ['鍋に', use('water'), '、', use('s:soy'), '、', use('s:dashi'), 'と切った具を入れ、縁が透けるまで中火で煮る。'],
+      ['鍋に', use('water'), '、', use('s:soy'), '、', use('s:dashi'), 'を入れ、切った具を加えて縁が透けるまで中火で煮る。'],
       ['溶いた液を円を描くように注ぎ、ふたをして弱火で煮る。', { check: 'i:egg', state: '黄身と白身が固まり、どこにも液状の部分が残らないことを確認する。' }, '温かい', use('b:rice'), 'に盛る。'],
     ],
   },
@@ -268,7 +268,7 @@ export const recipes = [
   // 麺
   {
     id: 'r:salt-cabbage-yakisoba',
-    name: 'キャベツの塩だし焼きそば',
+    name: 'キャベツの鶏がら焼きそば',
     category: 'yakisoba',
     minutes: 11,
     status: '未確認',
@@ -1218,7 +1218,7 @@ export const recipes = [
     steps: [
       ['フライパンを中火にかけ、', use('i:bacon'), 'を並べて焼く。', { check: 'i:bacon', state: '中心まで火が通り、赤みが残っていないことを確認する。' }],
       [use('b:bread'), 'を空いた所に置いて焼き色をつける。', use('i:egg'), 'を割り入れてふたをし、弱火で焼く。', { check: 'i:egg', state: '黄身と白身が全体に固まり、液状の部分がなくなるまで焼く。' }],
-      ['焼けたパンに', use('i:bacon'), 'とともに盛る。'],
+      ['焼けたパンの上に', use('i:bacon'), 'をのせて盛る。'],
     ],
   },
   {

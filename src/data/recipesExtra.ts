@@ -125,7 +125,15 @@ function build(
     else lines[at] = line
   }
 
-  const prepared: Part[] = items.flatMap(key => [use(id(key)), (mix && prep(key)[3]) || prep(key)[2]])
+  const cutOf = (key: string) => (mix && prep(key)[3]) || prep(key)[2]
+  // 切り方が同じ食材が続くときは「AとBは…切る。」にまとめ、同じ文を2回書かない
+  const groups: string[][] = []
+  for (const key of items) {
+    const last = groups.at(-1)
+    if (last && cutOf(last[0]) === cutOf(key)) last.push(key)
+    else groups.push([key])
+  }
+  const prepared: Part[] = groups.flatMap(group => [...list(group.map(id)), cutOf(group[0])])
   if (category === 'pasta') {
     water('boilWater', 1000)
     prepared.push('鍋で', use('boilWater'), 'を沸かし、', use('b:pasta'), 'を袋の時間どおりにゆでてざるに上げる。')
