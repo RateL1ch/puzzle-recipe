@@ -241,9 +241,37 @@ function pushTips() {
   return tips
 }
 
+// git は commit-msg フックを、エディタの後・整形の前に動かす。エディタを使ったコミットで
+// テンプレートの「# で始まる行は無視される」の文が残っている場合だけ、git が捨てる部分を外す:
+// 切り取り線より下と、# で始まる行。-m・-F などエディタを使わない場合（GIT_EDITOR が ':'）、
+// テンプレートの文が無い・読み分けられない設定（core.commentChar など）の場合は全文を検査する。
+const ignoredNotice = "# with '#' will be ignored, and an empty message aborts the commit."
+const cutLine = '# ------------------------ >8 ------------------------'
+const cutNote = '# Do not modify or remove the line above.'
+
+// 行は完全一致で比べる。CRLF で保存したエディタの行末の \r だけは許す（git はこの形を切ることを確かめた）。
+// 行末の空白など他の違いは許さない（git は切らないので、残る文を見逃さないため）。
+function isLine(line, expected) {
+  return line === expected || line === `${expected}\r`
+}
+
+// 切り取り線は、直後が git の注記で、その後に diff --git の行がある場合だけ切り取り線として扱う。
+function isCutConfirmed(lines, cut) {
+  return isLine(lines[cut + 1] ?? '', cutNote) && lines.slice(cut + 2).some(line => line.startsWith('diff --git'))
+}
+
+function keptCommitLines(text) {
+  const lines = text.split('\n')
+  if (process.env.GIT_EDITOR === ':' || !lines.some(line => line.trimEnd() === ignoredNotice)) return text
+  const cut = lines.findIndex(line => isLine(line, cutLine))
+  // 切り取り線が確かめられないときは、切らずに全文を検査する（断る側に倒す）。
+  if (cut >= 0 && !isCutConfirmed(lines, cut)) return text
+  return (cut < 0 ? lines : lines.slice(0, cut)).filter(line => !line.startsWith('#')).join('\n')
+}
+
 function scanMessage(path) {
   // Commit messages go through the same text rules as history; the file is read as strict UTF-8.
-  scanText(decoder.decode(readFileSync(path)), 'commit message')
+  scanText(keptCommitLines(decoder.decode(readFileSync(path))), 'commit message')
 }
 
 function scanBuild(forDeploy) {
