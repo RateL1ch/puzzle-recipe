@@ -249,21 +249,18 @@ const ignoredNotice = "# with '#' will be ignored, and an empty message aborts t
 const cutLine = '# ------------------------ >8 ------------------------'
 const cutNote = '# Do not modify or remove the line above.'
 
-// 行は完全一致で比べる。CRLF で保存したエディタの行末の \r だけは許す（git はこの形を切ることを確かめた）。
-// 行末の空白など他の違いは許さない（git は切らないので、残る文を見逃さないため）。
-function isLine(line, expected) {
-  return line === expected || line === `${expected}\r`
-}
-
-// 切り取り線は、直後が git の注記で、その後に diff --git の行がある場合だけ切り取り線として扱う。
+// 切り取り線と注記は行の完全一致だけで比べる（行末の \r や空白も違うものとして扱う）。
+// OS や git の版で切り取りの扱いが違うため、CR 付きの行は git が切るかどうかに頼らず、全文を検査する。
 function isCutConfirmed(lines, cut) {
-  return isLine(lines[cut + 1] ?? '', cutNote) && lines.slice(cut + 2).some(line => line.startsWith('diff --git'))
+  return lines[cut + 1] === cutNote && lines.slice(cut + 2).some(line => line.startsWith('diff --git'))
 }
 
 function keptCommitLines(text) {
   const lines = text.split('\n')
   if (process.env.GIT_EDITOR === ':' || !lines.some(line => line.trimEnd() === ignoredNotice)) return text
-  const cut = lines.findIndex(line => isLine(line, cutLine))
+  // CR 付きの切り取り線があれば、切らずに全文を検査する（断る側に倒す）。
+  if (lines.some(line => line === `${cutLine}\r` || line === `${cutNote}\r`)) return text
+  const cut = lines.indexOf(cutLine)
   // 切り取り線が確かめられないときは、切らずに全文を検査する（断る側に倒す）。
   if (cut >= 0 && !isCutConfirmed(lines, cut)) return text
   return (cut < 0 ? lines : lines.slice(0, cut)).filter(line => !line.startsWith('#')).join('\n')

@@ -34,12 +34,13 @@ afterAll(() => {
 })
 
 // GIT_ で始まる親の環境は持ち込まない（試験の対象のリポジトリを取り違えないため）。
+// LC_ALL=C: git の注釈（テンプレートの「# with '#' will be ignored」の文）が翻訳されないように固定する。
 function gitEnv(extra) {
   const env = {}
   for (const [key, value] of Object.entries(process.env)) {
     if (!key.startsWith('GIT_')) env[key] = value
   }
-  return { ...env, ...extra }
+  return { ...env, LC_ALL: 'C', ...extra }
 }
 
 function git(dir, args, extra = {}) {
@@ -210,7 +211,7 @@ describe('コミットの文のアドレス検査（commit-msg）', { timeout: 6
       expectBlocked(dir, before, git(dir, ['commit', '--amend'], editorEnv(`first\n\n${address}\n`)))
     })
 
-    it('-v なしのエディタで、本文の切り取り線の下にあるアドレスは断る（git は残す）', () => {
+    it('-v なしのエディタで、本文の切り取り線の下にあるアドレスは断る（注記が続かない切り取り線は切らない）', () => {
       const dir = fresh()
       stage(dir)
       const before = head(dir)
@@ -225,11 +226,18 @@ describe('コミットの文のアドレス検査（commit-msg）', { timeout: 6
       expectBlocked(dir, before, git(dir, ['commit', '--amend'], editorEnv(`first\n\n${cutLine}\n${address}\n`)))
     })
 
-    it('-v で、行末に空白のある切り取り線の下にあるアドレスは断る（git は切らない）', () => {
+    it('-v で、行末に空白のある切り取り線の下にあるアドレスは断る（完全一致でない切り取り線は切らない）', () => {
       const dir = fresh()
       stage(dir)
       const before = head(dir)
       expectBlocked(dir, before, git(dir, ['commit', '-v'], editorEnv(`subject\n\n${cutLine}  \n${address}\n`)))
+    })
+
+    it('CRLF で保存するエディタの -v で、差分にアドレスがあれば断る（OS や git の版で切り取りの扱いが違っても同じ）', () => {
+      const dir = fresh()
+      stage(dir, address)
+      const before = head(dir)
+      expectBlocked(dir, before, git(dir, ['commit', '-v'], editorCrlfEnv('subject\n')))
     })
 
     it('--amend --no-edit は、既存の文にあるアドレスを断る', () => {
@@ -277,9 +285,9 @@ describe('コミットの文のアドレス検査（commit-msg）', { timeout: 6
       expectCommitted(dir, before, git(dir, ['commit', '-v'], editorEnv('subject\n\nbody text\n# note\n')))
     })
 
-    it('CRLF で保存するエディタの -v で、切り取り線の下のアドレスは通す', () => {
+    it('CRLF で保存するエディタの -v で、アドレスが無ければ通る', () => {
       const dir = fresh()
-      stage(dir, address)
+      stage(dir)
       const before = head(dir)
       expectCommitted(dir, before, git(dir, ['commit', '-v'], editorCrlfEnv('subject\n')))
     })
