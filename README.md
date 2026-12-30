@@ -40,37 +40,63 @@ node scripts/check_public.mjs --build
 
 ## 料理と食材を追加する
 
-1. `src/data/recipes.ts` に重複しない `r:` ID で料理を追記します。分類（`rice`・`bread`・`udon`・`pasta`・`yakisoba`・`hotpot`）と1人分の時間を記入します。文章は自分で書きます。`status` は手元の記録で、画面には表示しません。
-2. `lines` に材料・主食・調味料・調理用の水を1 ID につき1行で登録し、量は1人分の分数で指定します。手順は1〜5工程とし、材料名や固定分量を書き込まず `use(id)` で分量行を参照します。肉・卵・生の魚介は使用後の加熱工程に `check` を置き、火の通りを具体的に記述します。
-3. 新しい食材は `src/data/ingredients.ts` に既存の分類を使って追記し（魚介は `seafood`、加工品・缶詰は `processed`、冷凍は `frozen` を使い、`src/types.ts` と `Pantry.tsx` の見出しも合わせる）、商品差を含むアレルギー品目を確認します。その食材を使う料理を手順1〜2で3品以上揃えます。新しい食材を単独で選んだとき、その食材を使って「作れる」か「あと1つ」に入る料理が3品未満だと `npm test` が失敗します。
-4. `npm test` と `npm run build` を実行し、手順の参照と分量、人数変更、候補表示を確認します。実際に作って確かめた料理は `status` を `確認済み` に変えられます。
+料理と食材の中身は `data/` の JSON にあります。直接書き換えず、`scripts/data.mjs` で追加・変更・削除・絞り込みをします。命令は書く前に変更後のデータ全体を検査し、1つでも外れたら何も書かず理由を表示します。
 
-`recipes.ts` の配列に追加する例です。
+| ファイル | 中身 |
+| --- | --- |
+| `data/ingredients.json` | 食材（分類・加熱の種類・アレルゲン） |
+| `data/seasonings.json` | 調味料 |
+| `data/staples.json` | 主食（ご飯・麺・パン） |
+| `data/recipes.json` | 料理（材料の行と手順を持つ基本の料理） |
+| `data/extra.json` | 追加の料理（下ごしらえと味付けの組み合わせから組み立てる） |
+| `data/starter.json` | まずそろえる（食材・調味料・主食の初期の一覧） |
 
-```ts
+使い方は次のとおりです。種類は `ingredient`・`seasoning`・`staple`・`recipe`・`extra`・`starter`、動作は `add`・`set`・`rm`・`list` です。どの決まり（分類・単位・アレルゲンの名前など）も `src/data/rules.ts` と `src/types.ts` に従い、命令の側には写しません。
+
+```sh
+node scripts/data.mjs ingredient add --id i:shungiku --name 春菊 --group vegetable --heat other --allergens none --possible none --spec 生
+node scripts/data.mjs ingredient set i:shungiku --name 春菊（生）
+node scripts/data.mjs ingredient rm i:shungiku
+node scripts/data.mjs ingredient list --category vegetable --text 春菊 --json
+node scripts/data.mjs recipe add --file ./new-recipe.json
+node scripts/data.mjs recipe set r:sesame-egg-soy-rice --file ./new-recipe.json
+node scripts/data.mjs recipe list --uses i:egg --allergen 卵 --category rice
+node scripts/data.mjs extra add --slug mabo-tofu --name 麻婆豆腐 --category rice --minutes 12 --season sweet --keys onion --mix false
+node scripts/data.mjs starter list
+```
+
+- アレルゲンの欄（`--allergens`・`--possible`）は、無いときも `none` と書きます。複数は `,` で区切ります。
+- `rm` は、料理・まずそろえる・味付け・下ごしらえが使っている項目を消せません。先に使っている側を変えます。
+- `starter` は `add`・`rm` に食材・調味料・主食の id を、`set` に `ingredients`・`seasonings`・`staples` のどれかと id の並びを渡します。`list` は一覧を表示します。
+- `recipe add`・`recipe set` は料理の JSON を `--file` で渡します。`set` の `--file` の `id` は、指定した `id` と同じにします。
+- `list` の絞り込みは、食材が `--category`（食材の分類）・`--allergen`・`--text`、料理が `--category`・`--uses <id>`・`--allergen`・`--text`、追加の料理が `--category`・`--text` です。`--json` で機械で読める形にできます。
+- `--data <フォルダ>` は試験用に別の `data/` の場所を渡します。省略すると、このリポジトリの `data/` を使います。
+
+料理の JSON の例です（`recipe add --file` に渡す形）。
+
+```json
 {
-  id: 'r:tofu-sesame-rice',
-  name: 'ごま油焼き豆腐ご飯',
-  category: 'rice',
-  minutes: 12,
-  status: '未確認',
-  lines: [
-    grams('i:tofu', 150), grams('b:rice', 180),
-    teaspoons('s:sesame-oil', 1), teaspoons('s:soy', 1, 2),
+  "id": "r:sesame-egg-soy-rice",
+  "name": "ごま油と卵のしょうゆご飯",
+  "category": "rice",
+  "minutes": 8,
+  "status": "未確認",
+  "lines": [
+    { "id": "i:egg", "unit": "個", "perPerson": { "n": 2, "d": 1 } },
+    { "id": "b:rice", "unit": "g", "perPerson": { "n": 180, "d": 1 } },
+    { "id": "s:soy", "unit": "小さじ", "perPerson": { "n": 1, "d": 1 } },
+    { "id": "s:sesame-oil", "unit": "小さじ", "perPerson": { "n": 1, "d": 1 } }
   ],
-  steps: [
-    [use('i:tofu'), 'の水気を拭き、食べやすい厚さに切る。'],
-    [use('s:sesame-oil'), 'を中火で熱し、切ったものを両面に焼き色が付くまで焼く。', use('s:soy'), 'を絡める。'],
-    [use('b:rice'), 'に盛る。'],
-  ],
-},
+  "steps": [
+    [{ "use": "s:sesame-oil" }, "を熱したフライパンに", { "use": "i:egg" }, "を流し入れ、", { "use": "s:soy" }, "を加えて混ぜる。", { "check": "i:egg", "state": "黄身と白身が全体に固まるまで炒める。" }],
+    ["温かい", { "use": "b:rice" }, "に盛る。"]
+  ]
+}
 ```
 
-手順3で `ingredients.ts` の配列に春菊を追加する例です。登録する商品の実際の表示に合わせて項目を記入します。登録した `i:shungiku` を使う料理を、上の料理例と同じ形式で `recipes.ts` に3品以上揃えてから手順4に進みます。
-
-```ts
-{ id: 'i:shungiku', name: '春菊', group: 'vegetable', heat: 'other', allergens: [], possible: [], spec: '生' },
-```
+- 手順は1〜5工程とし、材料名や分量の数字を文に書かず `{ "use": "id" }` で分量の行を参照します。肉・卵・生の魚介は使用後の加熱工程に `{ "check": "id", "state": "…" }` を置き、火の通りを具体的に書きます。
+- 新しい食材を使う料理は、手順を揃えてから `npm test` と `npm run build` で確かめます。`status` は手元の記録で、画面には表示しません。実際に作って確かめた料理は `確認済み` に変えられます。
+- `data/*.json` は LF・2字下げ・末尾改行で保ちます（`.gitattributes` で指定）。命令はこの形で書きます。
 
 ## 既知の限界
 

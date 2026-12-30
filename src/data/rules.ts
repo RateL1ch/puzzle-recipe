@@ -1,8 +1,8 @@
 // 値の検査。型で守っていた決まり（id の形・列挙値・単位・参照・加熱の確認・アレルゲン）を、
 // JSON を読んだ後に値で確かめる。画面の実行時には呼ばない。試験（data.test.ts・rules.test.ts）が使う。
 // 外れた型の検査の一覧と、それぞれを断る試験は rules.test.ts にある。
-import type { Catalog, Ingredient, Recipe, Seasoning, Staple } from '../types'
-import { allergens, categories, groups, heats, seasoningUnits, stages, stapleKinds, statuses } from '../types'
+import type { Catalog, Ingredient, Recipe, Seasoning, Staple } from '../types.ts'
+import { allergens, categories, groups, heats, seasoningUnits, stages, stapleKinds, statuses } from '../types.ts'
 
 export type Input = Readonly<{
   ingredients: unknown

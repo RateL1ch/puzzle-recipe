@@ -1,15 +1,15 @@
-import type { Catalog, ItemId } from '../types'
-import type { Recipe } from '../types'
-import { ingredients } from './ingredients'
-import { recipes as baseRecipes } from './recipes'
-import { extraRecipes } from './recipesExtra'
-import { seasonings } from './seasonings'
-import { staples } from './staples'
+import type { Catalog, ItemId } from '../types.ts'
+import type { Recipe } from '../types.ts'
+import { ingredients } from './ingredients.ts'
+import { recipes as baseRecipes } from './recipes.ts'
+import { extraRecipes } from './recipesExtra.ts'
+import { seasonings } from './seasonings.ts'
+import { staples } from './staples.ts'
 
-export { ingredients } from './ingredients'
-export { seasonings } from './seasonings'
-export { staples } from './staples'
-export { starter } from './starter'
+export { ingredients } from './ingredients.ts'
+export { seasonings } from './seasonings.ts'
+export { staples } from './staples.ts'
+export { starter } from './starter.ts'
 
 export const recipes: readonly Recipe[] = [...baseRecipes, ...extraRecipes]
 
