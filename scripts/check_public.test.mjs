@@ -104,11 +104,17 @@ function expectBlocked(dir, before, result) {
   expect(head(dir)).toBe(before)
 }
 
+// アドレスの形（前後に空白以外が付く @）の有無。git の差分の「@@ -1 +1,2 @@」は当たらない。
+function containsAddressShape(text) {
+  return /\S@\S/.test(text)
+}
+
 function expectCommitted(dir, before, result) {
   expect(result.status, result.stderr).toBe(0)
   expect(head(dir)).not.toBe(before)
-  // 残ったコミットの文にアドレスや注釈行が入っていないこと。
-  expect(lastMessage(dir)).not.toContain('@')
+  // 残ったコミットの文にアドレスの形が無いこと。
+  // git が切り取り線を切らない環境では、差分（@@ の行を含む）が文に残るので、'@' の有無では見ない。
+  expect(containsAddressShape(lastMessage(dir))).toBe(false)
 }
 
 describe('コミットの文のアドレス検査（commit-msg）', { timeout: 60_000 }, () => {
@@ -345,6 +351,34 @@ describe('コミットの文のアドレス検査（commit-msg）', { timeout: 6
       const result = spawnSync(process.execPath, [join(dir, 'scripts', 'check_public.mjs'), '--nope'], { cwd: dir, encoding: 'utf8' })
       expect(result.status).toBe(1)
     })
+  })
+})
+
+// 文に差分が残った形（Linux の git が切り取り線を切らない場合の文）を、-F で直接作る。
+describe('文の確かめ（差分が残る文でも同じ結果）', { timeout: 60_000 }, () => {
+  const diffText = 'diff --git a/a.txt b/a.txt\n@@ -1 +1,2 @@\n line\n+line 2\n'
+
+  it('@@ の行は、アドレスの形として数えない', () => {
+    expect(containsAddressShape('@@ -1 +1,2 @@\n')).toBe(false)
+    expect(containsAddressShape(address)).toBe(true)
+  })
+
+  it('差分が残った文（アドレスなし）は通す', () => {
+    const dir = fresh()
+    stage(dir)
+    const file = join(work, `f-${++counter}.txt`)
+    writeFileSync(file, `subject\n\n${diffText}`)
+    const before = head(dir)
+    expectCommitted(dir, before, git(dir, ['commit', '-F', file]))
+  })
+
+  it('差分が残った文でも、アドレスがあれば断る', () => {
+    const dir = fresh()
+    stage(dir)
+    const file = join(work, `f-${++counter}.txt`)
+    writeFileSync(file, `subject\n\n${diffText}+${address}\n`)
+    const before = head(dir)
+    expectBlocked(dir, before, git(dir, ['commit', '-F', file]))
   })
 })
 
