@@ -244,7 +244,7 @@ function pushTips() {
 function scanBuild(forDeploy) {
   const sites = [
     { dir: 'dist', required: ['index.html', 'sw.js', 'registerSW.js', 'manifest.webmanifest', 'privacy.html', 'operator.html', 'contact.html', 'pages.css', 'icons/app-192.png', 'icons/app-512.png'] },
-    { dir: 'dist-apex', required: ['index.html', 'ads.txt', 'pages.css'] },
+    { dir: 'dist-apex', required: ['ads.txt'] },
   ]
   for (const { dir, required } of sites) {
     const files = new Set()

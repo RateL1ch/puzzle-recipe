@@ -12,13 +12,13 @@ src/data/ ──→ src/domain/ ──→ App ──→ src/screens/
 Vite ─┬─→ dist/     → Firebase Hosting の本体サイト
       │    アプリ、固定ページ、PWA
       └─→ dist-apex/ → Firebase Hosting の紹介サイト
-           紹介ページ、ads.txt
+           ads.txt だけ（ページは置かない）
 ```
 
 - データと検索処理を Vite・React・TypeScript のアプリに同梱し、端末だけで候補を計算します。食材の選択、家にない主食・調味料、人数、保存した料理は localStorage に保存します。
 - レシピの分量表を手順と一覧の調味料名と共有します。食材とレシピをデータとして追加でき、Vitest で参照や分量を検査できます。
 - PWA は初回にインターネット接続で取得した本体と固定ページをキャッシュします。広告は別に読み込み、通信できない場合もレシピを使えます。
-- Firebase Hosting で本体と紹介ページを別々に配信します。本体のサービスワーカーは本体サイトを担当し、広告申請に使う `ads.txt` は紹介サイトのルートに置きます。配信には GitHub Actions の Workload Identity 連携で短期認証を使います。
+- Firebase Hosting で本体と紹介サイトを別々に配信します。紹介サイトは広告申請に使う `ads.txt` だけを配信し、ページは置きません。本体のサービスワーカーは本体サイトを担当します。配信には GitHub Actions の Workload Identity 連携で短期認証を使います。
 
 ## ローカルで起動・検査する
 

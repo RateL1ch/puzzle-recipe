@@ -41,9 +41,7 @@ function publicPages(): Plugin {
           const path = resolve(dir, page)
           await writeFile(path, applyBrand(await readFile(path, 'utf8')))
         }),
-        writeFile(resolve(apexOut, 'index.html'), applyBrand(await readFile('apex/index.html', 'utf8'))),
         copyFile('apex/ads.txt', resolve(apexOut, 'ads.txt')),
-        copyFile('public/pages.css', resolve(apexOut, 'pages.css')),
       ])
     },
   }
